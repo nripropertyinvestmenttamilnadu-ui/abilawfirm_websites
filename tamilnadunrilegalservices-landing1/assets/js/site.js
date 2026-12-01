@@ -1,13 +1,50 @@
-/* ABI LAW FIRM, site behaviour: menu, popup, enquiry forms, conversion tracking */
+/* ABI LAW FIRM, site behaviour: menu, popup, enquiry forms, conversion tracking
+   v2 (Dec 2026): adds lead source tagging so the CRM can tell NRI USA from NRI Retarget.
+   Same file works on both landing pages; it detects which page it is on by domain. */
 (function () {
   var S = window.SITE || {};
   var track = function (sendTo) {
     if (S.live && typeof gtag === 'function') gtag('event', 'conversion', { send_to: sendTo, transport_type: 'beacon' });
   };
 
+  // ---- Lead source tagging ----------------------------------------------
+  // landing.  -> NRI USA campaign (Ref: US)
+  // landing1. -> NRI Retarget campaign (Ref: RT)
+  var host = location.hostname;
+  var REF = /^landing1\./.test(host) ? 'RT' : (/^landing\./.test(host) ? 'US' : 'WEB');
+  var SOURCE = REF === 'RT' ? 'NRI Retarget' : (REF === 'US' ? 'NRI USA' : 'Website');
+
+  // Keep the Google click id (gclid) for 90 days so real leads can be uploaded back to Google Ads.
+  var params = new URLSearchParams(location.search);
+  var store = function (k, v) { try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} };
+  var read = function (k) {
+    try {
+      var o = JSON.parse(localStorage.getItem(k) || 'null');
+      if (o && Date.now() - o.t < 90 * 864e5) return o.v;
+    } catch (e) {}
+    return '';
+  };
+  ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_campaign', 'utm_term'].forEach(function (k) {
+    if (params.get(k)) store('abi_' + k, params.get(k));
+  });
+  var clickId = read('abi_gclid') || read('abi_gbraid') || read('abi_wbraid');
+  var fromAd = !!clickId;
+
+  // Add the Ref code to every WhatsApp message, e.g. "... in Tamil Nadu. (Ref: US)"
+  document.querySelectorAll('a[href*="whatsapp.com"], a[href*="wa.me"]').forEach(function (a) {
+    try {
+      var u = new URL(a.href);
+      var t = u.searchParams.get('text') || '';
+      if (t.indexOf('(Ref:') === -1) {
+        u.searchParams.set('text', (t ? t + ' ' : '') + '(Ref: ' + REF + (fromAd ? '-AD' : '') + ')');
+        a.href = u.toString();
+      }
+    } catch (e) {}
+  });
+
   // Google Ads conversions on call & WhatsApp clicks (the link still opens normally)
   document.querySelectorAll('a[href^="tel:"]').forEach(function (a) { a.addEventListener('click', function () { track(S.convCall); }); });
-  document.querySelectorAll('a[href*="whatsapp.com"]').forEach(function (a) { a.addEventListener('click', function () { track(S.convWa); }); });
+  document.querySelectorAll('a[href*="whatsapp.com"], a[href*="wa.me"]').forEach(function (a) { a.addEventListener('click', function () { track(S.convWa); }); });
 
   // Mobile menu
   var menu = document.getElementById('menu');
@@ -58,7 +95,14 @@
       btn.disabled = true; btn.textContent = 'Submitting...';
 
       var data = new FormData(form);
-      data.append('page', location.pathname);
+      // Source tag travels in the existing "page" field so it shows in the enquiry
+      // without any server change, plus separate fields for future use.
+      data.append('page', location.pathname + ' | ' + host + ' | Ref: ' + REF + (fromAd ? '-AD' : '') + (clickId ? ' | gclid: ' + clickId : ''));
+      data.append('source', SOURCE);
+      data.append('ref', REF);
+      data.append('gclid', clickId);
+      data.append('utm_campaign', read('abi_utm_campaign'));
+      data.append('utm_term', read('abi_utm_term'));
 
       fetch('/ajax/contact-enquiry.php', { method: 'POST', body: data })
         .then(function (r) { return r.json(); })
