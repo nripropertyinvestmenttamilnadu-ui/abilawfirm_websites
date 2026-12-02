@@ -3,17 +3,6 @@ require __DIR__ . '/inc/head.php';
 page_head('Thank You | ABI LAW FIRM', 'Your consultation request has been received.', '/thank-you', true, [], 'thanks.css');
 ?>
 <body>
-<?php if (IS_LIVE && CONV_FORM): ?>
-<script>
-  // "GC - Lead Form" conversion: fired here, once per real submission. The form sets "leadSent"
-  // just before redirecting; it is cleared now, so a refresh or a direct visit does not count again.
-  (function () {
-    var sent = false;
-    try { sent = sessionStorage.getItem('leadSent'); sessionStorage.removeItem('leadSent'); } catch (e) {}
-    if (sent) gtag('event', 'conversion', { send_to: '<?= CONV_FORM ?>' });
-  })();
-</script>
-<?php endif; ?>
 <header><div class="wrap"><a href="<?= BASE ?>/"><img src="https://landing.abilawfirm.in/images/logo.avif" alt="ABI LAW FIRM" width="197" height="50"></a></div></header>
 <main>
   <div class="wrap">

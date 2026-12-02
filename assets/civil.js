@@ -61,9 +61,7 @@
         .then(function (r) { return r.json(); })
         .then(function (res) {
           if (res.status === 'success') {
-            // lets /thank-you fire the form conversion once (not on refresh or direct visits)
-            try { sessionStorage.setItem('leadSent', '1'); } catch (err) {}
-            window.location = S.base + '/thank-you';
+            window.location = S.base + '/thank-you';   // Google Ads counts the lead from this page visit
             return;
           }
           if (res.errors) {

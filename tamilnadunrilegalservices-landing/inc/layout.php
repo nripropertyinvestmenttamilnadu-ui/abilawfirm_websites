@@ -167,7 +167,7 @@ function page_footer($withPopup = true) { ?>
   <div class="modal-inner"><button class="x" aria-label="Close">×</button><?= lead_form($GLOBALS['PAGE']['form'] ?? 'Talk to an NRI Lawyer', false, $GLOBALS['PAGE']['service'] ?? '') ?></div>
 </div>
 <?php endif; ?>
-<script>window.SITE = { live: <?= IS_LIVE ? 'true' : 'false' ?>, convCall: "<?= CONV_CALL ?>", convWa: "<?= CONV_WHATSAPP ?>", convForm: "<?= CONV_FORM ?>", phone: "<?= PHONE_SHOW ?>" };</script>
+<script>window.SITE = { live: <?= IS_LIVE ? 'true' : 'false' ?>, convCall: "<?= CONV_CALL ?>", convWa: "<?= CONV_WHATSAPP ?>", phone: "<?= PHONE_SHOW ?>" };</script>
 <script src="/assets/js/site.js?v=<?= filemtime(__DIR__ . '/../assets/js/site.js') ?>" defer></script>
 </body>
 </html>

@@ -118,11 +118,7 @@
       fetch('/ajax/contact-enquiry.php', { method: 'POST', body: data })
         .then(function (r) { return r.json(); })
         .then(function (res) {
-          if (res.status === 'success') {
-            // lets the thank-you page fire the form conversion once (not on refresh or direct visits)
-            try { sessionStorage.setItem('leadSent', '1'); } catch (e) {}
-            window.location = '/thank-you'; return;
-          }
+          if (res.status === 'success') { window.location = '/thank-you'; return; }   // Google Ads counts the lead from this page visit
           if (res.errors) {
             Object.keys(res.errors).forEach(function (f) {
               var input = form.querySelector('[name="' + f + '"]');

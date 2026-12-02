@@ -2,18 +2,6 @@
 require __DIR__ . '/inc/layout.php';
 page_header('Thank You | ' . BRAND, 'Your consultation request has been received.', '/thank-you', true);
 ?>
-<?php if (IS_LIVE && CONV_FORM): ?>
-<script>
-  // Lead form conversion. Fired here (not on the form page) because the form redirects straight
-  // to this page, and a hit sent just before a redirect can be lost. site.js sets "leadSent" only
-  // after a successful submit, so refreshing or visiting this page directly does not count again.
-  (function () {
-    var sent = false;
-    try { sent = sessionStorage.getItem('leadSent'); sessionStorage.removeItem('leadSent'); } catch (e) {}
-    if (sent) gtag('event', 'conversion', { send_to: '<?= CONV_FORM ?>' });
-  })();
-</script>
-<?php endif; ?>
 <section>
   <div class="wrap">
     <div class="center-box">

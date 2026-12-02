@@ -33,8 +33,8 @@ const GA4_ID        = 'G-ZB0QL8RT9E';
 const ADS_ID        = 'AW-16746237443';
 const CONV_CALL     = 'AW-16746237443/sfeVCP23gcAdEIOcnbE-';
 const CONV_WHATSAPP = 'AW-16746237443/XH4kCIC4gcAdEIOcnbE-';
-// "GC - Lead Form" conversion, fired once on /thank-you after a real submit. Empty = not fired.
-const CONV_FORM     = '';   // paste the GC Lead Form send_to here, e.g. 'AW-16746237443/AbCdEf123'
+// "GC - Lead Form" is counted by Google Ads from visits to /thank-you (URL rule), using the Google tag
+// that loads on that page. No form conversion code is needed on the site.
 
 function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 // Escape, then highlight any [CONFIRM: ...] placeholder so it is easy to spot
