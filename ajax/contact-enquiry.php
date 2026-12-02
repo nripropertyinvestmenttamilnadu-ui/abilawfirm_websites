@@ -52,6 +52,18 @@ $time = date('Y-m-d H:i:s');
 $ip   = $_SERVER['REMOTE_ADDR'] ?? '';
 $ref  = $_SERVER['HTTP_REFERER'] ?? '';
 
+// Details for the CRM, taken from the page the form was sent from (e.g. ".../?gclid=...&utm_campaign=...")
+$refParts = parse_url($ref) ?: [];
+parse_str($refParts['query'] ?? '', $refQuery);
+$gclid       = substr(preg_replace('/[^a-z0-9_\-]/i', '', (string)($refQuery['gclid'] ?? $refQuery['gbraid'] ?? $refQuery['wbraid'] ?? '')), 0, 200);
+$utmCampaign = mb_substr(trim(strip_tags((string)($refQuery['utm_campaign'] ?? ''))), 0, 100);
+$utmTerm     = mb_substr(trim(strip_tags((string)($refQuery['utm_term'] ?? ''))), 0, 100);
+$pageHost    = preg_replace('/[^a-z0-9.\-]/i', '', $refParts['host'] ?? SOURCE);
+$pagePath    = preg_replace('/[^a-z0-9\/\-_.]/i', '', $refParts['path'] ?? '/') ?: '/';
+$pageRef     = $pagePath . ' | ' . $pageHost . ' | Ref: CV' . ($gclid ? '-AD' : '');
+// Indian numbers entered without a country code get +91
+$mobileIntl  = '+' . (strlen($digits) === 10 ? '91' . $digits : $digits);
+
 // 1) Save to CSV outside public_html (~/civil-leads/leads.csv)
 $home = getenv('HOME') ?: dirname(__DIR__, 5);
 $dir  = rtrim($home, '/') . '/civil-leads';
@@ -68,15 +80,23 @@ if ($fh) {
 }
 
 // 2) Push to CRM API
+// CRM lead format (Dec 2026), same fields as the NRI landing pages
 $payload = json_encode([
-    'lead_date' => $time,
-    'name'      => $name,
-    'mobile'    => $digits,
-    'city'      => '',
-    'status'    => 'Unknown',
-    'source'    => CRM_SOURCE,
-    'ad_name'   => CRM_AD,
-]);
+    'lead_date'    => date('Y-m-d'),
+    'name'         => $name,
+    'mobile'       => $mobileIntl,
+    'city'         => '',
+    'status'       => 'Unknown',
+    'source'       => CRM_SOURCE,
+    'ad_name'      => CRM_AD,
+    'service'      => $matter,
+    'country'      => '',
+    'message'      => '',
+    'page_ref'     => $pageRef,
+    'gclid'        => $gclid,
+    'utm_campaign' => $utmCampaign,
+    'utm_term'     => $utmTerm,
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 $ch = curl_init(CRM_API);
 curl_setopt_array($ch, [
     CURLOPT_POST           => true,
