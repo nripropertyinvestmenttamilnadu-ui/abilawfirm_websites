@@ -12,6 +12,10 @@ RewriteRule ^inc/ - [F,L]
 RewriteRule \.(md|sh|ps1|log|csv)$ - [F,L]
 RewriteRule ^robots\.txt$ robots.php [L]
 
+# Trailing slash on a page (e.g. /thank-you/) -> /thank-you
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
 # Clean URLs: /privacy-policy -> privacy-policy.php
 RewriteCond %{THE_REQUEST} \s/+((?!ajax/|robots\.php)[^?\s]+?)\.php[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]
