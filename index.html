@@ -126,25 +126,6 @@ header.nav{position:sticky;top:0;z-index:50;background:#000;border-bottom:4px so
 .pa a.more{color:var(--gold);font-weight:600;font-size:15px}
 .pa a.more:hover{text-decoration:underline}
 
-/* service detail sections */
-.svc{border-top:1px solid var(--line)}
-.svc.alt{background:var(--ink)}
-.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:46px}
-.svc-block{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px 26px}
-.svc-block.full{grid-column:1/-1}
-.svc-block h3{font-size:21px;margin-bottom:16px;padding-left:14px;border-left:4px solid var(--gold);line-height:1.3}
-.svc-block p{color:var(--muted);font-size:16px;margin-bottom:12px}
-.svc-block p:last-child{margin-bottom:0}
-.svc-block .ticks{margin:0;grid-template-columns:1fr}
-.svc-block .ticks li{color:#ddd;font-size:15px}
-.svc-block .ticks.two{grid-template-columns:1fr 1fr}
-.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-.steps li{counter-increment:s;background:#202020;border-radius:8px;padding:20px 18px;color:var(--muted);font-size:15px}
-.steps li:before{content:counter(s,decimal-leading-zero);display:block;font-size:28px;font-weight:800;color:var(--gold);line-height:1;margin-bottom:10px}
-.steps li b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
-.svc .faq-list{margin-top:6px;max-width:none}
-.svc-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-
 /* team */
 .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px}
 .tm{background:var(--card);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
@@ -225,7 +206,6 @@ footer a:hover{color:var(--gold)}
   .stats .wrap{grid-template-columns:1fr 1fr}
   .foot{grid-template-columns:1fr}
   .mbar{display:grid}
-  .svc-grid{grid-template-columns:1fr}
   body{padding-bottom:54px}
   section{padding:64px 0}
 }
@@ -233,8 +213,6 @@ footer a:hover{color:var(--gold)}
   .wrap{padding:0 16px}
   .grid-4,.team-grid,.why-list,.ticks{grid-template-columns:1fr}
   .team-grid{grid-template-columns:1fr 1fr}
-  .svc-block .ticks.two{grid-template-columns:1fr}
-  .svc-block{padding:22px 18px}
   .form-card{padding:22px}
   .form-head{min-height:0}
   .form-head img{width:120px;margin-top:-50px}
@@ -320,8 +298,7 @@ footer a:hover{color:var(--gold)}
             <option>Money / Loan Recovery</option>
             <option>Contract / Agreement Dispute</option>
             <option>Arbitration</option>
-            <option>Title Verification &amp; Legal Opinion</option>
-            <option>Registration Services</option>
+            <option>Property Document Verification</option>
             <option>Other Services</option>
           </select>
         </div>
@@ -384,23 +361,9 @@ footer a:hover{color:var(--gold)}
       <div class="pa">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
         <h3>Property &amp; Land Disputes</h3>
-        <p>Ownership, possession, partition and ancestral property cases before Chennai courts.</p>
-        <ul><li>Land &amp; possession disputes</li><li>Ancestral property partition</li><li>Boundary &amp; encroachment cases</li></ul>
+        <p>Ownership, possession, partition and ancestral property cases, plus title verification.</p>
+        <ul><li>Land &amp; possession disputes</li><li>Ancestral property partition</li><li>Document verification</li></ul>
         <a href="#contact" class="more">Resolve Your Property Dispute →</a>
-      </div>
-      <div class="pa">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4"/></svg></div>
-        <h3>Title Verification &amp; Legal Opinion</h3>
-        <p>Thorough scrutiny of property documents and a clear written legal opinion before you buy, sell or take a loan.</p>
-        <ul><li>Title deed &amp; parent document scrutiny</li><li>Encumbrance &amp; patta verification</li><li>Legal opinion for purchase &amp; bank loans</li></ul>
-        <a href="#title-verification" class="more">Get Your Title Verified →</a>
-      </div>
-      <div class="pa">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h4"/></svg></div>
-        <h3>Registration Services</h3>
-        <p>Drafting and registration of property and other documents at the Sub-Registrar office.</p>
-        <ul><li>Sale, gift &amp; settlement deeds</li><li>Power of attorney &amp; agreements</li><li>Will &amp; partition deed registration</li></ul>
-        <a href="#registration" class="more">Register Your Document →</a>
       </div>
       <div class="pa">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg></div>
@@ -444,186 +407,6 @@ footer a:hover{color:var(--gold)}
         <ul><li>Commercial arbitration</li><li>Interim relief petitions</li><li>Award challenge &amp; execution</li></ul>
         <a href="#contact" class="more">Speak to an Arbitration Lawyer →</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- TITLE VERIFICATION & LEGAL OPINION -->
-<section class="svc" id="title-verification">
-  <div class="wrap">
-    <div class="eyebrow">Property Due Diligence</div>
-    <h2 class="sec-title">Title Verification &amp; Legal Opinion in Chennai</h2>
-    <p class="sec-sub">Before you buy land, a flat or a house, or pledge property for a loan, our advocates check the complete chain of title and give you a clear written legal opinion, so you know the property is safe to deal with.</p>
-
-    <div class="svc-grid">
-      <div class="svc-block">
-        <h3>What We Verify</h3>
-        <ul class="ticks">
-          <li>Title deeds and the full chain of parent documents</li>
-          <li>Encumbrance Certificate (EC) for mortgages and other charges</li>
-          <li>Patta, chitta, adangal and FMB sketch</li>
-          <li>Seller's identity, ownership and right to sell</li>
-          <li>Legal heirship, succession and partition history</li>
-          <li>Power of attorney validity, if the sale is through an agent</li>
-          <li>Layout and building approvals (DTCP / CMDA) and plan sanction</li>
-          <li>Pending litigation, attachments and court orders</li>
-        </ul>
-      </div>
-
-      <div class="svc-block">
-        <h3>Documents Required</h3>
-        <ul class="ticks">
-          <li>Copy of the current sale deed or title deed</li>
-          <li>Parent / link documents for as many years as available</li>
-          <li>Latest Encumbrance Certificate</li>
-          <li>Patta, chitta and tax receipts</li>
-          <li>Approved layout or building plan, if any</li>
-          <li>Legal heir certificate or death certificate, where applicable</li>
-          <li>Seller's ID proof</li>
-        </ul>
-        <p style="margin-top:16px">Don't have everything? Send us what you have and we'll tell you what's missing.</p>
-      </div>
-
-      <div class="svc-block full">
-        <h3>Our Process</h3>
-        <ol class="steps">
-          <li><b>Share Documents</b>Send copies of the property documents in person, by email or on WhatsApp.</li>
-          <li><b>Document Scrutiny</b>Our advocates examine each document and trace the chain of title.</li>
-          <li><b>Records Check</b>We check the EC, revenue records and approvals, and look for pending cases.</li>
-          <li><b>Clarifications</b>We list any gaps or defects and explain how they can be fixed.</li>
-          <li><b>Legal Opinion</b>You receive a signed written opinion on whether the title is clear and marketable.</li>
-        </ol>
-      </div>
-
-      <div class="svc-block">
-        <h3>Who Needs It</h3>
-        <ul class="ticks">
-          <li>Buyers of land, plots, flats and independent houses</li>
-          <li>NRIs buying property in Chennai and Tamil Nadu</li>
-          <li>Banks and borrowers needing a legal opinion for a home loan or loan against property</li>
-          <li>Families dealing with ancestral or inherited property</li>
-          <li>Builders and developers going into joint development</li>
-        </ul>
-      </div>
-
-      <div class="svc-block">
-        <h3>What You Receive</h3>
-        <ul class="ticks">
-          <li>A signed, written legal opinion on the title</li>
-          <li>A list of documents examined</li>
-          <li>Any defects found and the steps to cure them</li>
-          <li>Advice on the conditions to put in your sale agreement</li>
-          <li>A consultation with the advocate to go through the findings</li>
-        </ul>
-      </div>
-
-      <div class="svc-block full">
-        <h3>Frequently Asked Questions</h3>
-        <div class="faq-list">
-          <details><summary>How many years of documents should be verified?</summary><p>We usually trace the title for at least 30 years, and further back where the history needs it, so that ownership is traced back to a clear source.</p></details>
-          <details><summary>How long does title verification take?</summary><p>It depends on how many documents there are and how complex the history is. We'll give you a timeline once we've seen your documents.</p></details>
-          <details><summary>Can you verify property if I live abroad?</summary><p>Yes. You can send documents by email or WhatsApp, and we'll share the legal opinion digitally and go through it with you by phone or video call.</p></details>
-          <details><summary>Is a bank's legal opinion enough?</summary><p>A bank's opinion protects the bank's loan. An independent opinion from your own advocate protects you as the buyer and covers what matters to you.</p></details>
-        </div>
-      </div>
-    </div>
-
-    <div class="svc-cta">
-      <a href="#contact" class="btn btn-gold">Get Your Title Verified</a>
-      <a href="tel:+918124035811" class="btn btn-outline"><svg><use href="#i-phone"/></svg>Call +91 81240 35811</a>
-    </div>
-  </div>
-</section>
-
-<!-- REGISTRATION SERVICES -->
-<section class="svc alt" id="registration">
-  <div class="wrap">
-    <div class="eyebrow">Document Registration</div>
-    <h2 class="sec-title">Registration Services in Chennai</h2>
-    <p class="sec-sub">We draft your deed, guide you on stamp duty and registration fees, and handle registration at the Sub-Registrar office from start to finish, so your document is correct and legally valid.</p>
-
-    <div class="svc-grid">
-      <div class="svc-block full">
-        <h3>Documents We Register</h3>
-        <ul class="ticks two">
-          <li>Sale deeds</li>
-          <li>Gift deeds</li>
-          <li>Settlement deeds</li>
-          <li>Partition deeds</li>
-          <li>Release deeds</li>
-          <li>Wills</li>
-          <li>General &amp; special power of attorney</li>
-          <li>Sale agreements</li>
-          <li>Lease and rental agreements</li>
-          <li>Mortgage deeds</li>
-          <li>Rectification &amp; cancellation deeds</li>
-          <li>Joint development agreements</li>
-        </ul>
-      </div>
-
-      <div class="svc-block">
-        <h3>Documents Required</h3>
-        <ul class="ticks">
-          <li>Parent documents of the property</li>
-          <li>Latest Encumbrance Certificate and patta</li>
-          <li>ID and address proof of all parties (Aadhaar, PAN)</li>
-          <li>Passport-size photographs of all parties</li>
-          <li>Details of two witnesses with ID proof</li>
-          <li>Power of attorney, if anyone is signing for another person</li>
-        </ul>
-        <p style="margin-top:16px">The exact list depends on the type of document. We confirm it with you before the registration date.</p>
-      </div>
-
-      <div class="svc-block">
-        <h3>Who It's For</h3>
-        <ul class="ticks">
-          <li>Buyers and sellers of property</li>
-          <li>Families transferring property by gift, settlement or partition</li>
-          <li>People making a will</li>
-          <li>NRIs who need a power of attorney to act in India</li>
-          <li>Landlords and tenants</li>
-          <li>Builders and landowners</li>
-        </ul>
-      </div>
-
-      <div class="svc-block full">
-        <h3>Our Process</h3>
-        <ol class="steps">
-          <li><b>Consultation</b>We understand the transaction and check the property documents.</li>
-          <li><b>Drafting</b>Our advocates draft the deed and share it with you for review.</li>
-          <li><b>Stamp Duty &amp; Fees</b>We work out the guideline value, stamp duty and registration fees.</li>
-          <li><b>Slot Booking</b>We prepare the online application and book your appointment at the Sub-Registrar office.</li>
-          <li><b>Registration Day</b>We attend with you at the Sub-Registrar office and see the registration through.</li>
-          <li><b>Collection</b>We help you collect the registered document and advise on the patta transfer.</li>
-        </ol>
-      </div>
-
-      <div class="svc-block full">
-        <h3>Why Use an Advocate for Registration</h3>
-        <ul class="ticks two">
-          <li>Deeds drafted correctly, avoiding costly mistakes later</li>
-          <li>Title checked before you register</li>
-          <li>Correct stamp duty, so there are no penalties or objections</li>
-          <li>Smooth handling at the Sub-Registrar office</li>
-          <li>Clear advice on tax and legal consequences</li>
-          <li>Help with the patta transfer after registration</li>
-        </ul>
-      </div>
-
-      <div class="svc-block full">
-        <h3>Frequently Asked Questions</h3>
-        <div class="faq-list">
-          <details><summary>Do all parties need to be present for registration?</summary><p>Usually all executing parties and two witnesses must be present at the Sub-Registrar office. If someone can't attend, they can act through a registered power of attorney.</p></details>
-          <details><summary>How is stamp duty calculated?</summary><p>Stamp duty and registration fees depend on the type of document and the property's value, which is generally the guideline value or the deal value, whichever is higher. We'll tell you the exact amount for your document.</p></details>
-          <details><summary>Does a will have to be registered?</summary><p>Registering a will is not compulsory, but it is strongly recommended because it makes the will much harder to challenge later.</p></details>
-          <details><summary>Can an NRI register a document without coming to India?</summary><p>Yes. An NRI can execute a power of attorney abroad, attested as the law requires, so that a trusted person can register the document in India. We'll guide you through the steps.</p></details>
-        </div>
-      </div>
-    </div>
-
-    <div class="svc-cta">
-      <a href="#contact" class="btn btn-gold">Register Your Document</a>
-      <a href="tel:+918124035811" class="btn btn-outline"><svg><use href="#i-phone"/></svg>Call +91 81240 35811</a>
     </div>
   </div>
 </section>
@@ -761,8 +544,7 @@ footer a:hover{color:var(--gold)}
           <option>Money / Loan Recovery</option>
           <option>Contract / Agreement Dispute</option>
           <option>Arbitration</option>
-          <option>Title Verification &amp; Legal Opinion</option>
-          <option>Registration Services</option>
+          <option>Property Document Verification</option>
           <option>Other Services</option>
         </select>
       </div>
