@@ -21,8 +21,10 @@ fields. Server folder: `domains/tamilnadunrilegalservices.com/public_html/landin
 Deploy with `./deploy.sh tamilnadunrilegalservices-landing1`. Its canonical URL points to the
 original page so search engines don't treat it as duplicate content.
 
-The files at the repo root (`index.html`, `thank-you.html`, `ajax/contact-enquiry.php`)
-are the temporary **civil lawyers landing page** (civil.abilawfirm.in).
+The files at the repo root (`index.php`, `thank-you.php`, `inc/`, `assets/`, `ajax/`, `.htaccess`)
+are the **civil lawyers landing page** (civil.abilawfirm.in, LIVE, Google Ads). Settings and the
+hero text for each `?service=` are in `inc/config.php`. Deploy with `./deploy.sh civil`.
+`index.html` / `thank-you.html` are the old version, kept only as a fallback.
 
 ## Setup (for collaborators)
 

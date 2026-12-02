@@ -4,7 +4,7 @@ Three sites live in this repo. All are hosted on one Hostinger account that also
 
 | Folder | Live address | Status |
 |---|---|---|
-| repo root (`index.html`, `thank-you.html`, `ajax/`) | civil.abilawfirm.in | Live, Google Ads |
+| repo root (`index.php`, `thank-you.php`, `inc/`, `assets/`, `ajax/`, `.htaccess`) | civil.abilawfirm.in | **Live, Google Ads.** Hero changes with `?service=civil|property|criminal|registration|high-court`. `index.html`/`thank-you.html` are the old version, kept only as a fallback |
 | `tamilnadunrilegalservices-landing/` | https://landing.tamilnadunrilegalservices.com | **Live, Google Ads** |
 | `tamilnadunrilegalservices-landing1/` | https://landing1.tamilnadunrilegalservices.com | Copy of the NRI page with optional free-text Country/Service. Leads: `~/nri-landing1-leads/` |
 | `website-1/` | https://aerial-darkgreen-llama-59.hostingersite.com (staging for the new abilawfirm.in) | Not launched |
@@ -18,10 +18,11 @@ Three sites live in this repo. All are hosted on one Hostinger account that also
 4. **Keep the sites separate.** Working on one site must not change or redeploy another.
 5. **Never change DNS nameservers.** abilawfirm.in and tamilnadunrilegalservices.com (main site + www) stay on **Wix**; only these A records point to Hostinger (93.127.208.106): `civil`, `crm`, `cases` (abilawfirm.in) and `landing` (tamilnadunrilegalservices.com).
 6. **Never commit `.env`** (Hostinger SSH + DB passwords). Share it privately.
-7. Don't send test enquiries through LIVE forms unless needed: they create real CRM leads. Label any test "TEST … (please delete)".
+7. **Never deploy a page that still contains `[CONFIRM: ...]`** placeholders (check: `grep -rn CONFIRM`).
+8. Don't send test enquiries through LIVE forms unless needed: they create real CRM leads. Label any test "TEST … (please delete)".
 
 ## Deploy
-Mac/Linux: `./deploy.sh website-1` or `./deploy.sh tamilnadunrilegalservices-landing`
+Mac/Linux: `./deploy.sh civil`, `./deploy.sh website-1` or `./deploy.sh tamilnadunrilegalservices-landing`
 Windows: `powershell -ExecutionPolicy Bypass -File .\deploy.ps1 <same name>`
 Hostinger blocks SSH for a few minutes after many logins in a row: wait and retry.
 No local PHP: check syntax on the server with `php -l` over SSH.

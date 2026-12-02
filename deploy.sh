@@ -1,6 +1,7 @@
 #!/bin/bash
 # Deploy one website folder to its Hostinger temporary domain (Mac / Linux).
-# Usage:  ./deploy.sh website-1
+# Usage:  ./deploy.sh civil
+#         ./deploy.sh website-1
 #         ./deploy.sh tamilnadunrilegalservices-landing
 # Uploads/overwrites files only. It NEVER deletes anything on Hostinger.
 # Uses the SSH password from .env (via the built-in `expect` tool).
@@ -20,14 +21,21 @@ case "$SITE" in
   tamilnadunrilegalservices-landing1)
              DOMAIN="landing1.tamilnadunrilegalservices.com"
              REMOTE_DIR="domains/tamilnadunrilegalservices.com/public_html/landing1" ;;
-  *) echo "Usage: ./deploy.sh website-1|tamilnadunrilegalservices-landing|tamilnadunrilegalservices-landing1"; exit 1 ;;
+  # Civil landing page (LIVE, Google Ads): files at the repo root
+  civil)     DOMAIN="civil.abilawfirm.in"
+             REMOTE_DIR="domains/abilawfirm.in/public_html/civil" ;;
+  *) echo "Usage: ./deploy.sh civil|website-1|tamilnadunrilegalservices-landing|tamilnadunrilegalservices-landing1"; exit 1 ;;
 esac
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 set -a; source "$ROOT/.env"; set +a
 
 TAR="$(mktemp -t "$SITE-deploy").tar"
-COPYFILE_DISABLE=1 tar -cf "$TAR" --no-xattrs --no-mac-metadata --exclude='.DS_Store' --exclude='*.md' -C "$ROOT/$SITE" .
+if [ "$SITE" = civil ]; then   # only the civil page's own files, never the other site folders
+  COPYFILE_DISABLE=1 tar -cf "$TAR" --no-xattrs --no-mac-metadata --exclude='.DS_Store' -C "$ROOT" index.php thank-you.php .htaccess inc assets ajax/contact-enquiry.php
+else
+  COPYFILE_DISABLE=1 tar -cf "$TAR" --no-xattrs --no-mac-metadata --exclude='.DS_Store' --exclude='*.md' -C "$ROOT/$SITE" .
+fi
 
 EXP="$(mktemp -t deploy-expect)"
 trap 'rm -f "$EXP" "$TAR"' EXIT
