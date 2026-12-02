@@ -11,7 +11,7 @@ require_once __DIR__ . '/../inc/config.php';
 
 // ===== CONFIG =====
 const CRM_API    = 'https://akngroups.in/api/add_lead_api.php';
-const CRM_SOURCE = 'NRI Website';
+const CRM_SOURCE = 'Google Ads';
 const LEAD_EMAIL = '';            // optional: email address to also receive leads (leave '' to skip)
 const LEAD_DIR   = 'nri-landing1-leads';   // separate backup file for the landing1 copy
 // ==================
@@ -36,7 +36,14 @@ $mobile  = preg_replace('/[^0-9+]/', '', $_POST['mobile'] ?? '');
 $matter  = trim(strip_tags($_POST['matter']  ?? 'Other'));
 $country =mb_substr(trim(strip_tags($_POST['country'] ?? '')), 0, 40);
 $message = trim(strip_tags($_POST['message'] ?? ''));
-$pageUrl = substr(preg_replace('/[^a-z0-9\/\-_.]/i', '', $_POST['page'] ?? ''), 0, 120);
+// page_ref, e.g. "/ | landing.tamilnadunrilegalservices.com | Ref: US-AD" (built by site.js v2;
+// the gclid it appends is dropped here because it is sent in its own field)
+$pageRaw = preg_replace('/\s*\|\s*gclid:.*$/i', '', (string)($_POST['page'] ?? ''));
+$pageUrl = trim(mb_substr(preg_replace('/[^a-z0-9\/\-_.:| ]/i', '', $pageRaw), 0, 200));
+// Google Ads click id and campaign details (captured by site.js from the ad URL)
+$gclid       = substr(preg_replace('/[^a-z0-9_\-]/i', '', $_POST['gclid'] ?? ''), 0, 200);
+$utmCampaign = mb_substr(trim(strip_tags($_POST['utm_campaign'] ?? '')), 0, 100);
+$utmTerm     = mb_substr(trim(strip_tags($_POST['utm_term'] ?? '')), 0, 100);
 
 $errors = [];
 if (mb_strlen($name) < 2 || mb_strlen($name) > 80) {
@@ -68,7 +75,7 @@ if ($fh) {
     if (flock($fh, LOCK_EX)) {
         // prefix cells starting with = + - @ to stop spreadsheet formula injection
         $safe = array_map(fn($v) => preg_match('/^[=+\-@]/', $v) ? "'" . $v : $v,
-            [$time, $name, $mobile, $country, $matter, $pageUrl, $ip, $env]);
+            [$time, $name, $mobile, $country, $matter, $pageUrl, $ip, $env, $message, $gclid, $utmCampaign, $utmTerm]);
         fputcsv($fh, $safe);
         flock($fh, LOCK_UN);
     }
@@ -77,15 +84,23 @@ if ($fh) {
 
 // 2) Push to CRM API (live domain only, so testing never creates fake leads)
 if (IS_LIVE) {
+    // CRM lead format (Dec 2026)
     $payload = json_encode([
-        'lead_date' => $time,
-        'name'      => $name,
-        'mobile'    => $digits,
-        'city'      => $country,
-        'status'    => 'Unknown',
-        'source'    => CRM_SOURCE,
-        'ad_name'   => 'NRI',   // must match an "Ad name" option in the CRM, otherwise it shows "Unknown"
-    ]);
+        'lead_date'    => date('Y-m-d'),
+        'name'         => $name,
+        'mobile'       => '+' . $digits,
+        'city'         => '',
+        'status'       => 'Unknown',
+        'source'       => CRM_SOURCE,
+        'ad_name'      => 'NRI',   // must match an "Ad name" option in the CRM, otherwise it shows "Unknown"
+        'service'      => $matter,
+        'country'      => $country,
+        'message'      => $message,
+        'page_ref'     => $pageUrl,
+        'gclid'        => $gclid,
+        'utm_campaign' => $utmCampaign,
+        'utm_term'     => $utmTerm,
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     $ch = curl_init(CRM_API);
     curl_setopt_array($ch, [
         CURLOPT_POST           => true,
