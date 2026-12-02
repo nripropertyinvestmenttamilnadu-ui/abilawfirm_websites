@@ -15,7 +15,7 @@ const PHONE       = '+917397320417';
 const PHONE_SHOW  = '+91 73973 20417';
 const WA_NUMBER   = '917397320417';
 const EMAIL       = 'tamilnadunrilegalservices@gmail.com';
-const ADDRESS     = '105/51 Rahmat Manzil, 1st Floor, Armenian Street, George Town, Chennai, Tamil Nadu 600001';
+const ADDRESS     = '105/51 Rahman Manzil, 1st Floor, Armenian Street, George Town, Chennai, Tamil Nadu 600001';
 const ADDRESS_NOTE = 'Opposite the Madras High Court';
 const CONSULT_FEE = '₹5,000';
 

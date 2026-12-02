@@ -43,7 +43,7 @@ $faqSchema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEnt
   '@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $allFaqs)];
 $org = ['@context' => 'https://schema.org', '@type' => 'LegalService', 'name' => BRAND, 'url' => SITE_URL . '/',
   'telephone' => PHONE, 'email' => EMAIL, 'image' => SITE_URL . '/assets/img/founder.jpg',
-  'address' => ['@type' => 'PostalAddress', 'streetAddress' => '105/51 Rahmat Manzil, 1st Floor, Armenian Street, George Town',
+  'address' => ['@type' => 'PostalAddress', 'streetAddress' => '105/51 Rahman Manzil, 1st Floor, Armenian Street, George Town',
     'addressLocality' => 'Chennai', 'addressRegion' => 'Tamil Nadu', 'postalCode' => '600001', 'addressCountry' => 'IN'],
   'founder' => ['@type' => 'Person', 'name' => 'Abirami Radhakrishnan'],
   'areaServed' => ['@type' => 'State', 'name' => 'Tamil Nadu']];
