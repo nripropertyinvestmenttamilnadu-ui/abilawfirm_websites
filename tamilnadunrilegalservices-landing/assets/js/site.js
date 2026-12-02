@@ -83,6 +83,17 @@
     }
   }
 
+  // Service buttons ("Discuss your divorce case" etc.): pre-select that service in every form,
+  // then let the link scroll to the form as normal
+  document.querySelectorAll('a[data-service]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var svc = a.getAttribute('data-service');
+      document.querySelectorAll('.lead-form select[name="matter"]').forEach(function (sel) { sel.value = svc; });
+      var form = document.querySelector('#contact .lead-form');
+      if (form) setTimeout(function () { try { form.querySelector('[name="name"]').focus({ preventScroll: true }); } catch (e) {} }, 400);
+    });
+  });
+
   // Enquiry forms
   document.querySelectorAll('.lead-form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
@@ -107,7 +118,11 @@
       fetch('/ajax/contact-enquiry.php', { method: 'POST', body: data })
         .then(function (r) { return r.json(); })
         .then(function (res) {
-          if (res.status === 'success') { window.location = '/thank-you'; return; }
+          if (res.status === 'success') {
+            // lets the thank-you page fire the form conversion once (not on refresh or direct visits)
+            try { sessionStorage.setItem('leadSent', '1'); } catch (e) {}
+            window.location = '/thank-you'; return;
+          }
           if (res.errors) {
             Object.keys(res.errors).forEach(function (f) {
               var input = form.querySelector('[name="' + f + '"]');

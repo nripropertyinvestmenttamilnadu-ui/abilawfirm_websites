@@ -57,7 +57,7 @@ if ($errors) {
     echo json_encode(['status' => 'error', 'message' => 'Please correct the highlighted fields.', 'errors' => $errors]);
     exit;
 }
-$matter  = mb_substr($matter, 0, 80);
+$matter  = mb_substr($matter, 0, 80) ?: 'Other';   // "Select service" left unchanged
 $message = mb_substr(preg_replace('/\s+/', ' ', $message), 0, 1000);
 
 date_default_timezone_set('Asia/Kolkata');

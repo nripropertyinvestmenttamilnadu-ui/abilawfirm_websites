@@ -26,3 +26,64 @@
   .field-row{grid-template-columns:1fr;gap:0}
   .nav .logo-chip img{height:36px}
 }
+
+/* ===== Dec 2026: all-services page ===== */
+/* Form heading is an h2 (one h1 per page, logical heading order) */
+.form-head .fh{font-size:28px;line-height:1.25;font-weight:700}
+.form-head p{padding-bottom:20px;margin-top:8px}
+.hero-home .form-head .fh{font-size:25px}
+.modal .form-head .fh{font-size:24px}
+.form-note b{color:#111}
+
+/* "Tamil Nadu cases only" badge */
+.hero-tags{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+.hero-tags .eyebrow{margin:0}
+.tn-badge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#111;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;border-radius:40px;padding:5px 12px 5px 10px;white-space:nowrap}
+.tn-badge svg{width:15px;height:15px;color:#111;margin:0}
+.topbar .tn-badge{font-size:11px;padding:3px 10px 3px 8px;margin-right:10px;vertical-align:1px}
+.topbar .tn-badge svg{color:#111;margin:0;width:13px;height:13px}
+.hero-home .lead{margin-bottom:22px}
+.vc-note{display:flex;align-items:center;gap:8px;margin-top:16px;color:#cfcfcf;font-size:15px}
+.vc-note svg{width:18px;height:18px;color:var(--gold);flex:none}
+.nav ul{gap:24px}
+
+/* Countries trust strip */
+.trust-strip{background:#111;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust-strip .wrap{display:flex;align-items:center;gap:12px;padding-top:16px;padding-bottom:16px}
+.trust-strip svg{width:22px;height:22px;color:var(--gold);flex:none}
+.trust-strip p{color:#cfcfcf;font-size:15px}
+.trust-strip b{color:var(--gold)}
+
+/* Services overview: 5 cards */
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:44px}
+.grid-5 .pa{padding:24px 20px}
+.grid-5 .pa h3{font-size:19px}
+
+/* Service sections */
+.svc-detail .svc-grid{align-items:start}
+.steps-3{grid-template-columns:1fr;gap:12px}
+.steps-3 li{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:16px}
+.steps-3 li:before{grid-row:span 2;margin:0;font-size:24px}
+.steps-3 li b{margin-bottom:2px}
+.svc-detail .svc-cta{margin-top:22px}
+.svc-detail .ticks li{margin-bottom:4px}
+.docs-note{border-top:1px solid var(--line);padding-top:14px;margin-top:18px;font-size:15px!important}
+mark.confirm{background:#ffe08a;color:#5a3a00;padding:0 4px;border-radius:3px;font-size:.9em;font-weight:600}
+
+/* FAQ groups */
+.faq-group{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:36px 0 4px}
+.faq-group:first-child{margin-top:0}
+
+@media (max-width:1100px){
+  .grid-5{grid-template-columns:repeat(3,1fr)}
+  .nav ul{gap:18px;font-size:15px}
+}
+@media (max-width:600px){
+  .grid-5{grid-template-columns:1fr;gap:12px}
+  .grid-5 .pa{padding:18px 16px}
+  .grid-5 .pa p{margin-bottom:10px}
+  .trust-strip .wrap{align-items:flex-start}
+  .trust-strip p{font-size:14px}
+  .tn-badge{font-size:12px}
+  .form-head .fh{font-size:23px}
+}

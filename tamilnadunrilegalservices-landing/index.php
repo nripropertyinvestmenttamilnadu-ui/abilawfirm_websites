@@ -1,35 +1,151 @@
 <?php
 require __DIR__ . '/inc/layout.php';
 
-$faqs = [
-  ['Do I need to travel to India for my property or legal matter?', 'In most cases, no. With a properly executed power of attorney we can obtain documents, verify property, register deeds and conduct court cases on your behalf. Consultations happen on video call.'],
-  ['How do I give a power of attorney from abroad?', 'You sign the POA before the Indian Embassy or Consulate, or before a notary with an apostille, depending on your country. Once it reaches India it is stamped and, where needed, registered. We guide you through each step and draft the POA for you.'],
-  ['I gave a power of attorney to a relative and suspect misuse. Can you check quietly?', 'Yes. Our property verification reviews the full ownership record, including mutation and transaction entries, without contacting the POA holder. If an unauthorised transfer is found, we advise you on cancelling the POA and challenging the transaction.'],
-  ['The property documents are in Tamil. Will I understand the report?', 'Yes. We provide English translations of the key property documents and explain the findings to you on a call.'],
-  ['Will the report include photographs of the property?', 'Yes. Our local team visits the property, checks who is occupying it and includes photographs in the report.'],
-  ['Can you verify ancestral, agricultural or commercial property?', 'Yes. We verify all types of property: ancestral, agricultural, residential and commercial.'],
-  ['How much does a consultation cost?', 'A detailed consultation on video call costs ' . CONSULT_FEE . '. We review your documents and give you our legal opinion, followed by a clear quote for the work, with no hidden charges.'],
-  ['Can NRIs buy agricultural land in India?', 'No. NRIs can buy residential and commercial property, but not agricultural land, plantation property or farmhouses. NRIs can, however, inherit agricultural land.'],
+// Text helper: escapes, then highlights any "[CONFIRM: ...]" placeholder so it is easy to spot.
+// Every [CONFIRM] must be replaced with confirmed wording (or removed) before going live.
+function t($s) { return preg_replace('/\[CONFIRM[^\]]*\]/', '<mark class="confirm">$0</mark>', e($s)); }
+
+// FAQs grouped by service: [question, answer]. Answers are plain text.
+$faqGroups = [
+  'Divorce & Family' => [
+    ['Can I get a divorce in Tamil Nadu while living abroad?', 'In many cases, yes. We file and conduct the case through a power of attorney, and you join the hearings that need you either in person or by video conferencing where the court permits. [CONFIRM: which stages need the party personally, e.g. recording consent in a mutual consent divorce]'],
+    ['How long does a mutual consent divorce take?', 'It depends on the court and the facts of the case. The law provides a waiting period of six months after the first motion, which the court can waive in suitable cases. [CONFIRM: typical timeline in Tamil Nadu family courts]'],
+    ['My spouse has filed a case against me in Tamil Nadu. What should I do?', 'Do not ignore the notice or summons. Send us the papers on WhatsApp. We review them, tell you the next hearing date and what needs to be filed, and can appear for you.'],
+    ['Can you help with child custody when one parent lives abroad?', 'Yes. We handle custody and visitation petitions in Tamil Nadu family courts, including where the parents live in different countries. The court decides based on the welfare of the child.'],
+  ],
+  'Property' => [
+    ['The property documents are in Tamil. Will I understand the report?', 'Yes. We provide English translations of the key property documents and explain the findings to you on a call.'],
+    ['Will the report include photographs of the property?', 'Yes. Our local team visits the property, checks who is occupying it and includes photographs in the report.'],
+    ['Can you verify ancestral, agricultural or commercial property?', 'Yes. We verify all types of property: ancestral, agricultural, residential and commercial.'],
+    ['Can NRIs buy agricultural land in India?', 'No. NRIs can buy residential and commercial property, but not agricultural land, plantation property or farmhouses. NRIs can, however, inherit agricultural land.'],
+  ],
+  'Power of Attorney' => [
+    ['How do I give a power of attorney from abroad?', 'You sign the POA before the Indian Embassy or Consulate, or before a notary with an apostille, depending on your country. Once it reaches India it is stamped and, where needed, registered. We guide you through each step and draft the POA for you.'],
+    ['I gave a power of attorney to a relative and suspect misuse. Can you check quietly?', 'Yes. Our property verification reviews the full ownership record, including mutation and transaction entries, without contacting the POA holder. If an unauthorised transfer is found, we advise you on cancelling the POA and challenging the transaction.'],
+    ['Can I cancel a power of attorney I gave earlier?', 'Yes. A POA can generally be revoked by a cancellation deed and notice to the holder. We also check whether anything was already done under it. [CONFIRM: cancellation process for a POA signed abroad, and whether the cancellation deed must be registered]'],
+    ['Does the POA have to be stamped or registered in Tamil Nadu?', 'A POA signed abroad has to be adjudicated (stamp duty paid) after it reaches India, within a time limit. [CONFIRM: time limit, e.g. 3 months from receipt in India] [CONFIRM: when registration at the Sub-Registrar office is required, e.g. POAs relating to immovable property] We handle both for you.'],
+  ],
+  'Legal Heir & Succession' => [
+    ['What is the difference between a legal heir certificate and a succession certificate?', 'A legal heir certificate identifies the heirs of the person who has died and is used for things like patta transfer, pension and service benefits. A succession certificate is issued by a civil court and is usually needed to claim bank deposits, shares and other debts and securities. [CONFIRM: wording]'],
+    ['Can I apply for a legal heir certificate while living abroad?', 'Yes. Through a power of attorney, a family member in India or our team can apply on your behalf. [CONFIRM: whether all heirs must sign or appear]'],
+    ['Is probate needed for a will in Tamil Nadu?', 'It depends on the will and where the property is. [CONFIRM: when probate is required, e.g. wills relating to property in Chennai] We advise you after reading the will.'],
+    ['How is family property divided if one heir lives abroad?', 'If all the heirs agree, by a registered partition deed, which an NRI heir can sign through a power of attorney. If they do not agree, a partition suit can be filed in the civil court.'],
+  ],
+  'Fees, Travel & Time Zones' => [
+    ['Do I need to travel to India for my property or legal matter?', 'In most cases, no. With a properly executed power of attorney we can obtain documents, verify property, register deeds and conduct court cases on your behalf. Consultations happen on video call.'],
+    ['How much does a consultation cost?', 'A detailed consultation on video call costs ' . CONSULT_FEE . '. We review your documents and give you our legal opinion, followed by a clear quote for the work, with no hidden charges.'],
+    ['Can we talk at a time that suits my time zone?', 'Yes. Consultations are on video call at a time that works for you, whether you are in the Gulf, Europe, North America or Asia-Pacific. [CONFIRM: consultation hours in IST]'],
+    ['Do you handle matters outside Tamil Nadu?', 'No. We handle Tamil Nadu matters only: cases in Tamil Nadu courts, and property and records located in Tamil Nadu.'],
+  ],
 ];
+$allFaqs = array_merge(...array_values($faqGroups));
 $faqSchema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => [
-  '@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faqs)];
+  '@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $allFaqs)];
 $org = ['@context' => 'https://schema.org', '@type' => 'LegalService', 'name' => BRAND, 'url' => SITE_URL . '/',
   'telephone' => PHONE, 'email' => EMAIL, 'image' => SITE_URL . '/assets/img/founder.jpg',
-  'address' => ['@type' => 'PostalAddress', 'streetAddress' => '1st Floor, 105/51, Armenian Street, George Town',
+  'address' => ['@type' => 'PostalAddress', 'streetAddress' => '105/51 Rahmat Manzil, 1st Floor, Armenian Street, George Town',
     'addressLocality' => 'Chennai', 'addressRegion' => 'Tamil Nadu', 'postalCode' => '600001', 'addressCountry' => 'IN'],
-  'founder' => ['@type' => 'Person', 'name' => 'Abirami Radhakrishnan'], 'areaServed' => 'Tamil Nadu'];
+  'founder' => ['@type' => 'Person', 'name' => 'Abirami Radhakrishnan'],
+  'areaServed' => ['@type' => 'State', 'name' => 'Tamil Nadu']];
 
-page_header('NRI Legal Services in Tamil Nadu | NRI Property Lawyers, Chennai | ' . BRAND,
-  'Legal help for NRIs with property and family matters in Tamil Nadu: property verification with photos, document retrieval, POA misuse, disputes, tenants and inheritance. No need to travel.',
-  '/', false, [$org, $faqSchema]);
+// One full section per service. Each "cta" service must match an option in $SERVICES (inc/config.php).
+$sections = [
+  ['id' => 'divorce', 'icon' => 'family', 'eyebrow' => 'NRI Divorce & Family',
+   'title' => 'Divorce and Family Cases in Tamil Nadu, While You Live Abroad',
+   'intro' => 'Family cases are hard enough without flying back for every hearing. We represent NRIs in Tamil Nadu family courts and keep you updated at each stage, in your time zone.',
+   'items' => [
+     ['Mutual consent divorce', 'joint petition, settlement terms and the court process'],
+     ['Contested divorce', 'filing a case, or defending one filed against you in Tamil Nadu'],
+     ['Maintenance and alimony', 'claims and replies'],
+     ['Child custody and visitation', 'including parents living in different countries'],
+     ['NRI marriage issues', 'disputes that arise after one spouse has moved abroad'],
+   ],
+   'steps' => [
+     ['Video consultation', 'We understand your situation and explain the right route: mutual consent or contested.'],
+     ['Power of attorney and filing', 'You sign a POA where you live. We draft and file the petition in the right family court in Tamil Nadu.'],
+     ['Hearings handled for you', 'We appear for you. Where your presence is needed, we tell you in advance and use video conferencing where the court permits. [CONFIRM: which hearings allow video conferencing]'],
+   ],
+   'docs' => 'Documents usually needed: marriage certificate (or proof of marriage), passport and visa copies, address proof, children\'s birth certificates if any, and any notice or court papers you have received. [CONFIRM: full document list]',
+   'cta' => ['Discuss your divorce case', 'Divorce / Family']],
+
+  ['id' => 'property', 'icon' => 'home', 'eyebrow' => 'NRI Property',
+   'title' => 'Your Property in Tamil Nadu, Checked and Protected',
+   'intro' => 'Whether it\'s ancestral land, a flat you bought years ago or property you plan to buy, we tell you in plain English who owns it, who occupies it and whether anything is wrong, and act if it is.',
+   'items' => [
+     ['Property verification', 'ownership history, encumbrance check, site visit, photos and English translations'],
+     ['Property documents', 'certified sale deeds, EC, patta and chitta, FMB sketch and tax receipts'],
+     ['Disputes and encroachment', 'illegal possession, boundary disputes and cancellation of fraudulent deeds'],
+     ['Tenants', 'rental agreements, unpaid rent and tenants who won\'t vacate'],
+     ['Sale and purchase', 'title checks, agreements and registration through POA, with FEMA-compliant payments'],
+   ],
+   'steps' => [
+     ['Send what you have', 'Address, survey number and any old documents, on WhatsApp or email.'],
+     ['We check records and visit', 'Certified copies, encumbrance check, and a site visit with photos.'],
+     ['Report and action', 'We explain the findings on a call. If there is a problem, we act through your POA.'],
+   ],
+   'cta' => ['Verify my property', 'Property Verification']],
+
+  ['id' => 'poa', 'icon' => 'key', 'eyebrow' => 'Power of Attorney',
+   'title' => 'Power of Attorney, Done Right From the Start',
+   'intro' => 'A power of attorney lets a trusted person, or our team, act for you in Tamil Nadu. A badly drafted or wrongly attested POA can be rejected when it is used, or misused. We make sure it works for its purpose.',
+   'items' => [
+     ['Drafting', 'general or specific POAs for sale, purchase, registration, court cases and other work'],
+     ['Attestation abroad', 'at the Indian Embassy or Consulate, or before a notary with an apostille, depending on your country [CONFIRM: wording]'],
+     ['Adjudication and registration in Tamil Nadu', 'stamp duty and, where needed, registration after the POA arrives [CONFIRM: time limit]'],
+     ['Revoking a POA', 'cancellation deed and notice to the holder'],
+     ['Misused POA', 'checking the records quietly and challenging unauthorised sales'],
+   ],
+   'steps' => [
+     ['Tell us the purpose', 'We draft the POA for exactly what needs to be done and send it to you.'],
+     ['Sign where you live', 'We guide you through the embassy, consulate or notary and apostille, and you courier the original.'],
+     ['We complete it in Tamil Nadu', 'Adjudication, registration where needed, and then we use it for your work.'],
+   ],
+   'cta' => ['Get help with a POA', 'Power of Attorney']],
+
+  ['id' => 'heir', 'icon' => 'tree', 'eyebrow' => 'Legal Heir & Succession',
+   'title' => 'Legal Heir Certificate, Succession and Family Property',
+   'intro' => 'After the loss of a family member, property and bank assets in Tamil Nadu cannot be transferred until the right certificates are in place. We handle the process for the family, including members who live abroad.',
+   'items' => [
+     ['Legal heir certificate', 'application and follow-up [CONFIRM: issuing office and online process]'],
+     ['Succession certificate', 'from the civil court, for bank deposits, shares and other securities'],
+     ['Probate of a will', 'where required [CONFIRM: when probate is mandatory]'],
+     ['Patta transfer', 'updating revenue records into the heirs\' names'],
+     ['Partition of family property', 'by registered partition deed, or through a partition suit'],
+   ],
+   'steps' => [
+     ['Share the family details', 'Death certificate, family tree and property details.'],
+     ['We prepare and file', 'Applications, affidavits and petitions, coordinating with family in India and abroad.'],
+     ['Certificates and transfer', 'We follow up until the certificates are issued and records are in the heirs\' names.'],
+   ],
+   'cta' => ['Discuss your inheritance', 'Legal Heir / Succession']],
+
+  ['id' => 'wills-tax', 'icon' => 'receipt', 'eyebrow' => 'Wills & Tax', 'short' => true,
+   'title' => 'Wills for Indian Assets, and Tax on Property Sales',
+   'intro' => 'Plan ahead for your property in India and stay compliant when you sell.',
+   'items' => [
+     ['Wills', 'for your assets in India, drafted clearly so they are easy to carry out'],
+     ['DTAA', 'guidance on Indian income so you are not taxed twice [CONFIRM: handled in-house or with a chartered accountant]'],
+     ['TDS on property sale', 'by NRIs, including lower-deduction certificates [CONFIRM]'],
+     ['Repatriation', 'of sale proceeds abroad within RBI limits [CONFIRM: current limit]'],
+   ],
+   'steps' => [
+     ['Consultation', 'We understand your assets and what you want to achieve.'],
+     ['Draft and plan', 'We draft the will or set out the tax and repatriation steps.'],
+     ['Complete', 'Signing, registration where needed, and filings in India.'],
+   ],
+   'cta' => ['Ask about wills or tax', 'Will / Estate']],
+];
+
+page_header($PAGE['title'], $PAGE['desc'], '/', false, [$org, $faqSchema]);
 ?>
 
-<!-- HERO -->
+<!-- HERO (text changes with ?service=divorce|property|poa|heir|general, see inc/config.php) -->
 <section class="hero hero-home" id="top">
   <div class="wrap">
     <div>
-      <div class="eyebrow">For Indians Living Abroad</div>
-      <h1>Your Property &amp; Legal Matters in Tamil Nadu, <span class="gold">Handled While You Live Abroad</span></h1>
+      <div class="hero-tags"><span class="tn-badge"><?= icon('pin') ?>Tamil Nadu cases only</span><span class="eyebrow"><?= e($PAGE['eyebrow']) ?></span></div>
+      <h1><?= e($PAGE['h1']) ?> <span class="gold"><?= e($PAGE['h1gold']) ?></span></h1>
+      <p class="lead"><?= e($PAGE['lead']) ?></p>
       <div class="kpis">
         <div><b>No Travel</b><span>we act for you via POA</span></div>
         <div><b>10+ Years</b><span>in Chennai courts</span></div>
@@ -37,19 +153,84 @@ page_header('NRI Legal Services in Tamil Nadu | NRI Property Lawyers, Chennai | 
         <div><b>Any Time Zone</b><span>video consultations</span></div>
       </div>
       <ul class="hero-points">
-        <li><span><b>Founded by an advocate who lived in the USA</b> and knows NRI challenges first-hand</span></li>
-        <li><span><b>Property verified on the ground</b>, with photos and English translations</span></li>
-        <li><span><b>Transparent quote upfront</b>, no hidden charges</span></li>
-        <li><span><b>Regular updates</b> on WhatsApp &amp; email, in your time zone</span></li>
+        <?php foreach ($PAGE['points'] as [$b, $rest]): ?><li><span><b><?= e($b) ?></b><?= e($rest) ?></span></li><?php endforeach; ?>
       </ul>
       <div class="ctas">
         <a href="#contact" class="btn btn-gold">Book a Video Consultation</a>
         <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-wa"><?= icon('wa') ?>WhatsApp Us</a>
       </div>
+      <p class="vc-note"><?= icon('video') ?>Video consultation in your time zone: <?= CONSULT_FEE ?></p>
     </div>
-    <div id="contact"><?= lead_form() ?></div>
+    <div id="contact"><?= lead_form($PAGE['form'], true, $PAGE['service']) ?></div>
   </div>
 </section>
+
+<div class="trust-strip">
+  <div class="wrap"><?= icon('globe') ?><p><b>Clients in</b> UAE · Saudi Arabia · Kuwait · Qatar · Oman · Bahrain · UK · USA · Canada · Singapore · Malaysia · Australia</p></div>
+</div>
+
+<!-- SERVICES OVERVIEW -->
+<section id="services" class="svc-overview">
+  <div class="wrap">
+    <div class="eyebrow">Our Services for NRIs</div>
+    <h2 class="sec-title">How We Help, Wherever You Live</h2>
+    <p class="sec-sub">Family, property and succession matters in Tamil Nadu, handled end to end by our advocates in Chennai.</p>
+    <div class="grid-5">
+      <a class="pa" href="#divorce"><div class="ic"><?= icon('family') ?></div><h3>Divorce &amp; Family</h3><p>Mutual and contested divorce, maintenance, child custody and NRI marriage issues.</p><span class="more">Divorce &amp; family →</span></a>
+      <a class="pa" href="#property"><div class="ic"><?= icon('home') ?></div><h3>Property</h3><p>Verification with photos, documents, disputes, encroachment, tenants, sale and purchase.</p><span class="more">Property →</span></a>
+      <a class="pa" href="#poa"><div class="ic"><?= icon('key') ?></div><h3>Power of Attorney</h3><p>Drafting, attestation abroad, use in Tamil Nadu and revoking a misused POA.</p><span class="more">Power of attorney →</span></a>
+      <a class="pa" href="#heir"><div class="ic"><?= icon('tree') ?></div><h3>Legal Heir &amp; Succession</h3><p>Legal heir and succession certificates, probate, patta transfer and partition.</p><span class="more">Legal heir →</span></a>
+      <a class="pa" href="#wills-tax"><div class="ic"><?= icon('receipt') ?></div><h3>Wills &amp; Tax</h3><p>Wills for Indian assets, DTAA, TDS on property sale and repatriation.</p><span class="more">Wills &amp; tax →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ONE SECTION PER SERVICE -->
+<?php foreach ($sections as $i => $s): ?>
+<section class="svc<?= $i % 2 === 0 ? ' alt' : '' ?> svc-detail" id="<?= $s['id'] ?>">
+  <div class="wrap">
+    <div class="eyebrow"><?= e($s['eyebrow']) ?></div>
+    <h2 class="sec-title"><?= e($s['title']) ?></h2>
+    <p class="sec-sub"><?= t($s['intro']) ?></p>
+    <div class="svc-grid">
+      <div class="svc-block">
+        <h3>What We Handle</h3>
+        <ul class="ticks">
+          <?php foreach ($s['items'] as [$b, $rest]): ?><li><b><?= e($b) ?></b>: <?= t($rest) ?></li><?php endforeach; ?>
+        </ul>
+        <?php if (!empty($s['docs'])): ?><p class="docs-note"><?= t($s['docs']) ?></p><?php endif; ?>
+      </div>
+      <div class="svc-block">
+        <h3>How We Handle It From Abroad</h3>
+        <ol class="steps steps-3">
+          <?php foreach ($s['steps'] as [$b, $rest]): ?><li><b><?= e($b) ?></b><span><?= t($rest) ?></span></li><?php endforeach; ?>
+        </ol>
+        <div class="svc-cta">
+          <a href="#contact" class="btn btn-gold" data-service="<?= e($s['cta'][1]) ?>"><?= e($s['cta'][0]) ?></a>
+          <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-outline"><?= icon('wa') ?>WhatsApp</a>
+        </div>
+      </div>
+      <?php if ($s['id'] === 'property'): ?>
+      <div class="svc-block" id="verification"><h3>What Your Verification Report Includes</h3>
+        <ul class="ticks">
+          <li><b>Certified copies</b> of the latest title documents and land records</li>
+          <li><b>Ownership history</b>: past transfers, mutation entries and succession</li>
+          <li><b>Encumbrance check</b> for loans, liens and claims</li>
+          <li><b>On-ground visit</b>: who is occupying the property, and on what terms</li>
+          <li><b>Photographs</b> of the property and its current condition</li>
+          <li><b>English translations</b> of the key Tamil documents</li>
+          <li><b>Market value insight</b> based on current trends</li>
+        </ul>
+      </div>
+      <div class="svc-block"><h3>If We Find a Problem</h3>
+        <p>If we discover an illegal transfer, encroachment or misuse of a power of attorney, we tell you immediately and explain your options: cancelling the POA, a police complaint, a suit to cancel the fraudulent deed, or an injunction to stop further sales.</p>
+        <p>Many property remedies have strict time limits, so finding problems early matters.</p>
+      </div>
+      <?php endif; ?>
+    </div>
+  </div>
+</section>
+<?php endforeach; ?>
 
 <!-- PROBLEMS -->
 <section class="practice" id="challenges">
@@ -66,52 +247,6 @@ page_header('NRI Legal Services in Tamil Nadu | NRI Property Lawyers, Chennai | 
     <div class="benefit-cta">
       <p>We become your legal team on the ground in Tamil Nadu, so you don't have to be here.</p>
       <a href="#contact" class="btn btn-gold">Talk to Us</a>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="wrap">
-    <div class="eyebrow">Our Services for NRIs</div>
-    <h2 class="sec-title">Everything You Need, Handled Locally</h2>
-    <p class="sec-sub">Property, family and legal matters across Chennai and Tamil Nadu, handled end to end.</p>
-    <div class="grid-4 svc-cards">
-      <div class="pa"><div class="ic"><?= icon('search') ?></div><h3>Property Verification &amp; Due Diligence</h3><p>A full check of ownership, encumbrances and on-ground status, with photos and an English report.</p><a href="#verification" class="more">See what's included →</a></div>
-      <div class="pa"><div class="ic"><?= icon('doc') ?></div><h3>Obtaining Property Documents</h3><p>Certified sale deeds, EC, patta and chitta, FMB sketch, tax receipts, legal heir certificates and NOCs.</p><a href="#contact" class="more">Get your documents →</a></div>
-      <div class="pa"><div class="ic"><?= icon('shield') ?></div><h3>Property Disputes &amp; Encroachment</h3><p>Encroachment, illegal possession, boundary disputes and cancellation of fraudulent deeds.</p><a href="#contact" class="more">Protect your property →</a></div>
-      <div class="pa"><div class="ic"><?= icon('key') ?></div><h3>Power of Attorney Issues</h3><p>Drafting POAs correctly, and acting fast when a POA holder misuses it or sells without consent.</p><a href="#contact" class="more">Discuss your POA →</a></div>
-      <div class="pa"><div class="ic"><?= icon('swap') ?></div><h3>Buying &amp; Selling Property</h3><p>Title checks, sale agreements and registration through POA, with FEMA-compliant payments.</p><a href="#contact" class="more">Buy or sell safely →</a></div>
-      <div class="pa"><div class="ic"><?= icon('home') ?></div><h3>Tenants &amp; Rental Property</h3><p>Rental agreements, tenant verification, unpaid rent and eviction of tenants who won't vacate.</p><a href="#contact" class="more">Resolve tenant issues →</a></div>
-      <div class="pa"><div class="ic"><?= icon('tree') ?></div><h3>Inheritance &amp; Partition</h3><p>Legal heir and succession certificates, patta transfer, partition of family property and probate.</p><a href="#contact" class="more">Claim your inheritance →</a></div>
-      <div class="pa"><div class="ic"><?= icon('family') ?></div><h3>Wills, Family &amp; Tax Matters</h3><p>Wills for Indian assets, NRI marriage and divorce, DTAA, TDS on sale and repatriation.</p><a href="#contact" class="more">Get advice →</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROPERTY VERIFICATION -->
-<section class="svc alt" id="verification">
-  <div class="wrap">
-    <div class="eyebrow">Our Most Requested Service</div>
-    <h2 class="sec-title">Know Exactly What's Happening With Your Property</h2>
-    <p class="sec-sub">Whether it's ancestral land, a flat you bought years ago or property you plan to buy, our verification report tells you, in plain English, who owns it, who occupies it and whether anything is wrong.</p>
-    <div class="svc-grid">
-      <div class="svc-block"><h3>What Your Report Includes</h3>
-        <ul class="ticks">
-          <li><b>Certified copies</b> of the latest title documents and land records</li>
-          <li><b>Ownership history</b>: past transfers, mutation entries and succession</li>
-          <li><b>Encumbrance check</b> for loans, liens and claims</li>
-          <li><b>On-ground visit</b>: who is occupying the property, and on what terms</li>
-          <li><b>Photographs</b> of the property and its current condition</li>
-          <li><b>English translations</b> of the key Tamil documents</li>
-          <li><b>Market value insight</b> based on current trends</li>
-        </ul>
-      </div>
-      <div class="svc-block"><h3>If We Find a Problem</h3>
-        <p>If we discover an illegal transfer, encroachment or misuse of a power of attorney, we tell you immediately and explain your options: cancelling the POA, a police complaint, a suit to cancel the fraudulent deed, or an injunction to stop further sales.</p>
-        <p>Many property remedies have strict time limits, so finding problems early matters.</p>
-        <div class="svc-cta" style="margin-top:20px"><a href="#contact" class="btn btn-gold">Verify My Property</a></div>
-      </div>
     </div>
   </div>
 </section>
@@ -135,7 +270,7 @@ page_header('NRI Legal Services in Tamil Nadu | NRI Property Lawyers, Chennai | 
 <section class="about" id="founder">
   <div class="wrap">
     <figure>
-      <img src="/assets/img/founder.jpg" alt="Advocate Abirami Radhakrishnan, Founder of Tamil Nadu NRI Legal Services" width="613" height="760" loading="lazy">
+      <img src="/assets/img/founder.jpg" alt="Advocate Abirami Radhakrishnan, Founder of Tamil Nadu NRI Legal Services" width="613" height="760" loading="lazy" decoding="async">
       <figcaption>Founder &amp; CEO</figcaption>
     </figure>
     <div>
@@ -161,7 +296,7 @@ page_header('NRI Legal Services in Tamil Nadu | NRI Property Lawyers, Chennai | 
     <div class="eyebrow">Why NRIs Choose Us</div>
     <h2 class="sec-title">Your Trusted Legal Partner in Tamil Nadu</h2>
     <div class="benefit-grid">
-      <div class="benefit"><div class="ic"><?= icon('zap') ?></div><h3>Swift Solutions</h3><p>Quick, effective action, because problems with property only grow with time.</p></div>
+      <div class="benefit"><div class="ic"><?= icon('zap') ?></div><h3>Swift Solutions</h3><p>Quick, effective action, because legal problems only grow with time.</p></div>
       <div class="benefit"><div class="ic"><?= icon('receipt') ?></div><h3>Transparent Pricing</h3><p>Clear costs upfront, with no hidden fees.</p></div>
       <div class="benefit"><div class="ic"><?= icon('chat') ?></div><h3>Regular Updates</h3><p>Timely updates on WhatsApp and email, so you're never left wondering.</p></div>
       <div class="benefit"><div class="ic"><?= icon('scale') ?></div><h3>Honest Communication</h3><p>Plain-language explanations of where you stand and what your options are.</p></div>
@@ -187,21 +322,24 @@ page_header('NRI Legal Services in Tamil Nadu | NRI Property Lawyers, Chennai | 
   </div>
 </section>
 
-<!-- FAQ -->
+<!-- FAQ (grouped by service) -->
 <section id="faq" class="practice">
   <div class="wrap">
     <div class="eyebrow">FAQs</div>
     <h2 class="sec-title">Questions NRIs Often Ask</h2>
     <div class="faq-list">
-      <?php foreach ($faqs as [$q, $a]): ?><details><summary><?= e($q) ?></summary><p><?= e($a) ?></p></details><?php endforeach; ?>
+      <?php foreach ($faqGroups as $group => $items): ?>
+      <h3 class="faq-group"><?= e($group) ?></h3>
+      <?php foreach ($items as [$q, $a]): ?><details><summary><?= e($q) ?></summary><p><?= t($a) ?></p></details><?php endforeach; ?>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
 
 <section class="cta">
   <div class="wrap">
-    <h2>Protect Your Property and Rights in Tamil Nadu</h2>
-    <p>Book a video consultation and get clarity on your matter, wherever you live.</p>
+    <h2>Get Clarity on Your Matter in Tamil Nadu</h2>
+    <p>Book a video consultation, wherever you live.</p>
     <div class="btns">
       <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-wa"><?= icon('wa') ?>WhatsApp <?= PHONE_SHOW ?></a>
       <a href="#contact" class="btn btn-dark">Book a Consultation</a>

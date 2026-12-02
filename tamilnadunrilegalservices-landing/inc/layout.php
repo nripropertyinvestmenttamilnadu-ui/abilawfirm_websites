@@ -1,12 +1,12 @@
 <?php
 require_once __DIR__ . '/config.php';
 
-function lead_form($heading = 'Talk to an NRI Lawyer', $withPhoto = true) {
+function lead_form($heading = 'Talk to an NRI Lawyer', $withPhoto = true, $selected = '') {
     global $SERVICES, $COUNTRIES;
     ob_start(); ?>
     <div class="form-card">
       <div class="form-head">
-        <div><h3><?= e($heading) ?><p>We reply on WhatsApp or call you back.</p></h3></div>
+        <div><h2 class="fh"><?= e($heading) ?></h2><p>We reply on WhatsApp or call you back.</p></div>
         <?php if ($withPhoto): ?><img src="/assets/img/abilawfirm.png" alt="Advocate Abirami Radhakrishnan" width="150" height="150"><?php endif; ?>
       </div>
       <form class="lead-form" novalidate>
@@ -16,15 +16,15 @@ function lead_form($heading = 'Talk to an NRI Lawyer', $withPhoto = true) {
         <div class="field-row">
           <div class="field">
             <label class="float">Country</label>
-            <select name="country" aria-label="Country you live in"><?php foreach ($COUNTRIES as $c): ?><option><?= e($c) ?></option><?php endforeach; ?></select>
+            <select name="country" aria-label="Country you live in"><option value="">Select country</option><?php foreach ($COUNTRIES as $c): ?><option><?= e($c) ?></option><?php endforeach; ?></select>
           </div>
           <div class="field">
             <label class="float">Service</label>
-            <select name="matter" aria-label="Service"><?php foreach ($SERVICES as $s): ?><option><?= e($s) ?></option><?php endforeach; ?></select>
+            <select name="matter" aria-label="Service"><option value="">Select service</option><?php foreach ($SERVICES as $s): ?><option<?= $s === $selected ? ' selected' : '' ?>><?= e($s) ?></option><?php endforeach; ?></select>
           </div>
         </div>
         <button type="submit" class="btn btn-gold">Book Consultation</button>
-        <p class="form-note">Your information is kept strictly confidential. <a href="/privacy-policy">Privacy Policy</a></p>
+        <p class="form-note"><b>Tamil Nadu matters only.</b> Your details are confidential. <a href="/privacy-policy">Privacy Policy</a></p>
       </form>
     </div>
     <?php return ob_get_clean();
@@ -101,7 +101,7 @@ function page_header($title, $desc, $path, $noindex = false, $schema = []) {
 
 <div class="topbar">
   <div class="wrap">
-    <div class="kw">NRI Legal Services Tamil Nadu | NRI Property Lawyers Chennai | Property Verification for NRIs | Power of Attorney Disputes</div>
+    <div class="kw"><span class="tn-badge"><?= icon('pin') ?>Tamil Nadu cases only</span> NRI Divorce &amp; Family | Property | Power of Attorney | Legal Heir &amp; Succession</div>
     <div class="tb-links">
       <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener"><?= icon('wa') ?>WhatsApp</a>
       <a href="tel:<?= PHONE ?>"><?= icon('phone') ?><?= PHONE_SHOW ?></a>
@@ -113,9 +113,10 @@ function page_header($title, $desc, $path, $noindex = false, $schema = []) {
     <a href="/" class="logo logo-chip"><img src="/assets/img/nri-logo.png" alt="<?= BRAND ?>" width="200" height="56"></a>
     <nav aria-label="Main">
       <ul id="menu">
-        <li><a href="/#services">Services</a></li>
-        <li><a href="/#verification">Property Check</a></li>
-        <li><a href="/#how">How It Works</a></li>
+        <li><a href="/#divorce">Divorce</a></li>
+        <li><a href="/#property">Property</a></li>
+        <li><a href="/#poa">Power of Attorney</a></li>
+        <li><a href="/#heir">Legal Heir</a></li>
         <li><a href="/#founder">About</a></li>
         <li><a href="/#faq">FAQs</a></li>
         <li><a href="/#footer">Contact</a></li>
@@ -137,7 +138,7 @@ function page_footer($withPopup = true) { ?>
     <div class="foot foot-nri">
       <div>
         <span class="logo-chip foot-chip"><img src="/assets/img/nri-logo.png" alt="<?= BRAND ?>" width="200" height="56" loading="lazy"></span>
-        <p>Legal services for Indians living abroad with property, family and legal matters in Tamil Nadu. Founded by Advocate Abirami Radhakrishnan.</p>
+        <p>Legal services for Indians living abroad with family, property and succession matters in Tamil Nadu. We handle Tamil Nadu matters only. Founded by Advocate Abirami Radhakrishnan.</p>
       </div>
       <div>
         <h4>Contact</h4>
@@ -163,10 +164,10 @@ function page_footer($withPopup = true) { ?>
 </div>
 <?php if ($withPopup): ?>
 <div class="modal" id="popup" role="dialog" aria-modal="true" aria-label="Book a consultation">
-  <div class="modal-inner"><button class="x" aria-label="Close">×</button><?= lead_form('Talk to an NRI Lawyer', false) ?></div>
+  <div class="modal-inner"><button class="x" aria-label="Close">×</button><?= lead_form($GLOBALS['PAGE']['form'] ?? 'Talk to an NRI Lawyer', false, $GLOBALS['PAGE']['service'] ?? '') ?></div>
 </div>
 <?php endif; ?>
-<script>window.SITE = { live: <?= IS_LIVE ? 'true' : 'false' ?>, convCall: "<?= CONV_CALL ?>", convWa: "<?= CONV_WHATSAPP ?>", phone: "<?= PHONE_SHOW ?>" };</script>
+<script>window.SITE = { live: <?= IS_LIVE ? 'true' : 'false' ?>, convCall: "<?= CONV_CALL ?>", convWa: "<?= CONV_WHATSAPP ?>", convForm: "<?= CONV_FORM ?>", phone: "<?= PHONE_SHOW ?>" };</script>
 <script src="/assets/js/site.js?v=<?= filemtime(__DIR__ . '/../assets/js/site.js') ?>" defer></script>
 </body>
 </html>
