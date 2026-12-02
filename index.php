@@ -26,12 +26,12 @@ $areas = [
 $faqs = [
   ['Do you handle cases in the Madras High Court?', 'Yes. Our advocates appear before the Madras High Court in writ petitions, civil and criminal revisions, appeals, bail and quash petitions.'],
   ['How do I start a property or land dispute case?', 'Share your sale deeds, patta, EC and other documents during the consultation. We verify title, advise on the right remedy (notice, suit, injunction or partition) and file the case in the appropriate court.'],
-  ['Do you help with sale deeds and registration?', 'Yes. We draft sale, gift, settlement, partition and release deeds, check the title and documents before you sign, and help you through registration at the Sub-Registrar office. [CONFIRM: whether an advocate accompanies the client]'],
+  ['Do you help with sale deeds and registration?', 'Yes. We draft sale, gift, settlement, partition and release deeds, check the title and documents before you sign, and help you through registration at the Sub-Registrar office.'],
   ['Someone owes me money. What can I do?', 'We usually begin with a legal notice. If the dues are not paid, we file a recovery suit, summary suit or cheque bounce complaint, depending on the documents you hold.'],
   ['Can you help with urgent anticipatory bail?', 'Yes. Call us directly on ' . PHONE_SHOW . ' for urgent bail matters so we can review the FIR or complaint and act quickly.'],
   ['I live abroad. Can you handle my case?', 'Yes. We regularly assist NRI clients with property, document verification and litigation matters through power of attorney and online consultations.'],
   ['What are your consultation fees?', 'Fees depend on the nature of the case. We explain all charges clearly before taking up your matter. Call or WhatsApp us for details.'],
-  ['Where is your office and when can I visit?', 'Our office is at ' . ADDRESS . ', opposite the Madras High Court. Opening hours: ' . HOURS_TEXT . '. Please call before visiting so the right advocate is available.'],
+  ['Where is your office and when can I visit?', 'Our office is at ' . ADDRESS . ', opposite the Madras High Court.' . (HOURS_TEXT ? ' Opening hours: ' . HOURS_TEXT . '.' : '') . ' Please call before visiting so the right advocate is available.'],
 ];
 
 $clean = fn($s) => trim(preg_replace('/\s*\[CONFIRM[^\]]*\]/', '', $s));   // schema never carries placeholders
@@ -40,8 +40,9 @@ $org = ['@context' => 'https://schema.org', '@type' => 'LegalService', 'name' =>
   'address' => ['@type' => 'PostalAddress', 'streetAddress' => "1st Floor, Rahman Manzil, 105/51, Armenian St, Parry's Corner, George Town",
     'addressLocality' => 'Chennai', 'addressRegion' => 'Tamil Nadu', 'postalCode' => '600001', 'addressCountry' => 'IN'],
   'geo' => ['@type' => 'GeoCoordinates', 'latitude' => GEO_LAT, 'longitude' => GEO_LNG],
-  'openingHours' => HOURS_SCHEMA, 'areaServed' => ['@type' => 'City', 'name' => 'Chennai'],
+  'areaServed' => ['@type' => 'City', 'name' => 'Chennai'],
   'founder' => ['@type' => 'Person', 'name' => 'Abirami Radhakrishnan'], 'sameAs' => [GBP_URL]];
+if (HOURS_SCHEMA) $org['openingHours'] = HOURS_SCHEMA;
 $faqSchema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => [
   '@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $clean($f[1])]], $faqs)];
 
@@ -61,7 +62,7 @@ function lead_form($id, $selected, $withPhoto) {
           <select name="matter" id="matter-<?= $id ?>"><option value="">Select a service</option><?php foreach ($SERVICES as $s): ?><option<?= $s === $selected ? ' selected' : '' ?>><?= e($s) ?></option><?php endforeach; ?></select>
         </div>
         <button type="submit" class="btn btn-gold">Book Consultation</button>
-        <p class="fee-note"><b>Consultation fee: <?= t(CONSULT_FEE) ?></b> – full fees explained upfront before we start, no hidden charges.</p>
+        <p class="fee-note"><b>Fees explained upfront</b> before we start, no hidden charges.</p>
         <p class="form-note">Your information is kept strictly confidential. <a href="https://landing.abilawfirm.in/privacy-policy">Privacy Policy</a></p>
       </form>
     <?php return ob_get_clean();
@@ -123,10 +124,10 @@ page_head($PAGE['title'], $PAGE['desc'], '/', false, [$org, $faqSchema]);
         <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp Us</a>
       </div>
       <a class="sec-link" href="#<?= e($PAGE['section']) ?>"><?= e($PAGE['sectionLabel']) ?> ↓</a>
-      <?= tamil(true) ?>
+      <?= tamil() ?>
       <div class="hero-visit">
         <p><svg aria-hidden="true"><use href="#i-pin"/></svg><span><?= e(ADDRESS_SHORT) ?></span></p>
-        <p><svg aria-hidden="true"><use href="#i-clock"/></svg><span><?= t(HOURS_TEXT) ?></span></p>
+        <?php if (HOURS_TEXT): ?><p><svg aria-hidden="true"><use href="#i-clock"/></svg><span><?= e(HOURS_TEXT) ?></span></p><?php endif; ?>
         <a href="<?= e(directions_link()) ?>" target="_blank" rel="noopener" data-directions class="btn btn-outline btn-sm"><svg aria-hidden="true"><use href="#i-nav"/></svg>Directions</a>
       </div>
       <div class="chips">
@@ -214,7 +215,6 @@ page_head($PAGE['title'], $PAGE['desc'], '/', false, [$org, $faqSchema]);
           <li>Sale deed</li><li>Gift deed</li><li>Settlement deed</li><li>Partition deed</li>
           <li>Release deed</li><li>Power of attorney</li><li>Will registration</li><li>Document &amp; title check before signing</li>
         </ul>
-        <p class="reg-note"><?= t('We accompany you at the Sub-Registrar office. [CONFIRM: accompany at the Sub-Registrar office]') ?></p>
       </div>
       <div class="reg-box">
         <h3>How It Works</h3>
@@ -300,7 +300,7 @@ page_head($PAGE['title'], $PAGE['desc'], '/', false, [$org, $faqSchema]);
       <?= tamil() ?>
       <ul class="visit-list">
         <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span><b>Address</b><?= e(ADDRESS) ?></span></li>
-        <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span><b>Opening hours</b><?= t(HOURS_TEXT) ?></span></li>
+        <?php if (HOURS_TEXT): ?><li><svg aria-hidden="true"><use href="#i-clock"/></svg><span><b>Opening hours</b><?= e(HOURS_TEXT) ?></span></li><?php endif; ?>
         <li><svg aria-hidden="true"><use href="#i-phone"/></svg><span><b>Phone</b><a href="tel:<?= PHONE ?>"><?= PHONE_SHOW ?></a></span></li>
       </ul>
       <div class="visit-cta">

@@ -20,7 +20,7 @@ page_head('Thank You | ABI LAW FIRM', 'Your consultation request has been receiv
     <div class="box">
       <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h1>Thank You for Your Enquiry</h1>
-      <p>Your consultation request has been received. We'll call you back within <?= t(REPLY_TIME) ?>.</p>
+      <p>Your consultation request has been received. Our legal team will call you back shortly.</p>
       <p style="font-size:14px">All information you share with us is kept strictly confidential.</p>
       <div class="ctas">
         <a href="tel:<?= PHONE ?>" class="btn btn-gold">Call <?= PHONE_SHOW ?></a>

@@ -1,8 +1,7 @@
 <?php
 /**
  * civil.abilawfirm.in: settings and hero text for each Google Ads ad group.
- * Text marked [CONFIRM: ...] is a placeholder: replace it before going live
- * (check with: grep -rn CONFIRM index.php thank-you.php inc/).
+ * Never deploy a page containing [CONFIRM: ...] (check: grep -rn CONFIRM index.php thank-you.php inc/).
  */
 
 // Page base path: '' on the live site, '/preview-xxxx' when this copy runs in a preview folder.
@@ -21,13 +20,12 @@ const ADDRESS    = "1st Floor, Rahman Manzil, 105/51, Armenian St, Parry's Corne
 const ADDRESS_SHORT = "Opposite Madras High Court, Parry's Corner, George Town, Chennai 600001";
 const GEO_LAT    = 13.0900751;
 const GEO_LNG    = 80.2881926;
-const HOURS_TEXT = 'Mon–Sat 9am–8pm [CONFIRM: opening hours]';
-const HOURS_SCHEMA = ['Mo-Sa 09:00-20:00'];          // [CONFIRM] must match HOURS_TEXT
-const CONSULT_FEE = '₹[CONFIRM: consultation fee]';
-const REPLY_TIME  = '[CONFIRM: number] working hours';
+// Opening hours: not shown until confirmed. To show them, set e.g. 'Mon–Sat 9am–8pm' and ['Mo-Sa 09:00-20:00'].
+const HOURS_TEXT = '';
+const HOURS_SCHEMA = [];
 const GBP_URL    = 'https://www.google.com/maps?cid=5090015352459920658';   // Google Business Profile (from the existing reviews link)
 const REVIEWS_URL = "https://www.google.com/maps/place/ABI+LAW+FIRM/@13.0900751,80.2881926,17z/data=!4m8!3m7!1s0x3a526fe1bc99557b:0x46a35dfeb8a88512!8m2!3d13.0900751!4d80.2881926!9m1!1b1!16s%2Fg%2F11x2pz146v";
-const TAMIL_LINE = 'தமிழில் பேசலாம் – எங்களை அழைக்கவும்';   // [CONFIRM: Tamil wording]
+const TAMIL_LINE = 'தமிழில் பேசலாம் – எங்களை அழைக்கவும்';
 
 // Tracking (unchanged from the previous page)
 const GTM_ID        = 'GTM-TW32B6JJ';
@@ -36,7 +34,7 @@ const ADS_ID        = 'AW-16746237443';
 const CONV_CALL     = 'AW-16746237443/sfeVCP23gcAdEIOcnbE-';
 const CONV_WHATSAPP = 'AW-16746237443/XH4kCIC4gcAdEIOcnbE-';
 // "GC - Lead Form" conversion, fired once on /thank-you after a real submit. Empty = not fired.
-const CONV_FORM     = '';   // [CONFIRM: GC Lead Form label, e.g. 'AW-16746237443/AbCdEf123']
+const CONV_FORM     = '';   // paste the GC Lead Form send_to here, e.g. 'AW-16746237443/AbCdEf123'
 
 function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 // Escape, then highlight any [CONFIRM: ...] placeholder so it is easy to spot
