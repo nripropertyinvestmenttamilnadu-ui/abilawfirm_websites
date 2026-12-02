@@ -20,9 +20,9 @@ const ADDRESS    = "1st Floor, Rahman Manzil, 105/51, Armenian St, Parry's Corne
 const ADDRESS_SHORT = "Opposite Madras High Court, Parry's Corner, George Town, Chennai 600001";
 const GEO_LAT    = 13.0900751;
 const GEO_LNG    = 80.2881926;
-// Opening hours: not shown until confirmed. To show them, set e.g. 'Mon–Sat 9am–8pm' and ['Mo-Sa 09:00-20:00'].
-const HOURS_TEXT = '';
-const HOURS_SCHEMA = [];
+// Opening hours (same as the Google Ads text). HOURS_SCHEMA must match HOURS_TEXT. Set both to '' / [] to hide.
+const HOURS_TEXT = 'Mon–Sat 9am–8pm';
+const HOURS_SCHEMA = ['Mo-Sa 09:00-20:00'];
 const GBP_URL    = 'https://www.google.com/maps?cid=5090015352459920658';   // Google Business Profile (from the existing reviews link)
 const REVIEWS_URL = "https://www.google.com/maps/place/ABI+LAW+FIRM/@13.0900751,80.2881926,17z/data=!4m8!3m7!1s0x3a526fe1bc99557b:0x46a35dfeb8a88512!8m2!3d13.0900751!4d80.2881926!9m1!1b1!16s%2Fg%2F11x2pz146v";
 const TAMIL_LINE = 'தமிழில் பேசலாம் – எங்களை அழைக்கவும்';
