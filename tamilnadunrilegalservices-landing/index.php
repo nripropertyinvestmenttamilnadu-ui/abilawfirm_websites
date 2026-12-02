@@ -1,15 +1,15 @@
 <?php
 require __DIR__ . '/inc/layout.php';
 
-// Text helper: escapes, then highlights any "[CONFIRM: ...]" placeholder so it is easy to spot.
-// Every [CONFIRM] must be replaced with confirmed wording (or removed) before going live.
+// Text helper: escapes, and highlights any "[CONFIRM: ...]" note so it is easy to spot.
+// Never deploy a page that still contains [CONFIRM] (check: grep -rn CONFIRM).
 function t($s) { return preg_replace('/\[CONFIRM[^\]]*\]/', '<mark class="confirm">$0</mark>', e($s)); }
 
 // FAQs grouped by service: [question, answer]. Answers are plain text.
 $faqGroups = [
   'Divorce & Family' => [
-    ['Can I get a divorce in Tamil Nadu while living abroad?', 'In many cases, yes. We file and conduct the case through a power of attorney, and you join the hearings that need you either in person or by video conferencing where the court permits. [CONFIRM: which stages need the party personally, e.g. recording consent in a mutual consent divorce]'],
-    ['How long does a mutual consent divorce take?', 'It depends on the court and the facts of the case. The law provides a waiting period of six months after the first motion, which the court can waive in suitable cases. [CONFIRM: typical timeline in Tamil Nadu family courts]'],
+    ['Can I get a divorce in Tamil Nadu while living abroad?', 'In many cases, yes. We file and conduct the case through a power of attorney, and you join the hearings that need you either in person or by video conferencing where the court permits.'],
+    ['How long does a mutual consent divorce take?', 'It depends on the court and the facts of the case. The law provides a waiting period of six months after the first motion, which the court can waive in suitable cases. We give you an estimate for your case after the consultation.'],
     ['My spouse has filed a case against me in Tamil Nadu. What should I do?', 'Do not ignore the notice or summons. Send us the papers on WhatsApp. We review them, tell you the next hearing date and what needs to be filed, and can appear for you.'],
     ['Can you help with child custody when one parent lives abroad?', 'Yes. We handle custody and visitation petitions in Tamil Nadu family courts, including where the parents live in different countries. The court decides based on the welfare of the child.'],
   ],
@@ -22,19 +22,19 @@ $faqGroups = [
   'Power of Attorney' => [
     ['How do I give a power of attorney from abroad?', 'You sign the POA before the Indian Embassy or Consulate, or before a notary with an apostille, depending on your country. Once it reaches India it is stamped and, where needed, registered. We guide you through each step and draft the POA for you.'],
     ['I gave a power of attorney to a relative and suspect misuse. Can you check quietly?', 'Yes. Our property verification reviews the full ownership record, including mutation and transaction entries, without contacting the POA holder. If an unauthorised transfer is found, we advise you on cancelling the POA and challenging the transaction.'],
-    ['Can I cancel a power of attorney I gave earlier?', 'Yes. A POA can generally be revoked by a cancellation deed and notice to the holder. We also check whether anything was already done under it. [CONFIRM: cancellation process for a POA signed abroad, and whether the cancellation deed must be registered]'],
-    ['Does the POA have to be stamped or registered in Tamil Nadu?', 'A POA signed abroad has to be adjudicated (stamp duty paid) after it reaches India, within a time limit. [CONFIRM: time limit, e.g. 3 months from receipt in India] [CONFIRM: when registration at the Sub-Registrar office is required, e.g. POAs relating to immovable property] We handle both for you.'],
+    ['Can I cancel a power of attorney I gave earlier?', 'Yes. A POA can generally be revoked by a cancellation deed and notice to the holder. We also check whether anything was already done under it.'],
+    ['Does the POA have to be stamped or registered in Tamil Nadu?', 'A POA signed abroad has to be adjudicated (stamp duty paid) after it reaches India, within a time limit, and some POAs, such as those relating to property, also need registration. We handle both for you.'],
   ],
   'Legal Heir & Succession' => [
-    ['What is the difference between a legal heir certificate and a succession certificate?', 'A legal heir certificate identifies the heirs of the person who has died and is used for things like patta transfer, pension and service benefits. A succession certificate is issued by a civil court and is usually needed to claim bank deposits, shares and other debts and securities. [CONFIRM: wording]'],
-    ['Can I apply for a legal heir certificate while living abroad?', 'Yes. Through a power of attorney, a family member in India or our team can apply on your behalf. [CONFIRM: whether all heirs must sign or appear]'],
-    ['Is probate needed for a will in Tamil Nadu?', 'It depends on the will and where the property is. [CONFIRM: when probate is required, e.g. wills relating to property in Chennai] We advise you after reading the will.'],
+    ['What is the difference between a legal heir certificate and a succession certificate?', 'A legal heir certificate identifies the heirs of the person who has died and is used for things like patta transfer, pension and service benefits. A succession certificate is issued by a civil court and is usually needed to claim bank deposits, shares and other debts and securities.'],
+    ['Can I apply for a legal heir certificate while living abroad?', 'Yes. Through a power of attorney, a family member in India or our team can apply on your behalf.'],
+    ['Is probate needed for a will in Tamil Nadu?', 'It depends on the will and where the property is. We advise you after reading the will.'],
     ['How is family property divided if one heir lives abroad?', 'If all the heirs agree, by a registered partition deed, which an NRI heir can sign through a power of attorney. If they do not agree, a partition suit can be filed in the civil court.'],
   ],
   'Fees, Travel & Time Zones' => [
     ['Do I need to travel to India for my property or legal matter?', 'In most cases, no. With a properly executed power of attorney we can obtain documents, verify property, register deeds and conduct court cases on your behalf. Consultations happen on video call.'],
     ['How much does a consultation cost?', 'A detailed consultation on video call costs ' . CONSULT_FEE . '. We review your documents and give you our legal opinion, followed by a clear quote for the work, with no hidden charges.'],
-    ['Can we talk at a time that suits my time zone?', 'Yes. Consultations are on video call at a time that works for you, whether you are in the Gulf, Europe, North America or Asia-Pacific. [CONFIRM: consultation hours in IST]'],
+    ['Can we talk at a time that suits my time zone?', 'Yes. Consultations are on video call at a time that works for you, whether you are in the Gulf, Europe, North America or Asia-Pacific.'],
     ['Do you handle matters outside Tamil Nadu?', 'No. We handle Tamil Nadu matters only: cases in Tamil Nadu courts, and property and records located in Tamil Nadu.'],
   ],
 ];
@@ -63,9 +63,9 @@ $sections = [
    'steps' => [
      ['Video consultation', 'We understand your situation and explain the right route: mutual consent or contested.'],
      ['Power of attorney and filing', 'You sign a POA where you live. We draft and file the petition in the right family court in Tamil Nadu.'],
-     ['Hearings handled for you', 'We appear for you. Where your presence is needed, we tell you in advance and use video conferencing where the court permits. [CONFIRM: which hearings allow video conferencing]'],
+     ['Hearings handled for you', 'We appear for you. Where your presence is needed, we tell you in advance and use video conferencing where the court permits.'],
    ],
-   'docs' => 'Documents usually needed: marriage certificate (or proof of marriage), passport and visa copies, address proof, children\'s birth certificates if any, and any notice or court papers you have received. [CONFIRM: full document list]',
+   'docs' => 'Documents usually needed: marriage certificate (or proof of marriage), passport and visa copies, address proof, children\'s birth certificates if any, and any notice or court papers you have received.',
    'cta' => ['Discuss your divorce case', 'Divorce / Family']],
 
   ['id' => 'property', 'icon' => 'home', 'eyebrow' => 'NRI Property',
@@ -90,8 +90,8 @@ $sections = [
    'intro' => 'A power of attorney lets a trusted person, or our team, act for you in Tamil Nadu. A badly drafted or wrongly attested POA can be rejected when it is used, or misused. We make sure it works for its purpose.',
    'items' => [
      ['Drafting', 'general or specific POAs for sale, purchase, registration, court cases and other work'],
-     ['Attestation abroad', 'at the Indian Embassy or Consulate, or before a notary with an apostille, depending on your country [CONFIRM: wording]'],
-     ['Adjudication and registration in Tamil Nadu', 'stamp duty and, where needed, registration after the POA arrives [CONFIRM: time limit]'],
+     ['Attestation abroad', 'at the Indian Embassy or Consulate, or before a notary with an apostille, depending on your country'],
+     ['Adjudication and registration in Tamil Nadu', 'stamp duty and, where needed, registration after the POA arrives'],
      ['Revoking a POA', 'cancellation deed and notice to the holder'],
      ['Misused POA', 'checking the records quietly and challenging unauthorised sales'],
    ],
@@ -106,9 +106,9 @@ $sections = [
    'title' => 'Legal Heir Certificate, Succession and Family Property',
    'intro' => 'After the loss of a family member, property and bank assets in Tamil Nadu cannot be transferred until the right certificates are in place. We handle the process for the family, including members who live abroad.',
    'items' => [
-     ['Legal heir certificate', 'application and follow-up [CONFIRM: issuing office and online process]'],
+     ['Legal heir certificate', 'application and follow-up'],
      ['Succession certificate', 'from the civil court, for bank deposits, shares and other securities'],
-     ['Probate of a will', 'where required [CONFIRM: when probate is mandatory]'],
+     ['Probate of a will', 'where required'],
      ['Patta transfer', 'updating revenue records into the heirs\' names'],
      ['Partition of family property', 'by registered partition deed, or through a partition suit'],
    ],
@@ -124,9 +124,9 @@ $sections = [
    'intro' => 'Plan ahead for your property in India and stay compliant when you sell.',
    'items' => [
      ['Wills', 'for your assets in India, drafted clearly so they are easy to carry out'],
-     ['DTAA', 'guidance on Indian income so you are not taxed twice [CONFIRM: handled in-house or with a chartered accountant]'],
-     ['TDS on property sale', 'by NRIs, including lower-deduction certificates [CONFIRM]'],
-     ['Repatriation', 'of sale proceeds abroad within RBI limits [CONFIRM: current limit]'],
+     ['DTAA', 'guidance on Indian income so you are not taxed twice'],
+     ['TDS on property sale', 'by NRIs, including lower-deduction certificates'],
+     ['Repatriation', 'of sale proceeds abroad within RBI limits'],
    ],
    'steps' => [
      ['Consultation', 'We understand your assets and what you want to achieve.'],

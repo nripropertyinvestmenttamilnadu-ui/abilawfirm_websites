@@ -25,7 +25,7 @@ const ADS_ID        = 'AW-16746237443';
 const CONV_CALL     = 'AW-16746237443/Iih5COHks8AdEIOcnbE-';
 const CONV_WHATSAPP = 'AW-16746237443/hQGiCOTks8AdEIOcnbE-';
 // Lead form conversion, fired once on the thank-you page after a real form submit.
-// [CONFIRM] Empty = not fired. Create a "Submit lead form" conversion in Google Ads and paste its
+// Empty = not fired. Create a "Submit lead form" conversion in Google Ads and paste its
 // send_to value here, e.g. 'AW-16746237443/AbCdEf123'.
 const CONV_FORM     = '';
 

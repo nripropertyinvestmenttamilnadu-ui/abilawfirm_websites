@@ -19,7 +19,7 @@ page_header('Thank You | ' . BRAND, 'Your consultation request has been received
     <div class="center-box">
       <div class="tick-ic">✓</div>
       <h1>Thank You for Your Enquiry</h1>
-      <p>Your request has been received. We'll reply within 1 working day <mark class="confirm">[CONFIRM: reply time]</mark> on WhatsApp or by phone, keeping your time zone in mind.</p>
+      <p>Your request has been received. Our team will contact you shortly on WhatsApp or by phone, keeping your time zone in mind.</p>
       <p style="font-size:14px">Tamil Nadu matters only. All information you share with us is kept strictly confidential.</p>
       <p style="font-size:15px">Need to talk sooner? Message us on WhatsApp.</p>
       <div class="btns">
