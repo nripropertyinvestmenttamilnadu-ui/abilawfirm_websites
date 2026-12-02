@@ -13,6 +13,8 @@ const CRM_SOURCE = 'Google Ads';
 const CRM_AD     = 'General';
 const LEAD_EMAIL = '';            // optional: email address to also receive leads (leave '' to skip)
 const SOURCE     = 'civil.abilawfirm.in';
+const CRM_ENABLED = true;          // false in preview copies: leads are saved to the CSV only
+const LEAD_DIR   = 'civil-leads';
 // ==================
 
 header('Content-Type: application/json; charset=utf-8');
@@ -45,7 +47,7 @@ if ($errors) {
     echo json_encode(['status' => 'error', 'message' => 'Please correct the highlighted fields.', 'errors' => $errors]);
     exit;
 }
-$matter = mb_substr($matter, 0, 80);
+$matter = mb_substr($matter, 0, 80) ?: 'Other Services';   // "Select a service" left unchanged
 
 date_default_timezone_set('Asia/Kolkata');
 $time = date('Y-m-d H:i:s');
@@ -65,8 +67,8 @@ $pageRef     = $pagePath . ' | ' . $pageHost . ' | Ref: CV' . ($gclid ? '-AD' : 
 $mobileIntl  = '+' . (strlen($digits) === 10 ? '91' . $digits : $digits);
 
 // 1) Save to CSV outside public_html (~/civil-leads/leads.csv)
-$home = getenv('HOME') ?: dirname(__DIR__, 5);
-$dir  = rtrim($home, '/') . '/civil-leads';
+$home = getenv('HOME') ?: preg_replace('#/domains/.*$#', '', __DIR__);   // works at any folder depth
+$dir  = rtrim($home, '/') . '/' . LEAD_DIR;
 if (!is_dir($dir)) { @mkdir($dir, 0750, true); }
 $fh = @fopen($dir . '/leads.csv', 'a');
 if ($fh) {
@@ -79,7 +81,8 @@ if ($fh) {
     fclose($fh);
 }
 
-// 2) Push to CRM API
+// 2) Push to CRM API (skipped in preview copies)
+if (!CRM_ENABLED) { echo json_encode(['status' => 'success', 'message' => 'Thank you! We will contact you shortly.']); exit; }
 // CRM lead format (Dec 2026), same fields as the NRI landing pages
 $payload = json_encode([
     'lead_date'    => date('Y-m-d'),

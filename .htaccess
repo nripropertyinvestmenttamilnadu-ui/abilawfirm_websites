@@ -1,0 +1,19 @@
+# civil.abilawfirm.in (server folder: domains/abilawfirm.in/public_html/civil)
+DirectoryIndex index.php index.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Private files: settings/includes, backups, logs, notes
+RewriteRule ^inc/ - [F,L]
+RewriteRule \.(bak[^/]*|md|sh|ps1|log|csv)$ - [F,L]
+
+# Old addresses -> new ones (keep the query string)
+RewriteRule ^thank-you\.html$ /thank-you [R=301,L]
+RewriteRule ^index\.html$ / [R=301,L]
+# Clean URL: /thank-you -> thank-you.php
+RewriteRule ^thank-you/?$ thank-you.php [L]
+</IfModule>
