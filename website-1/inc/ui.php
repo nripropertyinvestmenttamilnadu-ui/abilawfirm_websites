@@ -155,7 +155,7 @@ function how_we_work() {
         . '<h2 class="sec-title">How It Works</h2>'
         . steps([
             ['Quick discussion', 'Call or WhatsApp. We understand your issue and tell you which documents to collect.'],
-            ['Consultation · ₹2,000', 'A detailed video call. The advocate reviews your documents and gives her legal opinion.'],
+            ['Consultation', 'In person at our office or by video call. The advocate reviews your documents and gives her legal opinion.'],
             ['A clear quote', 'You get a quote tailored to your matter, with the next steps, before any work starts.'],
         ])
         . '</div></section>';

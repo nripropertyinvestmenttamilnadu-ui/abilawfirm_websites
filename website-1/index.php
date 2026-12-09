@@ -2,20 +2,57 @@
 require __DIR__ . '/inc/bootstrap.php';
 $page = [
   'title' => 'ABI LAW FIRM | Advocates in Chennai for Property, Family, Civil & NRI Matters',
-  'desc'  => 'High Court advocates opposite the Madras High Court, George Town, Chennai. Property, divorce and family, wills and succession, civil and criminal cases, business and NRI matters. Video consultation ₹2,000.',
+  'desc'  => 'High Court advocates opposite the Madras High Court, George Town, Chennai. Property, divorce and family, wills and succession, civil and criminal cases, business and NRI matters. Consultations in person or by video.',
   'path'  => '/',
   'nav'   => 'home',
 ];
 include __DIR__ . '/inc/header.php';
 
-// Practice-area groups shown on the home page (services from the old abilawfirm.in)
+// Practice-area groups shown on the home page (services from the old abilawfirm.in).
+// [title, icon, intro, [service label => practice-area page slug], main page slug]
 $HOME_GROUPS = [
-  ['Property &amp; real estate', 'Document and title verification · Purchase and sale · Patta, EC and other documents · Property disputes · Landlord–tenant disputes', 'property-disputes'],
-  ['Divorce &amp; family', 'Mutual and contested divorce · Child custody · Maintenance · NRI marriage registration · Adoption', 'divorce-family-law'],
-  ['Wills, succession &amp; partition', 'Will drafting and execution · Legal heir and succession certificates · Partition and family settlement · Estate planning · Trusts', 'succession-partition'],
-  ['Civil, criminal &amp; High Court cases', 'Civil suits and appeals · Criminal cases and bail · Writ petitions in the Madras High Court · Consumer complaints · Arbitration and mediation', 'civil-litigation'],
-  ['Business &amp; corporate', 'Company formation and registration · Contracts and agreements · Corporate compliance · Intellectual property · Commercial disputes and recovery', 'corporate-commercial'],
-  ['Banking, tax &amp; compliance', 'Disputes with banks and financial institutions · Loan documentation and recovery · GST and tax compliance · Tax disputes', 'money-recovery-banking'],
+  ['Property &amp; real estate', 'home', 'Buying, selling, checking or defending property in Chennai and across Tamil Nadu.', [
+      'Title verification &amp; legal opinion' => 'title-verification',
+      'Patta, EC &amp; property documents' => 'title-verification',
+      'Sale, gift &amp; settlement deeds, registration' => 'property-registration',
+      'Property &amp; land disputes, encroachment' => 'property-disputes',
+      'Landlord &amp; tenant disputes' => 'landlord-tenant',
+    ], 'property-disputes'],
+  ['Divorce &amp; family', 'family', 'Sensitive family matters handled with discretion, by settlement or in court.', [
+      'Mutual &amp; contested divorce' => 'divorce-family-law',
+      'Child custody &amp; maintenance' => 'divorce-family-law',
+      'Domestic violence protection' => 'divorce-family-law',
+      'NRI marriage registration' => 'divorce-family-law',
+      'Adoption' => 'divorce-family-law',
+    ], 'divorce-family-law'],
+  ['Wills, succession &amp; partition', 'will', 'Protect your family&#39;s property today and settle inheritance without long disputes.', [
+      'Will drafting &amp; registration' => 'wills-estate-planning',
+      'Legal heir &amp; succession certificates' => 'succession-partition',
+      'Partition &amp; family settlement' => 'succession-partition',
+      'Probate &amp; estate planning' => 'wills-estate-planning',
+      'Private &amp; charitable trusts' => 'wills-estate-planning',
+    ], 'succession-partition'],
+  ['Civil, criminal &amp; High Court cases', 'court', 'Representation from the trial court to the Madras High Court, opposite our office.', [
+      'Civil suits, injunctions &amp; appeals' => 'civil-litigation',
+      'Criminal defence &amp; bail' => 'criminal-defence-bail',
+      'Writ petitions in the Madras High Court' => 'high-court',
+      'Consumer complaints' => 'consumer-cases',
+      'Arbitration &amp; mediation' => 'arbitration-mediation',
+    ], 'civil-litigation'],
+  ['Business &amp; corporate', 'briefcase', 'Legal support for companies, startups, traders and developers.', [
+      'Company &amp; LLP formation' => 'corporate-commercial',
+      'Contracts &amp; agreements' => 'corporate-commercial',
+      'Corporate compliance' => 'corporate-commercial',
+      'Trademarks &amp; intellectual property' => 'corporate-commercial',
+      'Commercial disputes' => 'arbitration-mediation',
+    ], 'corporate-commercial'],
+  ['Banking, tax &amp; compliance', 'percent', 'Recovering money, dealing with banks and answering tax authorities.', [
+      'Money recovery &amp; cheque bounce' => 'money-recovery-banking',
+      'Disputes with banks &amp; NBFCs' => 'money-recovery-banking',
+      'Loan documentation &amp; recovery' => 'money-recovery-banking',
+      'GST &amp; income tax notices' => 'tax-gst',
+      'Tax appeals' => 'tax-gst',
+    ], 'money-recovery-banking'],
 ];
 ?>
 
@@ -29,7 +66,7 @@ $HOME_GROUPS = [
       <div class="ctas">
         <a href="tel:<?= PHONE ?>" class="btn btn-gold"><?= icon('phone') ?>Call now</a>
         <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-wa"><?= icon('wa') ?>WhatsApp us</a>
-        <a href="#contact" class="btn btn-outline">Book video consultation · ₹2,000</a>
+        <a href="#contact" class="btn btn-outline">Book a consultation</a>
       </div>
       <div class="chips">
         <span>10+ years in Chennai courts</span>
@@ -49,8 +86,15 @@ $HOME_GROUPS = [
     <h2 class="sec-title">What do you need help with?</h2>
     <p class="sec-sub">Pick your matter. Each page explains the process, the documents you need and what to expect.</p>
     <div class="groups">
-      <?php foreach ($HOME_GROUPS as [$gTitle, $gItems, $gSlug]): ?>
-      <a class="grp" href="/practice-areas/<?= $gSlug ?>"><h3><?= $gTitle ?></h3><p><?= $gItems ?></p><span class="more">See details →</span></a>
+      <?php foreach ($HOME_GROUPS as [$gTitle, $gIcon, $gIntro, $gItems, $gSlug]): ?>
+      <div class="grp">
+        <div class="grp-head"><span class="ic"><?= icon($gIcon) ?></span><h3><a href="/practice-areas/<?= $gSlug ?>"><?= $gTitle ?></a></h3></div>
+        <p><?= $gIntro ?></p>
+        <ul>
+          <?php foreach ($gItems as $iLabel => $iSlug): ?><li><a href="/practice-areas/<?= $iSlug ?>"><?= $iLabel ?></a></li><?php endforeach; ?>
+        </ul>
+        <a class="more" href="/practice-areas/<?= $gSlug ?>">See details →</a>
+      </div>
       <?php endforeach; ?>
     </div>
     <div class="svc-cta"><a href="/practice-areas/" class="btn btn-outline">View all <?= count($SERVICES) ?> practice areas</a></div>
@@ -89,12 +133,6 @@ $HOME_GROUPS = [
         <div class="eyebrow">About the Firm</div>
         <h2 class="sec-title">Abirami Radhakrishnan, Founder &amp; Principal Advocate</h2>
         <p>Advocate Abirami Radhakrishnan leads ABI Law Firm from George Town, opposite the Madras High Court. For more than 10 years she has represented clients in the Madras High Court and Chennai courts in property, family, civil and commercial matters, including many NRI clients who run their cases from abroad.</p>
-        <div class="facts">
-          <div><span>Practice</span><b>10+ years</b></div>
-          <div><span>Courts</span><b>Madras High Court, Chennai courts</b></div>
-          <div><span>Languages</span><b>Tamil, English</b></div>
-          <div><span>Office</span><b>Opposite Madras High Court</b></div>
-        </div>
       </div>
     </div>
     <h3 class="team-title" id="team">Our team</h3>
@@ -111,7 +149,7 @@ $HOME_GROUPS = [
   <div class="wrap">
     <h2 class="sec-title">Common questions</h2>
     <?= faq([
-      ['How much is a consultation?', 'A detailed consultation by video call is ₹2,000. After it, you get a quote for your matter before any work starts.'],
+      ['What happens in the first consultation?', 'The advocate reviews your documents, explains your legal position and options in plain language, and tells you the next steps. You then get a quote for your matter before any work starts.'],
       ['Can I consult from abroad?', 'Yes. Many of our clients are NRIs. Consultations are by video, documents can be shared by email or WhatsApp, and you get regular updates on your case.'],
       ['What documents should I bring?', 'Your ID proof and every paper related to the matter: notices, deeds, agreements or court papers. If you are unsure, send them on WhatsApp first and we will tell you what is needed.'],
       ['Which courts do you appear in?', 'The Madras High Court and the courts in Chennai.'],
