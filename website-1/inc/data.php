@@ -200,7 +200,7 @@ $TESTIMONIALS = [
 
 $TEAM = [
   ['Abirami Radhakrishnan', 'Founder & Principal Advocate', 'team-img1.avif'],
-  ['Harini', 'Associate Advocate', 'team-img2.avif'],
+  ['Harini', 'Associate Advocate', 'harini.jpg'],
   ['Yuvaraj', 'Associate Advocate', 'team-img3.avif'],
   ['Gayathri Srinivasan', 'Associate Advocate', 'team-img4.avif'],
   ['Pritha Lakshmi', 'Associate Advocate', 'team-img5.avif'],
