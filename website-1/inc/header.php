@@ -35,7 +35,7 @@ $org = [
 <meta property="og:description" content="<?= e($page['desc']) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= SITE_URL ?>/assets/img/founder.jpg">
-<meta name="theme-color" content="#123B68">
+<meta name="theme-color" content="#0B1F3A">
 <link rel="icon" href="/assets/img/favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
