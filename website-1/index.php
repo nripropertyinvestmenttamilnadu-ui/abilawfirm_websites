@@ -136,11 +136,7 @@ $HOME_GROUPS = [
       </div>
     </div>
     <h3 class="team-title" id="team">Our team</h3>
-    <div class="team-grid">
-      <?php foreach (array_slice($TEAM, 1) as [$tName, $tRole, $tImg]): ?>
-      <div class="tm"><img src="/assets/img/<?= e($tImg) ?>" alt="<?= e($tName) ?>" loading="lazy" width="300" height="375"><div><h4><?= e($tName) ?></h4><span><?= e($tRole) ?></span></div></div>
-      <?php endforeach; ?>
-    </div>
+    <?= team_grid() ?>
   </div>
 </section>
 

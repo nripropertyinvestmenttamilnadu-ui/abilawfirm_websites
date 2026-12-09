@@ -178,11 +178,11 @@ header.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px so
 .process .steps li b{color:var(--head);font-size:19px;margin-bottom:8px}
 
 /* team */
-.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px;margin-top:28px}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;max-width:960px}
 .tm{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 .tm img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;background:var(--cream-2)}
 .tm div{padding:14px 16px}
-.tm h4{font-size:17px;color:var(--head);line-height:1.3}
+.tm h4{font-size:18px;color:var(--head);line-height:1.3}
 .tm span{color:var(--muted);font-size:14px}
 
 /* why */
@@ -427,7 +427,10 @@ footer a:hover{color:var(--gold);text-decoration:underline}
 @media (max-width:600px){
   .wrap{padding:0 16px}
   .grid-4,.grid-3,.why-list,.ticks,.t-grid,.post-grid,.foot,.groups{grid-template-columns:1fr}
-  .team-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .team-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .tm div{padding:10px}
+  .tm h4{font-size:14px}
+  .tm span{font-size:12px}
   .svc-block .ticks.two{grid-template-columns:1fr}
   .svc-block{padding:22px 18px}
   .form-card{padding:22px}

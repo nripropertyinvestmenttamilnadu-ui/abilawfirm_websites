@@ -134,11 +134,12 @@ function testimonials($limit = 6, $title = 'What Our Clients Say') {
     <?php return ob_get_clean();
 }
 
+/** Team cards, 3 per row. The founder (first in $TEAM) has her own section on the page, so she is skipped. */
 function team_grid() {
     global $TEAM;
     $h = '<div class="team-grid">';
-    foreach ($TEAM as [$n, $r, $img]) {
-        $h .= '<div class="tm"><img src="/assets/img/' . e($img) . '" alt="' . e($n) . '" loading="lazy" width="300" height="300"><div><h4>' . e($n) . '</h4><span>' . e($r) . '</span></div></div>';
+    foreach (array_slice($TEAM, 1) as [$n, $r, $img]) {
+        $h .= '<div class="tm"><img src="/assets/img/' . e($img) . '" alt="' . e($n) . '" loading="lazy" width="300" height="375"><div><h4>' . e($n) . '</h4><span>' . e($r) . '</span></div></div>';
     }
     return $h . '</div>';
 }
