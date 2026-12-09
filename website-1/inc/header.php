@@ -35,11 +35,11 @@ $org = [
 <meta property="og:description" content="<?= e($page['desc']) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= SITE_URL ?>/assets/img/founder.jpg">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#6B1E2A">
 <link rel="icon" href="/assets/img/favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v=<?= filemtime(__DIR__ . '/../assets/css/site.css') ?>">
 <?php if (isset($_GET['light'])): /* colour preview only, e.g. /?light=1 */ ?>
 <link rel="stylesheet" href="/assets/css/light-preview.css?v=<?= filemtime(__DIR__ . '/../assets/css/light-preview.css') ?>">
@@ -102,6 +102,7 @@ $org = [
   <div class="wrap">
     <div class="kw"><?= icon('pin') ?> George Town, Chennai · <?= ADDRESS_NOTE ?></div>
     <div class="tb-links">
+      <span class="tb-hours"><?= icon('clock') ?><?= HOURS ?></span>
       <a href="mailto:<?= EMAIL ?>" class="tb-mail"><?= icon('mail') ?><?= EMAIL ?></a>
       <a href="tel:<?= PHONE ?>"><?= icon('phone') ?><?= PHONE_SHOW ?></a>
     </div>
@@ -110,11 +111,9 @@ $org = [
 
 <header class="nav">
   <div class="wrap">
-    <a href="/" class="logo"><img src="/assets/img/logo.avif" alt="<?= SITE_NAME ?>" width="140" height="52"></a>
+    <a href="/" class="logo" aria-label="<?= SITE_NAME ?> home"><span class="mono" aria-hidden="true">A</span><span class="name"><b><?= SITE_NAME ?></b><small>ADVOCATES · CHENNAI</small></span></a>
     <nav aria-label="Main">
       <ul id="menu">
-        <li><a href="/"<?= $page['nav'] === 'home' ? ' aria-current="page"' : '' ?>>Home</a></li>
-        <li><a href="/about"<?= $page['nav'] === 'about' ? ' aria-current="page"' : '' ?>>About</a></li>
         <li class="has-mega">
           <a href="/practice-areas/"<?= $page['nav'] === 'services' ? ' aria-current="page"' : '' ?>>Practice Areas</a>
           <button class="sub-toggle" aria-label="Show practice areas" aria-expanded="false"><?= icon('chev') ?></button>
@@ -130,11 +129,11 @@ $org = [
           </div>
         </li>
         <li><a href="/practice-areas/nri-legal-services"<?= $page['nav'] === 'nri' ? ' aria-current="page"' : '' ?>>NRI Services</a></li>
-        <li><a href="/insights/"<?= $page['nav'] === 'insights' ? ' aria-current="page"' : '' ?>>Insights</a></li>
+        <li><a href="/about"<?= $page['nav'] === 'about' ? ' aria-current="page"' : '' ?>>About Us</a></li>
         <li><a href="/contact"<?= $page['nav'] === 'contact' ? ' aria-current="page"' : '' ?>>Contact</a></li>
       </ul>
     </nav>
-    <a href="tel:<?= PHONE ?>" class="btn btn-gold call-btn"><?= icon('phone') ?>Call Now</a>
+    <a href="#contact" class="btn btn-gold call-btn">Book a Consultation</a>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>

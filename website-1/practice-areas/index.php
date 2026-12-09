@@ -37,7 +37,6 @@ include __DIR__ . '/../inc/header.php';
 </section>
 
 <?= how_we_work() ?>
-<?= testimonials(3) ?>
 <?= cta_band() ?>
 
 <?php include __DIR__ . '/../inc/footer.php'; ?>

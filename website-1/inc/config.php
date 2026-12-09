@@ -16,6 +16,7 @@ const WA_NUMBER   = '918124035811';
 const EMAIL       = 'abirami@abilawfirm.in';
 const ADDRESS     = '1st Floor, Rahman Manzil, 105/51, Armenian Street, Parry\'s Corner, George Town, Chennai, Tamil Nadu 600001';
 const ADDRESS_NOTE = 'Opposite the Madras High Court';
+const HOURS       = 'Mon – Sat · 9 am – 8 pm';
 const MAPS_URL    = 'https://www.google.com/maps/place/ABI+LAW+FIRM/@13.0900751,80.2881926,17z/data=!4m8!3m7!1s0x3a526fe1bc99557b:0x46a35dfeb8a88512!8m2!3d13.0900751!4d80.2881926!9m1!1b1!16s%2Fg%2F11x2pz146v';
 const GOOGLE_RATING = '4.5';
 const GOOGLE_REVIEWS = 18;

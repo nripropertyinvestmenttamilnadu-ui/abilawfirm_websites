@@ -77,7 +77,6 @@ include __DIR__ . '/inc/header.php';
 </section>
 
 <?= how_we_work() ?>
-<?= testimonials(8) ?>
 
 <section class="practice">
   <div class="wrap">

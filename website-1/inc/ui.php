@@ -152,13 +152,11 @@ function cta_band($title = 'Let Us Help You Resolve Your Legal Matter', $text = 
 /** How a matter starts (from the existing website) */
 function how_we_work() {
     return '<section class="process" id="process"><div class="wrap"><div class="eyebrow">How It Works</div>'
-        . '<h2 class="sec-title">A Clear, Step-by-Step Approach</h2>'
-        . '<p class="sec-sub">No confusion about what happens next. Here is how we take up your matter.</p>'
+        . '<h2 class="sec-title">How It Works</h2>'
         . steps([
-            ['Quick Discussion', 'Call, WhatsApp or fill in the form. We understand your issue and tell you which documents to keep ready.'],
-            ['Detailed Consultation', 'A paid consultation (₹2,000) in person or on video call, where the advocate reviews your documents and gives you a clear legal opinion.'],
-            ['Tailored Quote', 'You receive a clear quote for the work your matter needs, with no hidden charges, before anything starts.'],
-            ['We Handle the Case', 'From notice to final order, we take the matter forward and keep you updated at every stage.'],
+            ['Quick discussion', 'Call or WhatsApp. We understand your issue and tell you which documents to collect.'],
+            ['Consultation · ₹2,000', 'A detailed video call. The advocate reviews your documents and gives her legal opinion.'],
+            ['A clear quote', 'You get a quote tailored to your matter, with the next steps, before any work starts.'],
         ])
         . '</div></section>';
 }
@@ -194,7 +192,6 @@ function service_page_open($slug, $seoTitle, $desc, $eyebrow, $h1, $lead, array 
 function service_page_close(array $related, $ctaTitle = 'Let Us Help You Resolve Your Legal Matter') {
     global $SERVICES, $FAQ_SCHEMA, $page;
     echo related_services($related);
-    echo testimonials(3);
     echo cta_band($ctaTitle);
     include __DIR__ . '/footer.php';
 }

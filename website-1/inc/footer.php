@@ -5,7 +5,7 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <img src="/assets/img/logo.avif" alt="<?= SITE_NAME ?>" width="134" height="50" class="foot-logo" loading="lazy">
+        <a href="/" class="logo" aria-label="<?= SITE_NAME ?> home"><span class="mono" aria-hidden="true">A</span><span class="name"><b><?= SITE_NAME ?></b><small>ADVOCATES · CHENNAI</small></span></a>
         <p>Civil, property, family, High Court, criminal, consumer, corporate and NRI legal services in Chennai, led by Advocate Abirami Radhakrishnan.</p>
         <div class="foot-cta">
           <a href="tel:<?= PHONE ?>" class="btn btn-gold btn-sm"><?= icon('phone') ?>Call Now</a>
@@ -32,6 +32,7 @@
         <p><?= e(ADDRESS) ?> <span class="muted">(<?= ADDRESS_NOTE ?>)</span></p>
         <p><a href="tel:<?= PHONE ?>"><?= PHONE_SHOW ?></a></p>
         <p><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a></p>
+        <p><?= HOURS ?></p>
       </div>
     </div>
     <p class="disclaimer">Disclaimer: As per the rules of the Bar Council of India, advocates are not permitted to solicit work or advertise. This website is for general information only and does not constitute legal advice or create an advocate–client relationship. <a href="/disclaimer">Read the full disclaimer</a>.</p>

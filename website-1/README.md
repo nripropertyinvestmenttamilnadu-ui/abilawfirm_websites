@@ -1,7 +1,10 @@
 # website-1: new abilawfirm.in
 
-The new main website for ABI Law Firm. It uses the same design as the Google Ads landing pages
-(landing.abilawfirm.in / civil.abilawfirm.in), with content taken from the old Wix site and improved.
+The new main website for ABI Law Firm, with content taken from the old Wix site and improved.
+Design: the homepage concept approved in December 2026 (competitor review of merlynlawfirm.com,
+kamalandcoadvocates.com and divorcelawyersinchennai.com), in **maroon & cream** with serif headings
+(Source Serif 4) and Inter body text. Colours are CSS variables at the top of `assets/css/site.css`.
+Client reviews/ratings are intentionally not shown (Bar Council rules); the data stays in `inc/data.php`.
 
 - **Staging (temporary domain):** https://aerial-darkgreen-llama-59.hostingersite.com
 - **Live:** https://www.abilawfirm.in (still on Wix until launch; do not touch the Wix site)
