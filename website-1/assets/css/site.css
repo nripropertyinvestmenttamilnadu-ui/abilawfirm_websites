@@ -1,10 +1,12 @@
-/* ABI LAW FIRM, main site. Maroon & cream theme (approved homepage design, Dec 2026).
-   Note: .btn-gold is the PRIMARY button class used on every page; in this theme it is maroon
-   (gold on dark sections). The class name is kept so no page markup had to change. */
+/* ABI LAW FIRM, main site. "Light maroon" theme (Option B, Dec 2026):
+   maroon only for headings and buttons; white and a soft blush background everywhere else;
+   no large dark blocks; WhatsApp stays green.
+   Note: .btn-gold is the PRIMARY button class used on every page; in this theme it is maroon.
+   The class name is kept so no page markup had to change. */
 :root{
-  --maroon:#6B1E2A; --maroon-dk:#561722; --deep:#3A0F18; --head:#4A1520;
-  --gold:#D8B46A; --gold-dk:#C9A24A; --accent:#8A6327;
-  --cream:#FAF6EE; --cream-2:#F3ECDF; --paper:#FFFFFF; --line:#E7DDCC;
+  --maroon:#6B1E2A; --maroon-dk:#561722; --deep:#3A0F18; --head:#5A1824;
+  --gold:#D8B46A; --gold-dk:#C9A24A; --accent:#8C2F3D;
+  --cream:#FBF3F3; --cream-2:#F5E6E7; --paper:#FFFFFF; --line:#EEDADC;
   --ink:#2B1B1E; --text-2:#4A3D41; --muted:#65585C;
   --on-dark:#F6EBED; --on-dark-2:#E4CFD3;
   --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
@@ -34,9 +36,6 @@ h1,h2,h3.serif,.serif{font-family:var(--serif)}
 .btn-wa:hover{background:#126B3D}
 .btn svg{width:20px;height:20px;flex:none}
 .btn-sm svg{width:16px;height:16px}
-/* on dark (maroon) backgrounds the primary button turns gold */
-.process .btn-gold,.cta .btn-gold,footer .btn-gold{background:var(--gold);color:var(--ink)}
-.process .btn-gold:hover,.cta .btn-gold:hover,footer .btn-gold:hover{background:var(--gold-dk)}
 
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
 h2.sec-title{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);line-height:1.2;font-weight:700;color:var(--head);margin-bottom:16px}
@@ -44,19 +43,19 @@ h2.sec-title{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);line-heig
 section{padding:88px 0}
 
 /* top bar */
-.topbar{background:var(--deep);color:var(--on-dark);font-size:14px}
-.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
-.topbar svg{width:15px;height:15px;vertical-align:-2px;margin-right:6px;color:var(--gold)}
-.topbar .kw{color:var(--on-dark-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar{background:var(--cream);color:var(--text-2);font-size:14px;border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:9px;padding-bottom:9px}
+.topbar svg{width:15px;height:15px;vertical-align:-2px;margin-right:6px;color:var(--maroon)}
+.topbar .kw{color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-links{display:flex;gap:24px;align-items:center}
-.topbar a{white-space:nowrap;font-weight:500;color:#fff}
-.topbar a:hover{color:var(--gold)}
+.topbar a{white-space:nowrap;font-weight:600;color:var(--maroon)}
+.topbar a:hover{text-decoration:underline}
 
 /* nav */
 header.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(58,15,24,.05)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;padding-bottom:14px;position:relative}
 .logo{display:flex;align-items:center;gap:12px}
-.logo .mono{width:44px;height:44px;border-radius:8px;background:var(--maroon);color:var(--gold);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:21px;flex:none}
+.logo .mono{width:44px;height:44px;border-radius:8px;background:var(--maroon);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:21px;flex:none}
 .logo .name{display:flex;flex-direction:column;line-height:1.2}
 .logo .name b{font-family:var(--serif);font-weight:700;font-size:21px;color:var(--head);letter-spacing:.5px}
 .logo .name small{font-size:11px;color:var(--muted);letter-spacing:1.2px}
@@ -106,10 +105,10 @@ header.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px so
 .err:empty{display:none}
 
 /* stats */
-.stats{background:var(--maroon);color:#fff;padding:48px 0}
+.stats{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:44px 0}
 .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
-.stats b{display:block;font-family:var(--serif);font-size:42px;font-weight:700;line-height:1.1;color:var(--gold)}
-.stats span{font-weight:500;color:var(--on-dark)}
+.stats b{display:block;font-family:var(--serif);font-size:40px;font-weight:700;line-height:1.1;color:var(--maroon)}
+.stats span{font-weight:500;color:var(--text-2)}
 
 /* about */
 .about .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
@@ -170,15 +169,12 @@ header.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px so
 .intro-text{max-width:860px}
 .intro-text p{color:var(--text-2);font-size:17px;margin-bottom:16px}
 
-/* how it works (dark band) */
-.process{background:var(--maroon);color:#fff}
-.process .eyebrow{color:var(--gold)}
-.process h2.sec-title{color:#fff}
-.process .sec-sub{color:var(--on-dark-2)}
-.process .steps{margin-top:40px;gap:32px}
-.process .steps li{background:none;padding:0;color:var(--on-dark-2);font-size:16px}
-.process .steps li:before{color:var(--gold);font-size:44px}
-.process .steps li b{color:#fff;font-size:20px;margin-bottom:8px}
+/* how it works (light blush band) */
+.process{background:var(--cream)}
+.process .steps{margin-top:36px;gap:20px}
+.process .steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 24px;color:var(--text-2);font-size:16px}
+.process .steps li:before{color:var(--maroon);font-size:42px}
+.process .steps li b{color:var(--head);font-size:19px;margin-bottom:8px}
 
 /* team */
 .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px;margin-top:28px}
@@ -265,29 +261,42 @@ details p{color:var(--text-2);margin-top:12px;font-size:16px}
 .legal ul{margin-left:22px}
 
 /* cta band */
-.cta{background:var(--maroon);color:#fff;text-align:center}
-.cta h2{font-size:clamp(28px,3.6vw,40px);line-height:1.2;margin-bottom:14px}
-.cta p{font-size:18px;color:var(--on-dark-2);margin-bottom:30px}
+.cta{background:var(--cream);color:var(--ink);text-align:center;border-top:1px solid var(--line)}
+.cta h2{font-size:clamp(28px,3.6vw,40px);line-height:1.2;color:var(--head);margin-bottom:14px}
+.cta p{font-size:18px;color:var(--text-2);margin-bottom:30px}
 .cta .btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.cta .btn-dark{background:#fff;color:var(--maroon)}
-.cta .btn-dark:hover{background:var(--cream)}
+.cta .btn-dark{background:var(--maroon);color:#fff}
+.cta .btn-dark:hover{background:var(--maroon-dk)}
 
 /* footer */
-footer{background:var(--deep);color:var(--on-dark-2);padding:64px 0 28px}
+footer{background:var(--cream);color:var(--text-2);padding:64px 0 28px;border-top:3px solid var(--maroon)}
 .foot{display:grid;grid-template-columns:1.2fr 1.6fr .7fr 1fr;gap:40px;margin-bottom:36px}
 .foot .logo{margin-bottom:16px}
-.foot .logo .name b{color:#fff}
-.foot .logo .name small{color:var(--on-dark-2)}
-footer h4{color:var(--gold);margin-bottom:16px;font-size:16px;letter-spacing:.5px}
-footer p,footer li{color:var(--on-dark-2);font-size:15px;margin-bottom:8px;list-style:none}
-footer .muted{color:var(--on-dark-2)}
-footer a:hover{color:var(--gold)}
+footer h4{color:var(--head);margin-bottom:16px;font-size:16px;letter-spacing:.5px}
+footer p,footer li{color:var(--text-2);font-size:15px;margin-bottom:8px;list-style:none}
+footer .muted{color:var(--muted)}
+footer a:hover{color:var(--maroon);text-decoration:underline}
 .foot-links.two{columns:2;column-gap:24px}
 .foot-links li{break-inside:avoid;margin:0;padding:4px 0}
 .foot-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--on-dark-2)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
 .foot-bottom nav{display:flex;gap:18px;flex-wrap:wrap}
-.disclaimer{font-size:13px;color:var(--on-dark-2);margin-bottom:22px;line-height:1.6}
+.disclaimer{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.6}
+
+/* quick answer + author box (service pages; AEO/GEO) */
+.qa-sec{padding:48px 0 8px}
+.qa-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 30px;box-shadow:0 10px 30px rgba(58,15,24,.06);max-width:960px}
+.qa-box .eyebrow{margin-bottom:8px}
+.qa-box h2{font-size:clamp(22px,2.4vw,27px);line-height:1.3;color:var(--head);margin-bottom:12px}
+.qa-box p{font-size:17px;line-height:1.7;color:var(--text-2)}
+.byline{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.byline img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;flex:none;background:var(--cream-2)}
+.byline b{color:var(--ink);font-weight:600}
+.byline a{color:var(--maroon);font-weight:600}
+
+/* Google reviews */
+.testimonials{background:#fff}
+.g-btn{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .disclaimer a{text-decoration:underline}
 
 /* mobile sticky bar */

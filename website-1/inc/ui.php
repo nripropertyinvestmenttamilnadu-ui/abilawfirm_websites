@@ -127,6 +127,7 @@ function testimonials($limit = 6, $title = 'What Our Clients Say') {
           </figure>
           <?php endforeach; ?>
         </div>
+        <div class="g-btn"><a class="btn btn-outline" href="<?= e(MAPS_URL) ?>" target="_blank" rel="noopener"><?= icon('star') ?>View all Google reviews</a></div>
         <p class="t-note">Reviews reflect individual client experiences. Every case is different, and past results do not guarantee a similar outcome.</p>
       </div>
     </section>
@@ -169,9 +170,30 @@ function breadcrumb_schema(array $items) {   // $items = [name => path, ...]
     return ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $list];
 }
 
-/** Opens a practice-area page: sets SEO data, prints header and hero (with enquiry form). */
+/** The advocate who writes and reviews the practice-area pages (GEO: a named, qualified author). */
+function author_schema() {
+    return ['@type' => 'Person', 'name' => 'Abirami Radhakrishnan', 'jobTitle' => 'Advocate, Founder & Principal Advocate',
+            'worksFor' => ['@id' => SITE_URL . '/#firm'], 'url' => SITE_URL . '/about'];
+}
+
+/** Quick answer box + "Written and reviewed by" line, shown right under the hero of a practice-area page. */
+function quick_answer($slug) {
+    global $QUICK_ANSWERS, $FAQ_SCHEMA;
+    if (empty($QUICK_ANSWERS[$slug])) return '';
+    [$q, $a] = $QUICK_ANSWERS[$slug];
+    $FAQ_SCHEMA[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+    $date = date('j F Y', strtotime(REVIEWED_ON));
+    return '<section class="qa-sec" id="quick-answer"><div class="wrap"><div class="qa-box">'
+        . '<div class="eyebrow">Quick answer</div><h2>' . e($q) . '</h2><p>' . e($a) . '</p>'
+        . '<div class="byline"><img src="/assets/img/team-img1.avif" alt="" width="44" height="44" loading="lazy">'
+        . '<span>Written and reviewed by <a href="/about"><b>Advocate Abirami Radhakrishnan</b></a>, Founder &amp; Principal Advocate · '
+        . 'Last reviewed <time datetime="' . e(REVIEWED_ON) . '">' . e($date) . '</time></span></div>'
+        . '</div></div></section>';
+}
+
+/** Opens a practice-area page: sets SEO data, prints header, hero (with enquiry form) and the quick answer. */
 function service_page_open($slug, $seoTitle, $desc, $eyebrow, $h1, $lead, array $chips, $preselect) {
-    global $SERVICES, $SERVICE_GROUPS, $page;
+    global $SERVICES, $SERVICE_GROUPS, $FAQ_SCHEMA, $page;
     $s = $SERVICES[$slug];
     $path = '/practice-areas/' . $slug;
     $page = [
@@ -182,16 +204,21 @@ function service_page_open($slug, $seoTitle, $desc, $eyebrow, $h1, $lead, array 
             ['@context' => 'https://schema.org', '@type' => 'Service', 'name' => $s['title'], 'serviceType' => $s['title'],
              'description' => $desc, 'url' => SITE_URL . $path, 'areaServed' => ['Chennai', 'Tamil Nadu'],
              'provider' => ['@id' => SITE_URL . '/#firm']],
+            ['@context' => 'https://schema.org', '@type' => 'WebPage', 'url' => SITE_URL . $path, 'name' => $seoTitle,
+             'author' => author_schema(), 'reviewedBy' => author_schema(), 'lastReviewed' => REVIEWED_ON,
+             'publisher' => ['@id' => SITE_URL . '/#firm']],
         ],
     ];
     include __DIR__ . '/header.php';
     echo page_hero($eyebrow, $h1, $lead, $chips, $preselect, ['Practice Areas' => '/practice-areas/', $s['title'] => '']);
+    echo quick_answer($slug);
 }
 
 /** Closes a practice-area page: related services, reviews, call-to-action and footer. */
 function service_page_close(array $related, $ctaTitle = 'Let Us Help You Resolve Your Legal Matter') {
     global $SERVICES, $FAQ_SCHEMA, $page;
     echo related_services($related);
+    echo testimonials(3);
     echo cta_band($ctaTitle);
     include __DIR__ . '/footer.php';
 }

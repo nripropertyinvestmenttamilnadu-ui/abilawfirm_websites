@@ -144,6 +144,8 @@ $HOME_GROUPS = [
   </div>
 </section>
 
+<?= testimonials(6, 'What our clients say') ?>
+
 <!-- FAQ -->
 <section class="practice" id="faq">
   <div class="wrap">

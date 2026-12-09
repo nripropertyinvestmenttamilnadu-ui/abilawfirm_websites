@@ -2,9 +2,16 @@
 
 The new main website for ABI Law Firm, with content taken from the old Wix site and improved.
 Design: the homepage concept approved in December 2026 (competitor review of merlynlawfirm.com,
-kamalandcoadvocates.com and divorcelawyersinchennai.com), in **maroon & cream** with serif headings
-(Source Serif 4) and Inter body text. Colours are CSS variables at the top of `assets/css/site.css`.
-Client reviews/ratings are intentionally not shown (Bar Council rules); the data stays in `inc/data.php`.
+kamalandcoadvocates.com and divorcelawyersinchennai.com), in **light maroon** (maroon only for headings
+and buttons, white and soft blush backgrounds, no dark blocks) with serif headings (Source Serif 4) and
+Inter body text. Colours are CSS variables at the top of `assets/css/site.css`.
+
+- **Google reviews** (rating, review cards, "View all Google reviews") show on the home, About and practice
+  pages, as on the landing pages. Review text and the rating are in `inc/data.php` / `inc/config.php`.
+- **Every practice-area page** opens with a **Quick answer** box (AEO) and "Written and reviewed by Advocate
+  Abirami Radhakrishnan · Last reviewed <date>" (GEO), with matching schema. Answers live in
+  `$QUICK_ANSWERS` in `inc/data.php`; the date is `REVIEWED_ON` in `inc/config.php`. A new practice
+  page gets the box automatically once its answer is added there.
 
 - **Staging (temporary domain):** https://aerial-darkgreen-llama-59.hostingersite.com
 - **Live:** https://www.abilawfirm.in (still on Wix until launch; do not touch the Wix site)
