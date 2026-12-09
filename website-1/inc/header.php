@@ -35,7 +35,7 @@ $org = [
 <meta property="og:description" content="<?= e($page['desc']) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= SITE_URL ?>/assets/img/founder.jpg">
-<meta name="theme-color" content="#12233F">
+<meta name="theme-color" content="#123B68">
 <link rel="icon" href="/assets/img/favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,7 +133,7 @@ $org = [
         <li><a href="/contact"<?= $page['nav'] === 'contact' ? ' aria-current="page"' : '' ?>>Contact</a></li>
       </ul>
     </nav>
-    <a href="#contact" class="btn btn-gold call-btn">Book a Consultation</a>
+    <a href="/contact" class="btn btn-gold call-btn">Contact Us</a>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
