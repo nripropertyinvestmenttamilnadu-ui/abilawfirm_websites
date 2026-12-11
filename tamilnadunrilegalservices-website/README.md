@@ -9,7 +9,7 @@ and 301 redirects from every old Wix URL.
 | Path | What it is |
 |---|---|
 | `inc/config.php` | Phone, email, address, hours, Google Ads IDs, `REVIEWED_ON` date. **Change contact details here.** |
-| `inc/data.php` | The 11 services (text, documents, quick answer, FAQs), general FAQs, reviews, form options |
+| `inc/data.php` | The 19 services (situations, what we handle, documents, quick answer, FAQs), general FAQs, reviews, form options |
 | `inc/layout.php` | Header, menu, footer and shared blocks (form, FAQ, steps, reviews, time-zone box) |
 | `services/service.php` | One template for every `/services/<slug>` page (routed in `.htaccess`) |
 | `index.php`, `how-it-works.php`, `about.php`, `contact.php` | Main pages |
@@ -22,3 +22,7 @@ footer link and sitemap entry appear automatically.
 
 Before launch: the advocate should review the service texts and quick answers, then update `REVIEWED_ON`.
 DNS for the main domain is on Wix; never change nameservers (see CLAUDE.md).
+
+Colour options: `assets/css/site.css` has five extra palettes (`royal-saffron`, `emerald-coral`, `indigo-teal`,
+`plum-marigold`, `ocean-lime`) switched by `data-palette` on `<html>`. With no attribute the site is Navy & Gold.
+To make one the site's colours, add `data-palette="<name>"` to the `<html>` tag in `inc/layout.php`.

@@ -19,6 +19,10 @@ $PRESELECT = [
   'property-disputes' => 'Property Dispute / Encroachment', 'partition-inheritance' => 'Partition / Family Property',
   'tenant-rental' => 'Tenant / Rental Problem', 'divorce-family' => 'Divorce / Family', 'wills-estate' => 'Will / Estate',
   'court-cases' => 'Court Case', 'tax-banking' => 'Tax / Repatriation',
+  'land-development' => 'Land Development / Builder', 'nri-marriage-registration' => 'NRI Marriage Registration',
+  'adoption' => 'Adoption', 'criminal-cases-bail' => 'Criminal Case / Bail', 'consumer-complaints' => 'Consumer Complaint',
+  'arbitration-mediation' => 'Arbitration / Business Dispute', 'business-company' => 'Company / Business Setup',
+  'contracts-ip' => 'Contracts / Trademark',
 ];
 
 $FAQ_SCHEMA[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
@@ -64,6 +68,12 @@ if (count($related) < 3) $related = array_slice(array_merge($related, array_valu
 
 <section class="svc-detail">
   <div class="wrap">
+    <?php if (!empty($s['when'])): ?>
+    <div class="when-box">
+      <h2>When you need this</h2>
+      <ul class="when-list"><?php foreach ($s['when'] as $w): ?><li><?= icon('arrow') ?><span><?= e($w) ?></span></li><?php endforeach; ?></ul>
+    </div>
+    <?php endif; ?>
     <div class="detail-grid">
       <div class="detail-card">
         <h2>What we handle</h2>
