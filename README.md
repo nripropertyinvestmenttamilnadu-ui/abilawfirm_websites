@@ -6,6 +6,7 @@ Two websites in one repo, both hosted on Hostinger.
 |---|---|---|
 | `website-1/` | https://aerial-darkgreen-llama-59.hostingersite.com | **abilawfirm.in** (new main website; still on Wix until launch) |
 | `tamilnadunrilegalservices-landing/` | _(temporary domain replaced)_ | **https://landing.tamilnadunrilegalservices.com**: Tamil Nadu NRI Legal Services landing page. The main domain and www stay on **Wix**; only the `landing` A record (93.127.208.106) points to Hostinger. Server folder: `domains/tamilnadunrilegalservices.com/public_html/landing` |
+| `tamilnadunrilegalservices-website/` | _not created yet: needs a new temporary domain in hPanel_ | **www.tamilnadunrilegalservices.com** (new NRI main website; the main domain stays on **Wix** until launch). Service pages: `$SERVICES` in `inc/data.php`, one template `services/service.php`. Old Wix URLs are 301-redirected in `.htaccess` |
 
 **website-1 = the new abilawfirm.in.** See [website-1/README.md](website-1/README.md) for how it is built and the launch checklist.
 

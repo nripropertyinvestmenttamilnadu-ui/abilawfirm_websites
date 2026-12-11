@@ -8,6 +8,7 @@ Three sites live in this repo. All are hosted on one Hostinger account that also
 | `tamilnadunrilegalservices-landing/` | https://landing.tamilnadunrilegalservices.com | **Live, Google Ads** |
 | `tamilnadunrilegalservices-landing1/` | https://landing1.tamilnadunrilegalservices.com | Copy of the NRI page with optional free-text Country/Service. Leads: `~/nri-landing1-leads/` |
 | `website-1/` | https://aerial-darkgreen-llama-59.hostingersite.com (staging for the new abilawfirm.in) | Not launched |
+| `tamilnadunrilegalservices-website/` | _staging temporary domain not created yet_ (will replace the Wix site at www.tamilnadunrilegalservices.com) | New NRI main website, not launched. Leads: `~/nri-website-leads/`. Service pages come from `$SERVICES` in `inc/data.php` via one template (`services/service.php`). No fee amounts on this site |
 
 ## Golden rules
 **Auto-sync:** `.claude/settings.json` pulls the latest from GitHub automatically when a Claude session starts (fast-forward only: it never overwrites local work). Still commit and push when you finish.
