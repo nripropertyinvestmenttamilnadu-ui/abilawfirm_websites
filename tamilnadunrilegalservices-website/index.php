@@ -29,6 +29,16 @@ page_header(
   </div>
 </section>
 
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="wrap">
+    <div class="trust-item"><?= icon('court') ?><span><b>Opposite the Madras High Court</b>Chennai office, cases across Tamil Nadu</span></div>
+    <div class="trust-item"><?= icon('video') ?><span><b>Video consultations</b>At a time that suits your time zone</span></div>
+    <div class="trust-item"><?= icon('key') ?><span><b>No need to fly down</b>Sign through power of attorney</span></div>
+    <div class="trust-item"><?= icon('wa') ?><span><b>Updates on WhatsApp</b>After every step and hearing</span></div>
+  </div>
+</div>
+
 <!-- SERVICES -->
 <section id="services">
   <div class="wrap">
@@ -38,10 +48,22 @@ page_header(
       <p class="sec-sub">Choose your situation. Each page explains what we do, the documents you need and how it works from abroad.</p>
     </div>
     <div class="svc-grid">
-      <?php foreach (array_keys($SERVICES) as $slug) echo service_card($slug); ?>
-      <a class="svc-card svc-other" href="<?= e(wa_link('Hello Tamil Nadu NRI Legal Services, I live abroad and have a legal question about Tamil Nadu.')) ?>" target="_blank" rel="noopener">
-        <span class="ic"><?= icon('chat') ?></span><h3>Something else?</h3><p>Not sure which of these fits your matter? Message us on WhatsApp and we will tell you.</p><span class="more">Ask us <?= icon('arrow') ?></span>
-      </a>
+      <?php foreach (['property-verification', 'property-registration', 'property-purchase-sale', 'power-of-attorney', 'partition-inheritance', 'property-disputes', 'divorce-family', 'court-cases'] as $slug) echo service_card($slug); ?>
+    </div>
+
+    <div class="svc-directory">
+      <div class="dir-head">
+        <h3>All <?= count($SERVICES) ?> services</h3>
+        <a class="btn btn-wa btn-sm" href="<?= e(wa_link('Hello Tamil Nadu NRI Legal Services, I live abroad and have a legal question about Tamil Nadu.')) ?>" target="_blank" rel="noopener"><?= icon('wa') ?>Not sure? Ask us</a>
+      </div>
+      <div class="dir-cols">
+        <?php foreach ($SERVICE_GROUPS as $gKey => $gLabel): ?>
+        <div>
+          <h4><?= e($gLabel) ?></h4>
+          <ul><?php foreach ($SERVICES as $dSlug => $d): if ($d['group'] !== $gKey) continue; ?><li><a href="/services/<?= $dSlug ?>"><?= icon($d['icon']) ?><?= e($d['title']) ?></a></li><?php endforeach; ?></ul>
+        </div>
+        <?php endforeach; ?>
+      </div>
     </div>
   </div>
 </section>

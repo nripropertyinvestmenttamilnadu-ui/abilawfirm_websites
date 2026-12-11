@@ -31,7 +31,7 @@ RewriteRule ^property-dispute-resolution-tamil-nadu-nri/?$ /services/property-di
 RewriteRule ^land-property-development-issues-tamil-nadu-nri/?$ /services/land-development [R=301,L]
 RewriteRule ^(landlord-tenant-dispute-resolution-tamil-nadu-nri|copy-of-landlord-tenant-disputes)/?$ /services/tenant-rental [R=301,L]
 RewriteRule ^copy-of-divorce-and-child-custody-mat/?$ /services/divorce-family [R=301,L]
-RewriteRule ^copy-of-nri-marriage/?$ /services/nri-marriage-registration [R=301,L]
+RewriteRule ^copy-of-nri-marriage/?$ /services/ [R=301,L]
 RewriteRule ^copy-of-adoption-procedures/?$ /services/adoption [R=301,L]
 RewriteRule ^copy-of-(succession-certificates-and-l|partition-and-settlement-of-f)/?$ /services/partition-inheritance [R=301,L]
 RewriteRule ^copy-of-(drafting-and-execution-of-wills|estate-planning-and-management|trust-formation-and-administr)/?$ /services/wills-estate [R=301,L]

@@ -19,10 +19,12 @@ $PRESELECT = [
   'property-disputes' => 'Property Dispute / Encroachment', 'partition-inheritance' => 'Partition / Family Property',
   'tenant-rental' => 'Tenant / Rental Problem', 'divorce-family' => 'Divorce / Family', 'wills-estate' => 'Will / Estate',
   'court-cases' => 'Court Case', 'tax-banking' => 'Tax / Repatriation',
-  'land-development' => 'Land Development / Builder', 'nri-marriage-registration' => 'NRI Marriage Registration',
+  'land-development' => 'Land Development / Builder',
   'adoption' => 'Adoption', 'criminal-cases-bail' => 'Criminal Case / Bail', 'consumer-complaints' => 'Consumer Complaint',
   'arbitration-mediation' => 'Arbitration / Business Dispute', 'business-company' => 'Company / Business Setup',
   'contracts-ip' => 'Contracts / Trademark',
+  'property-registration' => 'Property Registration', 'gift-settlement-release' => 'Gift / Settlement / Release Deed',
+  'home-loan-mortgage' => 'Home Loan / Mortgage', 'agricultural-land' => 'Agricultural Land', 'property-protection' => 'Property Protection',
 ];
 
 $FAQ_SCHEMA[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
@@ -87,6 +89,17 @@ if (count($related) < 3) $related = array_slice(array_merge($related, array_valu
     </div>
   </div>
 </section>
+
+<?php if (!empty($SERVICE_STEPS[$slug])): $st = $SERVICE_STEPS[$slug]; ?>
+<section class="steps-sec">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Step by step</div><h2 class="sec-title">How the work is done</h2></div>
+    <ol class="timeline" style="--n:<?= count($st) ?>"><?php foreach ($st as $i => [$t, $d]): ?>
+      <li><span class="t-num"><?= $i + 1 ?></span><b><?= e($t) ?></b><span><?= e($d) ?></span></li><?php endforeach; ?>
+    </ol>
+  </div>
+</section>
+<?php endif; ?>
 
 <section class="process">
   <div class="wrap">

@@ -5,11 +5,12 @@
  * Fields: title, icon (SVG sprite id in inc/layout.php), group, short (card text), intro (page lead),
  * when (typical situations), handle (what we do), docs (documents to keep ready),
  * answer [question, answer] (quick answer box), faqs [[q, a], ...].
+ * Optional step-by-step timeline per service: $SERVICE_STEPS below.
  * No fee amounts anywhere on this site: the consultation is described as a process only.
  */
 
 $SERVICES = [
-  /* ---------------- PROPERTY ---------------- */
+  /* ---------------- PROPERTY: BUY, SELL & REGISTER (group Property) and RECORDS & PROTECTION (group Care) ---------------- */
   'property-verification' => [
     'title' => 'Property Verification & Title Check', 'icon' => 'doc-check', 'group' => 'Property',
     'short' => 'Check a property\'s title, approvals and dues before you buy, sell or lend, without travelling.',
@@ -36,6 +37,33 @@ $SERVICES = [
       ['Who signs the deed if I cannot travel?', 'The person you appoint through a power of attorney signs and appears at the Sub-Registrar office. We draft the power of attorney so it covers exactly this transaction.'],
     ],
   ],
+  'property-registration' => [
+    'title' => 'Property Registration in Tamil Nadu', 'icon' => 'stamp', 'group' => 'Property',
+    'short' => 'Sale, gift, settlement, release and partition deeds drafted and registered at the Sub-Registrar office.',
+    'intro' => 'A property deed in Tamil Nadu is valid only once it is registered at the Sub-Registrar office. We draft the deed, check the guideline value and stamp duty, book the slot on TNREGINET and attend registration with you or your power of attorney holder.',
+    'when' => ['You are buying or selling and the deed must be registered', 'You are transferring property to a parent, child or sibling', 'A deed or agreement from years ago was never registered', 'A registered deed has a mistake in the name, survey number or boundaries'],
+    'handle' => ['Drafting sale, gift, settlement, release, partition, mortgage and rectification deeds', 'Guideline value check, and stamp duty and registration charges worked out before you commit', 'Online document entry and slot (token) booking on the TNREGINET portal', 'Attending the Sub-Registrar office with the parties or your power of attorney holder, for photo and biometric capture', 'Collecting the registered deed, couriering it to you and applying for patta transfer'],
+    'docs' => ['Parent documents (earlier title deeds) of the property', 'ID and address proof of the parties and two witnesses', 'PAN card of the parties', 'Registered power of attorney, if you will not attend', 'Latest property tax receipt and EB bill'],
+    'answer' => ['How is property registered in Tamil Nadu if the owner lives abroad?', 'Deeds are registered under the Registration Act, 1908 at the Sub-Registrar office for the area where the property is located. Stamp duty and registration charges are paid on the guideline value or the transaction value, whichever is higher, and the deed is entered and a slot booked on the TNREGINET portal. The person signing, or their registered power of attorney holder, appears with two witnesses for photo and biometric capture. After registration, the patta should be transferred to the new owner.'],
+    'faqs' => [
+      ['Can the deed be registered without me in India?', 'Yes. A person you appoint through a power of attorney, signed abroad and stamped in Tamil Nadu, can sign and appear at the Sub-Registrar office for you. We draft the power of attorney so it clearly covers the registration.'],
+      ['What is the guideline value?', 'It is the minimum value fixed by the Tamil Nadu Registration Department for each street or survey number. Stamp duty is calculated on it when the agreed price is lower. We check it on TNREGINET before the deed is drafted.'],
+      ['When do I get the registered deed?', 'The deed is scanned and returned after registration, usually the same day or within a few days. We send you a scan at once and courier the original if you want it abroad.'],
+    ],
+  ],
+  'gift-settlement-release' => [
+    'title' => 'Gift, Settlement & Release Deeds', 'icon' => 'gift', 'group' => 'Property',
+    'short' => 'Transfer property within the family, or give up your share, using the right deed for your situation.',
+    'intro' => 'Moving property to a parent, child, sibling or spouse is usually done by a settlement, gift or release deed. The right choice decides the stamp duty, the tax position and how safe the transfer is from later challenge. We advise, draft and register it.',
+    'when' => ['You want to transfer your property to a parent, child or sibling in India', 'You want to give up your share in family property in favour of a sibling', 'Your parents want to settle property on their children during their lifetime', 'A gift or settlement deed needs to be cancelled, or someone is challenging one'],
+    'handle' => ['Advice on settlement deed, gift deed, release deed or will, for your family', 'Drafting the deed, including conditions such as a life interest for parents', 'Concessional stamp duty for transfers to close family, where the law allows it', 'Registration at the Sub-Registrar office, through your power of attorney if you are abroad', 'Patta, property tax and EB name change after registration'],
+    'docs' => ['Title documents of the property', 'Proof of relationship (birth certificates, passports or Aadhaar)', 'ID proof of the person giving and the person receiving', 'Death and legal heir certificates, if the property was inherited'],
+    'answer' => ['What is the difference between a settlement deed and a release deed in Tamil Nadu?', 'A settlement deed transfers property to a family member, often with conditions such as the parent keeping a life interest, and Tamil Nadu charges concessional stamp duty when it is in favour of close family. A release deed is used by a co-owner, such as one of the legal heirs, to give up their share in jointly held property in favour of the other co-owners. A gift deed transfers property without payment and must be accepted during the giver\'s lifetime. All three must be registered to be valid.'],
+    'faqs' => [
+      ['Can a registered settlement deed be cancelled?', 'Generally not by one side alone once it has taken effect. It can be challenged in court on grounds such as fraud or undue influence, and senior citizens can approach the Maintenance Tribunal if a transfer was made on the condition of being cared for and that care is not given.'],
+      ['Is there tax on a property gift to a relative?', 'Gifts from relatives, as defined in the Income Tax Act, are generally not taxed in the hands of the person receiving them. Confirm the position with your chartered accountant; we coordinate with them.'],
+    ],
+  ],
   'power-of-attorney' => [
     'title' => 'Power of Attorney for NRIs', 'icon' => 'key', 'group' => 'Property',
     'short' => 'A power of attorney that does exactly what you need, signed abroad and made valid in Tamil Nadu.',
@@ -49,8 +77,21 @@ $SERVICES = [
       ['How do I cancel a power of attorney I gave earlier?', 'By a deed of revocation, registered where the original was registered, and a notice to the attorney holder and anyone dealing with them.'],
     ],
   ],
+  'home-loan-mortgage' => [
+    'title' => 'Home Loans, Mortgages & Bank Documents', 'icon' => 'bank', 'group' => 'Property',
+    'short' => 'Legal checks for NRI home loans, mortgage release, and getting your original documents back from the bank.',
+    'intro' => 'Banks need a legal scrutiny report before they lend, and once a loan is closed the mortgage must be released properly. We act for you, not the bank, so your title stays clean before, during and after the loan.',
+    'when' => ['You are taking an NRI home loan to buy property in Tamil Nadu', 'You closed a loan but the bank has not returned your original documents', 'The Encumbrance Certificate still shows a loan you have repaid', 'A bank has sent you a SARFAESI or loan recovery notice'],
+    'handle' => ['Title check before you apply, so the bank\'s legal opinion has no surprises', 'Review of the loan agreement and sanction terms', 'Registration of the mortgage or memorandum of deposit of title deeds', 'Release of mortgage registered after closure, so the EC is clear', 'Replies to SARFAESI notices and cases before the Debts Recovery Tribunal'],
+    'docs' => ['Loan sanction letter and loan agreement', 'Property title documents', 'Loan closure letter (no-dues certificate)', 'Any notice received from the bank'],
+    'answer' => ['What should an NRI do after closing a home loan in Tamil Nadu?', 'Collect the loan closure letter and every original title document the bank holds, checking each against the list you deposited. If a mortgage or memorandum of deposit of title deeds was registered, have a release registered at the Sub-Registrar office so the Encumbrance Certificate no longer shows the loan. RBI rules require banks to return original documents within 30 days of full repayment.'],
+    'faqs' => [
+      ['Can NRIs get a home loan in India?', 'Yes. NRIs and OCI card holders can take home loans from Indian banks to buy residential property, usually repaid through NRE or NRO accounts.'],
+      ['The bank has lost my original documents. What now?', 'Under RBI rules the bank must help you obtain certified copies and compensate you for the delay. We send a notice to the bank and obtain certified copies from the Sub-Registrar office.'],
+    ],
+  ],
   'property-documents' => [
-    'title' => 'Patta, EC & Property Documents', 'icon' => 'folder', 'group' => 'Property',
+    'title' => 'Patta, EC & Property Documents', 'icon' => 'folder', 'group' => 'Care',
     'short' => 'Patta transfer, EC, certified copies, legal heir certificates and tax name changes, obtained for you.',
     'intro' => 'Getting documents from Tamil Nadu offices is hard from abroad. We apply, follow up at the taluk, Sub-Registrar and corporation offices, and send you scanned copies, with originals by courier.',
     'when' => ['The patta is still in a late parent\'s name', 'You need an EC or certified copy for a sale, loan or visa', 'Property tax or the electricity connection is in someone else\'s name', 'Original documents are lost or with a relative'],
@@ -62,8 +103,34 @@ $SERVICES = [
       ['Can you find documents that are lost?', 'Often, yes. Certified copies of registered deeds can be obtained from the Sub-Registrar office, and revenue records from the taluk office.'],
     ],
   ],
+  'agricultural-land' => [
+    'title' => 'Agricultural Land & Farm Property', 'icon' => 'field', 'group' => 'Care',
+    'short' => 'Inherit, protect, lease or sell agricultural land in Tamil Nadu as an NRI, within FEMA rules.',
+    'intro' => 'NRIs and OCI card holders cannot buy agricultural land, but they can inherit it, keep it and sell it to a resident Indian. We clear the revenue records, fix boundaries, deal with tenants and occupants, and handle the lease or sale.',
+    'when' => ['You have inherited farmland, a coconut grove or a plantation', 'The patta, chitta or adangal still shows an earlier owner', 'A neighbour or tenant farmer is claiming part of the land', 'You want to lease the land out or sell it'],
+    'handle' => ['FEMA rules explained for your exact situation', 'Patta, chitta, adangal and FMB sketch checks and corrections', 'Land survey and boundary fixing through the revenue department', 'Written lease agreements for cultivation', 'Sale to a resident Indian buyer, and land-use conversion where the planning authority allows it'],
+    'docs' => ['Title deeds and patta', 'Survey number, village and taluk', 'Death and legal heir certificates, if inherited', 'Your passport and OCI card copy'],
+    'answer' => ['Can an NRI own agricultural land in Tamil Nadu?', 'Under FEMA rules, NRIs and OCI card holders cannot buy agricultural land, plantation property or farmhouses in India. They can inherit such land from a person resident in India, keep it, and sell it to a person resident in India. After inheriting, transfer the patta and other revenue records to your name and keep the land surveyed and protected, as unattended farmland is a common target of encroachment.'],
+    'faqs' => [
+      ['Can my agricultural land be converted to residential use?', 'Sometimes. Conversion needs approval from the planning authority (DTCP or CMDA) and depends on the location and land classification. We check whether it is possible before you plan a sale.'],
+      ['Can I lease my farmland while I am abroad?', 'Yes. Use a written lease with a fixed term and clear terms on rent and handover, so the tenant cannot later claim rights over the land.'],
+    ],
+  ],
+  'property-protection' => [
+    'title' => 'Property Protection for NRIs', 'icon' => 'eye', 'group' => 'Care',
+    'short' => 'Keep your vacant house or land safe: regular checks, records in your name and quick action if anyone interferes.',
+    'intro' => 'A locked house or an empty plot is the property most at risk. We keep its legal records in order, check it regularly and watch the Encumbrance Certificate, so you hear about a problem before it becomes a court case.',
+    'when' => ['Your land or house is vacant and no relative checks on it', 'Property tax, EB or water dues have fallen into arrears', 'You want proof that the property is still yours and untouched', 'You plan to sell or rent later and want the records ready'],
+    'handle' => ['Site visits with dated photos and a short written report', 'Regular EC checks to catch a fraudulent sale or mortgage early', 'Patta, property tax and EB records kept in your name and paid up', 'Fencing, boundary stones and an owner\'s name board arranged', 'Immediate legal notice and police complaint if anyone encroaches'],
+    'docs' => ['Title documents and patta', 'Latest tax and EB receipts', 'Location of the property (a map pin is enough)', 'An authorisation letter for site visits'],
+    'answer' => ['How can an NRI protect vacant property in Tamil Nadu?', 'Keep the patta, property tax and electricity records in your own name, mark the boundary with a fence or stones and a board giving the owner\'s name, and have the site and the Encumbrance Certificate checked regularly so any fraudulent sale or mortgage shows up early. If someone encroaches, act at once with a legal notice, a police complaint and, if needed, a suit for injunction.'],
+    'faqs' => [
+      ['How often is the property checked?', 'As often as you choose: monthly, quarterly or before you travel. Each visit comes with dated photos and a short report on WhatsApp or email.'],
+      ['Can I check the EC myself?', 'Yes, Encumbrance Certificates can be viewed on the TNREGINET portal. We read the entries for you and explain anything unusual.'],
+    ],
+  ],
   'property-disputes' => [
-    'title' => 'Encroachment, Fraud & Property Disputes', 'icon' => 'shield', 'group' => 'Property',
+    'title' => 'Encroachment, Fraud & Property Disputes', 'icon' => 'shield', 'group' => 'Care',
     'short' => 'Stop encroachment, illegal sale or forged deeds on your property, through notice, police complaint or court.',
     'intro' => 'Vacant land and empty houses owned by NRIs are a common target. We act quickly: legal notice, police complaint, and a civil suit with an injunction to stop construction or sale.',
     'when' => ['Someone has built on or fenced part of your land', 'Your property was sold or mortgaged using a forged deed or power of attorney', 'A relative or occupant refuses to leave your house', 'A neighbour disputes your boundary'],
@@ -76,7 +143,7 @@ $SERVICES = [
     ],
   ],
   'tenant-rental' => [
-    'title' => 'Tenant & Rental Problems', 'icon' => 'home', 'group' => 'Property',
+    'title' => 'Tenant & Rental Problems', 'icon' => 'home', 'group' => 'Care',
     'short' => 'Rental agreements, unpaid rent, overstaying tenants and deposit disputes for NRI landlords.',
     'intro' => 'Renting out your home in Tamil Nadu while you are abroad should not end in a dispute. We draft and register the tenancy, and act quickly if rent stops or a tenant refuses to leave.',
     'when' => ['You are renting out your home for the first time while abroad', 'The tenant has stopped paying rent or stopped responding', 'The tenant refuses to leave at the end of the lease', 'The property has been damaged or sublet without permission'],
@@ -89,7 +156,7 @@ $SERVICES = [
     ],
   ],
   'land-development' => [
-    'title' => 'Land Development & Builder Disputes', 'icon' => 'build', 'group' => 'Property',
+    'title' => 'Land Development & Builder Disputes', 'icon' => 'build', 'group' => 'Care',
     'short' => 'Joint development agreements, builder delays and approvals for land you own in Tamil Nadu.',
     'intro' => 'Giving your land to a builder, or buying a flat in a project, needs careful paperwork. We review and draft joint development agreements, check approvals, and act when a builder delays or defaults.',
     'when' => ['A builder has offered to develop your land for a share of flats', 'Your flat or villa project is delayed or not as promised', 'The builder has not handed over your share or the documents', 'You need layout, building or land-use approvals checked'],
@@ -129,19 +196,6 @@ $SERVICES = [
       ['My spouse has filed a case in Tamil Nadu. What should I do?', 'Do not ignore the notice or summons. Send us the papers; we can appear for you and file your reply within the time allowed.'],
     ],
   ],
-  'nri-marriage-registration' => [
-    'title' => 'NRI Marriage Registration', 'icon' => 'rings', 'group' => 'Family',
-    'short' => 'Register your marriage in Tamil Nadu for visas, passports and spouse sponsorship, planned around your visit.',
-    'intro' => 'Embassies and immigration authorities ask for a registered marriage certificate. We prepare the documents in advance and book the Sub-Registrar office so registration fits into your short trip to India.',
-    'when' => ['You are marrying in Tamil Nadu and need a certificate for a spouse visa', 'Your marriage took place years ago but was never registered', 'You want an inter-faith or court marriage under the Special Marriage Act', 'The embassy has asked for an apostilled marriage certificate'],
-    'handle' => ['Registration under the Tamil Nadu Registration of Marriages Act or the Hindu Marriage Act', 'Special Marriage Act notice and registration', 'Document checklist and application prepared before you arrive', 'Booking and attending the Sub-Registrar office with you', 'Certified copies and guidance on apostille for use abroad'],
-    'docs' => ['Passports and visa or OCI copies of both partners', 'Proof of age and address', 'Wedding invitation and photographs (for a marriage already held)', 'ID proofs of the witnesses'],
-    'answer' => ['How do NRIs register a marriage in Tamil Nadu?', 'A marriage held in Tamil Nadu is registered with the Sub-Registrar under the Tamil Nadu Registration of Marriages Act, 2009, or the Hindu Marriage Act. For a marriage under the Special Marriage Act, notice is given at the Sub-Registrar office of the district where one partner has lived for at least 30 days, and the marriage is registered after the 30-day notice period. Both partners and the witnesses must appear in person, so plan it around your visit.'],
-    'faqs' => [
-      ['Can the marriage be registered without us being present?', 'No. Both partners must appear before the Sub-Registrar. We prepare everything in advance so it takes as little of your visit as possible.'],
-      ['Will the certificate be accepted abroad?', 'Most countries accept the certificate once it is apostilled by the Ministry of External Affairs. We tell you what your country requires.'],
-    ],
-  ],
   'adoption' => [
     'title' => 'Adoption for NRIs & OCI Families', 'icon' => 'heart', 'group' => 'Family',
     'short' => 'Legal guidance for adopting a child from India, including a relative\'s child, and the papers for immigration.',
@@ -169,7 +223,7 @@ $SERVICES = [
     ],
   ],
 
-  /* ---------------- COURT & MONEY ---------------- */
+  /* ---------------- COURT, MONEY & BUSINESS ---------------- */
   'court-cases' => [
     'title' => 'Civil Cases & Madras High Court', 'icon' => 'court', 'group' => 'Court',
     'short' => 'Civil suits, money recovery, cheque bounce and Madras High Court petitions, run while you are abroad.',
@@ -236,9 +290,8 @@ $SERVICES = [
     ],
   ],
 
-  /* ---------------- BUSINESS ---------------- */
-  'business-company' => [
-    'title' => 'Company Setup & Business in India', 'icon' => 'briefcase', 'group' => 'Business',
+    'business-company' => [
+    'title' => 'Company Setup & Business in India', 'icon' => 'briefcase', 'group' => 'Court',
     'short' => 'Set up a company, LLP or partnership in India as an NRI, and keep it compliant.',
     'intro' => 'Many NRIs invest in a family business or start one in Tamil Nadu. We help you choose the right structure, register it, and keep up with the filings that protect you from penalties.',
     'when' => ['You want to start a business or invest in one in India', 'You are a director or partner in a family business and live abroad', 'Your company has missed filings or received a notice', 'You want to exit or close a business in India'],
@@ -251,7 +304,7 @@ $SERVICES = [
     ],
   ],
   'contracts-ip' => [
-    'title' => 'Contracts, Agreements & Trademarks', 'icon' => 'pen', 'group' => 'Business',
+    'title' => 'Contracts, Agreements & Trademarks', 'icon' => 'pen', 'group' => 'Court',
     'short' => 'Contracts drafted and reviewed, and your brand protected with a trademark in India.',
     'intro' => 'A clear written agreement prevents most disputes. We draft and review contracts for your dealings in India, and register trademarks so your brand is protected.',
     'when' => ['You are entering a deal, partnership or service agreement in India', 'You have been sent a contract to sign and want it checked', 'You want to protect your business name or logo in India', 'Someone is using your brand without permission'],
@@ -265,7 +318,87 @@ $SERVICES = [
   ],
 ];
 
-$SERVICE_GROUPS = ['Property' => 'Property in Tamil Nadu', 'Family' => 'Family & inheritance', 'Court' => 'Court cases & money', 'Business' => 'Business & contracts'];
+$SERVICE_GROUPS = ['Property' => 'Buy, sell & register property', 'Care' => 'Property records & protection', 'Family' => 'Family & inheritance', 'Court' => 'Court, money & business'];
+
+// Step-by-step timeline shown on the service page ("How the work is done"). [step title, what happens]
+$SERVICE_STEPS = [
+  'property-verification' => [
+    ['Share the property details', 'Send copies of the deeds you have, or just the survey number, door number and area.'],
+    ['We collect the records', 'We obtain the Encumbrance Certificate, certified copies of earlier deeds and the revenue records.'],
+    ['30-year title review', 'An advocate checks every transfer in the chain, the approvals, tax receipts and any pending cases or loans.'],
+    ['Written legal opinion', 'You get a clear written opinion on whether the title is safe, and what must be fixed, explained on a video call.'],
+  ],
+  'property-purchase-sale' => [
+    ['Title check and terms', 'We verify the title and agree the price, payment schedule and timelines with the other side.'],
+    ['Sale agreement', 'We draft the sale agreement, so the advance and the deal terms are protected in writing.'],
+    ['Power of attorney', 'If you cannot attend, you sign a power of attorney abroad and we get it stamped in Tamil Nadu.'],
+    ['Registration', 'The sale deed is registered at the Sub-Registrar office, with stamp duty paid on the right value.'],
+    ['After the sale', 'Patta and property tax are transferred, and we coordinate with your CA on TDS and repatriation.'],
+  ],
+  'property-registration' => [
+    ['Documents and value check', 'We check the parent documents and the guideline value, and work out stamp duty and registration charges.'],
+    ['Deed drafted', 'We draft the deed and send it to you for approval before anything is signed.'],
+    ['Slot booked on TNREGINET', 'The deed details are entered online and a registration slot is booked at the Sub-Registrar office.'],
+    ['Registration day', 'You, or your power of attorney holder, sign before the Sub-Registrar with two witnesses. We attend with you.'],
+    ['Patta and records', 'We collect the registered deed and apply for patta, tax and EB name changes.'],
+  ],
+  'gift-settlement-release' => [
+    ['Choose the right deed', 'On a video call we compare settlement, gift, release and will for your family and goals.'],
+    ['Draft with conditions', 'We draft the deed, including any life interest or conditions you want, and share it for approval.'],
+    ['Stamp duty worked out', 'We check whether concessional stamp duty for close family applies and calculate the charges.'],
+    ['Registration', 'The deed is registered at the Sub-Registrar office, through your power of attorney if you are abroad.'],
+    ['Records updated', 'Patta, property tax and EB are moved to the new owner\'s name.'],
+  ],
+  'power-of-attorney' => [
+    ['Purpose agreed', 'We confirm exactly what the power of attorney must allow, and who will hold it.'],
+    ['Draft sent to you', 'We email you a draft for your country, with signing instructions.'],
+    ['Sign abroad', 'You sign before the Indian embassy or consulate, or before a notary with apostille.'],
+    ['Courier to India', 'You courier the original to us.'],
+    ['Stamped and registered', 'We get it stamped (adjudicated) within the time allowed and registered if it will be used for property.'],
+  ],
+  'home-loan-mortgage' => [
+    ['Title checked first', 'We review the property title before you apply, so the bank\'s legal report has no surprises.'],
+    ['Loan papers reviewed', 'We read the sanction letter and loan agreement and explain the terms that matter.'],
+    ['Mortgage registered', 'The mortgage or deposit of title deeds is completed correctly at the time of the loan.'],
+    ['Closure and release', 'When the loan is repaid, we collect the originals and register the release so the EC is clear.'],
+  ],
+  'property-documents' => [
+    ['Tell us what you need', 'Patta, EC, certified copy, legal heir certificate or a name change: send the property details.'],
+    ['Authorisation', 'You sign a simple authorisation, or use an existing power of attorney, so we can apply for you.'],
+    ['Applications and follow-up', 'We apply online or at the taluk, Sub-Registrar or corporation office and follow up in person.'],
+    ['Documents to you', 'You get scans on WhatsApp or email at once, and originals by courier.'],
+  ],
+  'agricultural-land' => [
+    ['FEMA position checked', 'We confirm what you can and cannot do with the land as an NRI or OCI card holder.'],
+    ['Revenue records', 'We check and correct the patta, chitta, adangal and FMB sketch, and transfer them to your name.'],
+    ['Survey and boundary', 'The land is surveyed through the revenue department and the boundary is marked.'],
+    ['Lease or sale', 'We draft a written lease, or handle the sale to a resident Indian buyer through registration.'],
+  ],
+  'property-protection' => [
+    ['Records put in order', 'Patta, property tax and EB are checked and kept in your name, with dues paid up.'],
+    ['Boundary and board', 'Fencing, boundary stones and an owner\'s name board are arranged where needed.'],
+    ['Regular checks', 'Site visits with dated photos, and EC checks to catch any fraudulent sale or mortgage.'],
+    ['Quick action', 'If anyone interferes, we send a legal notice and file a police complaint straight away.'],
+  ],
+  'property-disputes' => [
+    ['Documents and evidence', 'Send your title deeds, patta and EC, with photos or videos of the problem.'],
+    ['Legal notice', 'We send a legal notice to the encroacher or the other side, which often settles the matter.'],
+    ['Police complaint', 'For forgery, cheating or trespass, we file a complaint with the police.'],
+    ['Court and injunction', 'We file a civil suit and ask for an interim injunction to stop construction or sale while the case runs.'],
+  ],
+  'tenant-rental' => [
+    ['Written agreement', 'We draft the rental agreement and register it with the Rent Authority.'],
+    ['Notice when problems start', 'If rent stops or the tenant misuses the property, we send a legal notice.'],
+    ['Rent Court', 'If the tenant does not respond, we apply to the Rent Court for eviction and arrears.'],
+    ['Handover', 'We inspect the property at handover and settle the deposit against any dues or damage.'],
+  ],
+  'land-development' => [
+    ['Builder and approvals checked', 'We check the builder\'s track record, approvals and RERA registration.'],
+    ['Agreement negotiated', 'We draft or review the joint development agreement: your share, timelines and penalties.'],
+    ['Registration', 'The agreement and a limited power of attorney for the builder are registered.'],
+    ['If the builder defaults', 'We act under the agreement, before RERA, a consumer commission or a civil court.'],
+  ],
+];
 
 // General FAQs (home page)
 $FAQS = [
@@ -288,9 +421,10 @@ $REVIEWS = [
 
 // Enquiry form options (the service text is sent to the CRM as "service")
 $FORM_SERVICES = [
-  'Property Verification', 'Property Sale / Purchase', 'Power of Attorney', 'Property Documents',
+  'Property Verification', 'Property Sale / Purchase', 'Property Registration', 'Gift / Settlement / Release Deed',
+  'Power of Attorney', 'Home Loan / Mortgage', 'Property Documents', 'Agricultural Land', 'Property Protection',
   'Property Dispute / Encroachment', 'Tenant / Rental Problem', 'Land Development / Builder',
-  'Legal Heir / Succession', 'Partition / Family Property', 'Divorce / Family', 'NRI Marriage Registration',
+  'Legal Heir / Succession', 'Partition / Family Property', 'Divorce / Family',
   'Adoption', 'Will / Estate', 'Court Case', 'Criminal Case / Bail', 'Consumer Complaint',
   'Arbitration / Business Dispute', 'Tax / Repatriation', 'Company / Business Setup', 'Contracts / Trademark', 'Other',
 ];
