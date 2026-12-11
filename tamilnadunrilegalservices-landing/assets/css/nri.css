@@ -58,6 +58,7 @@
 .grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:44px}
 .grid-5 .pa{padding:24px 20px}
 .grid-5 .pa h3{font-size:19px}
+.grid-6{grid-template-columns:repeat(3,1fr)}
 
 /* Service sections */
 .svc-detail .svc-grid{align-items:start}

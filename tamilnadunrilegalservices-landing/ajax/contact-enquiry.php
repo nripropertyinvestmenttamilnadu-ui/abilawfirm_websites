@@ -39,7 +39,7 @@ $message = trim(strip_tags($_POST['message'] ?? ''));
 // page_ref, e.g. "/ | landing.tamilnadunrilegalservices.com | Ref: US-AD" (built by site.js v2;
 // the gclid it appends is dropped here because it is sent in its own field)
 $pageRaw = preg_replace('/\s*\|\s*gclid:.*$/i', '', (string)($_POST['page'] ?? ''));
-$pageUrl = trim(mb_substr(preg_replace('/[^a-z0-9\/\-_.:| ]/i', '', $pageRaw), 0, 200));
+$pageUrl = trim(mb_substr(preg_replace('/[^a-z0-9\/\-_.:|& ]/i', '', $pageRaw), 0, 200));
 // Google Ads click id and campaign details (captured by site.js from the ad URL)
 $gclid       = substr(preg_replace('/[^a-z0-9_\-]/i', '', $_POST['gclid'] ?? ''), 0, 200);
 $utmCampaign = mb_substr(trim(strip_tags($_POST['utm_campaign'] ?? '')), 0, 100);

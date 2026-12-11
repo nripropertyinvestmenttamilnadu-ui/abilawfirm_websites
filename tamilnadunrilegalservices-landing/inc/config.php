@@ -34,7 +34,10 @@ define('IS_LIVE', $live);
 if (!IS_LIVE && !headers_sent()) header('X-Robots-Tag: noindex, nofollow');
 
 function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
-function wa_link($text = 'Hello Tamil Nadu NRI Legal Services, I live abroad and need help with a legal matter in Tamil Nadu.') {
+// WhatsApp link. The default message follows the page version (?service=...), so the team sees the topic at once.
+function wa_link($text = null) {
+    $text = $text ?? ($GLOBALS['PAGE']['wa'] ?? 'a legal matter in Tamil Nadu');
+    if (strpos($text, 'Hello') !== 0) $text = 'Hello Tamil Nadu NRI Legal Services, I live abroad and need help with ' . $text . '.';
     return 'https://api.whatsapp.com/send?phone=' . WA_NUMBER . '&text=' . rawurlencode($text);
 }
 function icon($name) { return '<svg aria-hidden="true"><use href="#i-' . e($name) . '"/></svg>'; }
@@ -42,11 +45,12 @@ function icon($name) { return '<svg aria-hidden="true"><use href="#i-' . e($name
 // Service list in the enquiry form (this exact text is sent to the CRM as "service")
 $SERVICES = [
   'Divorce / Family', 'Property Verification', 'Property Documents', 'Property Dispute / Encroachment',
-  'Property Sale / Purchase', 'Tenant / Rental Problem', 'Power of Attorney', 'Legal Heir / Succession',
+  'Property Sale / Purchase', 'Tenant / Rental Problem', 'Power of Attorney', 'Deed / Registration', 'Legal Heir / Succession',
   'Partition / Family Property', 'Will / Estate', 'Tax / Repatriation', 'Other',
 ];
 
-// Page versions for Google Ads: /?service=divorce|property|poa|heir|general (anything else = general)
+// Page versions for Google Ads: /?service=divorce|property|poa|documents|heir|general (anything else = general)
+// 'wa' = topic used in the WhatsApp message on that version
 $PAGE_VARIANTS = [
   'general' => [
     'title'   => 'NRI Legal Services in Tamil Nadu | Property, Family & Succession | ' . BRAND,
@@ -63,6 +67,7 @@ $PAGE_VARIANTS = [
     ],
     'service' => '',
     'form'    => 'Talk to an NRI Lawyer',
+    'wa'      => 'a legal matter in Tamil Nadu',
   ],
   'divorce' => [
     'title'   => 'NRI Divorce Lawyer in Tamil Nadu | Mutual & Contested Divorce | ' . BRAND,
@@ -79,6 +84,7 @@ $PAGE_VARIANTS = [
     ],
     'service' => 'Divorce / Family',
     'form'    => 'Discuss Your Divorce Case',
+    'wa'      => 'a divorce / family case in Tamil Nadu',
   ],
   'property' => [
     'title'   => 'NRI Property Lawyer in Tamil Nadu | Verification, Disputes & Sale | ' . BRAND,
@@ -95,6 +101,7 @@ $PAGE_VARIANTS = [
     ],
     'service' => 'Property Verification',
     'form'    => 'Protect Your Property',
+    'wa'      => 'my property in Tamil Nadu',
   ],
   'poa' => [
     'title'   => 'Power of Attorney for NRIs | Tamil Nadu | ' . BRAND,
@@ -111,6 +118,24 @@ $PAGE_VARIANTS = [
     ],
     'service' => 'Power of Attorney',
     'form'    => 'Get Help With Your POA',
+    'wa'      => 'a power of attorney for Tamil Nadu',
+  ],
+  'documents' => [
+    'title'   => 'Power of Attorney, Sale Deed & Registration for NRIs | Tamil Nadu | ' . BRAND,
+    'desc'    => 'Power of attorney, sale deed, gift deed and settlement deed drafting and registration in Tamil Nadu for NRIs, handled from abroad.',
+    'eyebrow' => 'NRI Documents & Registration',
+    'h1'      => 'Power of Attorney, Sale Deed & Registration for NRIs –',
+    'h1gold'  => 'Handled From Abroad',
+    'lead'    => 'We draft your power of attorney and deeds, check the title and documents before anything is signed, and coordinate the registration in Tamil Nadu, keeping you updated wherever you live.',
+    'points'  => [
+      ['Power of attorney', ' drafted for sale, purchase or registration, with guidance for attestation abroad'],
+      ['Sale, gift and settlement deeds', ' drafted and checked before signing'],
+      ['Registration in Tamil Nadu', ' at the Sub-Registrar office, coordinated for you'],
+      ['Transparent quote upfront', ', no hidden charges'],
+    ],
+    'service' => 'Deed / Registration',
+    'form'    => 'Get Help With Your Deed',
+    'wa'      => 'a deed / registration in Tamil Nadu (POA, sale, gift or settlement deed)',
   ],
   'heir' => [
     'title'   => 'Legal Heir Certificate & Succession for NRIs | Tamil Nadu | ' . BRAND,
@@ -127,6 +152,7 @@ $PAGE_VARIANTS = [
     ],
     'service' => 'Legal Heir / Succession',
     'form'    => 'Discuss Your Inheritance',
+    'wa'      => 'a legal heir / inheritance matter in Tamil Nadu',
   ],
 ];
 $svcKey = is_string($_GET['service'] ?? null) ? strtolower(trim($_GET['service'])) : '';

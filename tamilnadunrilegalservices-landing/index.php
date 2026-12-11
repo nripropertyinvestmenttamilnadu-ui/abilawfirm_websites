@@ -102,6 +102,24 @@ $sections = [
    ],
    'cta' => ['Get help with a POA', 'Power of Attorney']],
 
+  ['id' => 'documents', 'icon' => 'doc', 'eyebrow' => 'Deeds & Registration',
+   'title' => 'Sale, Gift and Settlement Deeds, and Registration in Tamil Nadu',
+   'intro' => 'Selling, buying or transferring property in Tamil Nadu while you live abroad? We draft the deed, check the documents and coordinate the registration at the Sub-Registrar office with your POA holder or family.',
+   'items' => [
+     ['Sale deed', 'for selling or buying property in Tamil Nadu'],
+     ['Gift and settlement deeds', 'transferring property to family members'],
+     ['Release and partition deeds', 'settling shares in family property'],
+     ['Power of attorney', 'drafted for the exact transaction, so it is accepted at registration'],
+     ['Title and document check', 'before you sign, so there are no surprises'],
+     ['Registration support', 'stamp duty, guideline value and coordination with the Sub-Registrar office'],
+   ],
+   'steps' => [
+     ['Tell us the transaction', 'Share the property details and what you want to do. We tell you the documents and the route.'],
+     ['We draft and check', 'We prepare the deed and the POA, and check the title and records.'],
+     ['Registration', 'We coordinate registration in Tamil Nadu and send you the registered documents.'],
+   ],
+   'cta' => ['Get help with a deed', 'Deed / Registration']],
+
   ['id' => 'heir', 'icon' => 'tree', 'eyebrow' => 'Legal Heir & Succession',
    'title' => 'Legal Heir Certificate, Succession and Family Property',
    'intro' => 'After the loss of a family member, property and bank assets in Tamil Nadu cannot be transferred until the right certificates are in place. We handle the process for the family, including members who live abroad.',
@@ -147,7 +165,7 @@ page_header($PAGE['title'], $PAGE['desc'], '/', false, [$org, $faqSchema]);
       <h1><?= e($PAGE['h1']) ?> <span class="gold"><?= e($PAGE['h1gold']) ?></span></h1>
       <p class="lead"><?= e($PAGE['lead']) ?></p>
       <div class="kpis">
-        <div><b>No Travel</b><span>we act for you via POA</span></div>
+        <?php if ($svcKey === 'documents'): ?><div><b>From Abroad</b><span>we guide you step by step</span></div><?php else: ?><div><b>No Travel</b><span>we act for you via POA</span></div><?php endif; ?>
         <div><b>10+ Years</b><span>in Chennai courts</span></div>
         <div><b>500+</b><span>cases handled</span></div>
         <div><b>Any Time Zone</b><span>video consultations</span></div>
@@ -156,8 +174,8 @@ page_header($PAGE['title'], $PAGE['desc'], '/', false, [$org, $faqSchema]);
         <?php foreach ($PAGE['points'] as [$b, $rest]): ?><li><span><b><?= e($b) ?></b><?= e($rest) ?></span></li><?php endforeach; ?>
       </ul>
       <div class="ctas">
+        <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-wa"><?= icon('wa') ?>WhatsApp Us Now</a>
         <a href="#contact" class="btn btn-gold">Book a Video Consultation</a>
-        <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-wa"><?= icon('wa') ?>WhatsApp Us</a>
       </div>
       <p class="vc-note"><?= icon('video') ?>Video consultation in your time zone: <?= CONSULT_FEE ?></p>
     </div>
@@ -175,10 +193,11 @@ page_header($PAGE['title'], $PAGE['desc'], '/', false, [$org, $faqSchema]);
     <div class="eyebrow">Our Services for NRIs</div>
     <h2 class="sec-title">How We Help, Wherever You Live</h2>
     <p class="sec-sub">Family, property and succession matters in Tamil Nadu, handled end to end by our advocates in Chennai.</p>
-    <div class="grid-5">
+    <div class="grid-5 grid-6">
       <a class="pa" href="#divorce"><div class="ic"><?= icon('family') ?></div><h3>Divorce &amp; Family</h3><p>Mutual and contested divorce, maintenance, child custody and NRI marriage issues.</p><span class="more">Divorce &amp; family →</span></a>
       <a class="pa" href="#property"><div class="ic"><?= icon('home') ?></div><h3>Property</h3><p>Verification with photos, documents, disputes, encroachment, tenants, sale and purchase.</p><span class="more">Property →</span></a>
       <a class="pa" href="#poa"><div class="ic"><?= icon('key') ?></div><h3>Power of Attorney</h3><p>Drafting, attestation abroad, use in Tamil Nadu and revoking a misused POA.</p><span class="more">Power of attorney →</span></a>
+      <a class="pa" href="#documents"><div class="ic"><?= icon('doc') ?></div><h3>Deeds &amp; Registration</h3><p>Sale, gift, settlement and partition deeds, title checks and registration in Tamil Nadu.</p><span class="more">Deeds &amp; registration →</span></a>
       <a class="pa" href="#heir"><div class="ic"><?= icon('tree') ?></div><h3>Legal Heir &amp; Succession</h3><p>Legal heir and succession certificates, probate, patta transfer and partition.</p><span class="more">Legal heir →</span></a>
       <a class="pa" href="#wills-tax"><div class="ic"><?= icon('receipt') ?></div><h3>Wills &amp; Tax</h3><p>Wills for Indian assets, DTAA, TDS on property sale and repatriation.</p><span class="more">Wills &amp; tax →</span></a>
     </div>
@@ -206,8 +225,8 @@ page_header($PAGE['title'], $PAGE['desc'], '/', false, [$org, $faqSchema]);
           <?php foreach ($s['steps'] as [$b, $rest]): ?><li><b><?= e($b) ?></b><span><?= t($rest) ?></span></li><?php endforeach; ?>
         </ol>
         <div class="svc-cta">
-          <a href="#contact" class="btn btn-gold" data-service="<?= e($s['cta'][1]) ?>"><?= e($s['cta'][0]) ?></a>
-          <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-outline"><?= icon('wa') ?>WhatsApp</a>
+          <a href="<?= e(wa_link($PAGE_VARIANTS[$s['id']]['wa'] ?? 'a will or tax matter for my assets in India')) ?>" target="_blank" rel="noopener" class="btn btn-wa"><?= icon('wa') ?>WhatsApp Us</a>
+          <a href="#contact" class="btn btn-outline" data-service="<?= e($s['cta'][1]) ?>"><?= e($s['cta'][0]) ?></a>
         </div>
       </div>
       <?php if ($s['id'] === 'property'): ?>

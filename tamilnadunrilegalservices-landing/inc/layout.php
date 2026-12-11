@@ -159,8 +159,8 @@ function page_footer($withPopup = true) { ?>
   </div>
 </footer>
 <div class="mbar">
-  <a href="tel:<?= PHONE ?>"><?= icon('phone') ?>Call</a>
-  <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener"><?= icon('wa') ?>WhatsApp</a>
+  <a class="m-wa" href="<?= e(wa_link()) ?>" target="_blank" rel="noopener"><?= icon('wa') ?>WhatsApp Us</a>
+  <a class="m-call" href="tel:<?= PHONE ?>"><?= icon('phone') ?>Call</a>
 </div>
 <?php if ($withPopup): ?>
 <div class="modal" id="popup" role="dialog" aria-modal="true" aria-label="Book a consultation">

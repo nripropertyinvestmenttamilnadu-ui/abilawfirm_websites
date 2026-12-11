@@ -8,11 +8,11 @@
   };
 
   // ---- Lead source tagging ----------------------------------------------
-  // landing.  -> NRI USA campaign (Ref: US)
+  // landing.  -> the Google Ads campaign name from utm_campaign (e.g. "Ref: NRI USA & Canada-AD"), else "NRI"
   // landing1. -> NRI Retarget campaign (Ref: RT)
   var host = location.hostname;
-  var REF = /^landing1\./.test(host) ? 'RT' : (/^landing\./.test(host) ? 'US' : 'WEB');
-  var SOURCE = REF === 'RT' ? 'NRI Retarget' : (REF === 'US' ? 'NRI USA' : 'Website');
+  var REF = /^landing1\./.test(host) ? 'RT' : (/^landing\./.test(host) ? 'NRI' : 'WEB');
+  var SOURCE = REF === 'RT' ? 'NRI Retarget' : (REF === 'NRI' ? 'NRI Landing' : 'Website');
 
   // Keep the Google click id (gclid) for 90 days so real leads can be uploaded back to Google Ads.
   var params = new URLSearchParams(location.search);
@@ -29,8 +29,13 @@
   });
   var clickId = read('abi_gclid') || read('abi_gbraid') || read('abi_wbraid');
   var fromAd = !!clickId;
+  if (REF === 'NRI') {
+    // Use the campaign name when the ad link carries one (unfilled {placeholders} are ignored).
+    var camp = String(read('abi_utm_campaign') || '').replace(/\{[^}]*\}/g, '').replace(/[^\w &\/.\-]/g, '').trim().slice(0, 40);
+    if (camp) REF = camp;
+  }
 
-  // Add the Ref code to every WhatsApp message, e.g. "... in Tamil Nadu. (Ref: US)"
+  // Add the Ref code to every WhatsApp message, e.g. "... in Tamil Nadu. (Ref: NRI-AD)"
   document.querySelectorAll('a[href*="whatsapp.com"], a[href*="wa.me"]').forEach(function (a) {
     try {
       var u = new URL(a.href);
