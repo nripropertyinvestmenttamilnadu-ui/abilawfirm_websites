@@ -23,6 +23,7 @@
         <ul class="foot-links">
           <li><a href="/about">About Us</a></li>
           <li><a href="/about#team">Our Team</a></li>
+          <li><a href="/business-legal">Abi Business Legal</a></li>
           <li><a href="/insights/">Legal Insights</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>

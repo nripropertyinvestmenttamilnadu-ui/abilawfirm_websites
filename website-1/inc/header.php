@@ -76,7 +76,7 @@ $org = [
   <symbol id="i-court" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12l2 6H4zM4 8v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M9 13h6"/></symbol>
-  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M2 7h20v12H2zM16 13h.01M2 11h20"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20v12H2zM16 13h.01M2 11h20"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M17 6l3 3M15 8l2 2"/></symbol>
   <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20v13H2zM16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol>
   <symbol id="i-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l2 2a1 1 0 0 0 1.4 0l5.6-5.6a2 2 0 0 0 0-2.8L15 5.6l-3 3-1.5-1.5L14 3.6M3 11l5.6-5.6a2 2 0 0 1 2.8 0M3 11l7 7M3 11l-1 1M21 11l1 1"/></symbol>
@@ -129,6 +129,7 @@ $org = [
           </div>
         </li>
         <li><a href="/practice-areas/nri-legal-services"<?= $page['nav'] === 'nri' ? ' aria-current="page"' : '' ?>>NRI Services</a></li>
+        <li><a href="/business-legal"<?= $page['nav'] === 'business' ? ' aria-current="page"' : '' ?>>Business Legal</a></li>
         <li><a href="/about"<?= $page['nav'] === 'about' ? ' aria-current="page"' : '' ?>>About Us</a></li>
         <li><a href="/contact"<?= $page['nav'] === 'contact' ? ' aria-current="page"' : '' ?>>Contact</a></li>
       </ul>

@@ -68,6 +68,12 @@ service_page_open('corporate-commercial',
   </div>
 </section>
 
+<section class="svc">
+  <div class="wrap">
+    <div class="svc-block full"><h3>Regular legal work for your business?</h3><p>Our commercial division, <a href="/business-legal" class="gold"><b>Abi Business Legal</b></a>, offers monthly legal plans with a dedicated lawyer, contract reviews, notices and annual compliance.</p><p><a href="/business-legal#plans" class="btn btn-gold btn-sm">See monthly legal plans</a></p></div>
+  </div>
+</section>
+
 <section class="svc alt">
   <div class="wrap">
     <div class="eyebrow">FAQs</div>

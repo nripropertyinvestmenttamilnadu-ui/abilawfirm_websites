@@ -448,3 +448,78 @@ footer a:hover{color:var(--gold);text-decoration:underline}
   .grp{padding:22px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Abi Business Legal page (/business-legal) ===== */
+.bl-promise{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:34px;max-width:640px}
+.bl-promise li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--on-dark-2)}
+.bl-promise b{display:block;color:#fff;font-size:15px}
+.bl-promise svg{width:34px;height:34px;flex:none;padding:7px;border-radius:50%;border:1px solid rgba(201,162,74,.55);color:var(--gold)}
+.bl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.bl-card{position:relative;overflow:hidden}
+.bl-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.bl-card:hover:before{transform:scaleX(1)}
+.bl-card .ic{background:var(--navy)}
+.bl-card .ic svg{color:var(--gold)}
+.bl-card h3{font-size:19px}
+.bl-alert-sec{padding:0 0 88px;background:var(--cream)}
+.bl-alert{display:flex;gap:28px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:32px;box-shadow:0 14px 36px rgba(11,31,58,.08)}
+.bl-alert-ic{width:60px;height:60px;flex:none;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+.bl-alert-ic svg{width:28px;height:28px;color:var(--gold)}
+.bl-alert h2{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);color:var(--head);margin-bottom:18px;line-height:1.25}
+.bl-alert p{color:var(--text-2);font-size:15px}
+.bl-dates{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.bl-dates li{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14px;color:var(--text-2)}
+.bl-dates b{display:block;font-family:var(--serif);font-size:28px;color:var(--navy);line-height:1.1;margin-bottom:4px}
+.bl-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 18px}
+.bl-tab{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--text-2);cursor:pointer;transition:.15s}
+.bl-tab:hover{border-color:var(--gold)}
+.bl-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.bl-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.bl-table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.bl-table th{background:var(--navy);color:#fff;text-align:left;padding:14px 18px;font-size:12.5px;letter-spacing:1px;text-transform:uppercase}
+.bl-table td{padding:14px 18px;border-top:1px solid var(--line);vertical-align:top;color:var(--text-2)}
+.bl-table td:first-child{font-weight:600;color:var(--head);width:38%}
+.bl-table tr:nth-child(even) td{background:var(--cream)}
+.bl-table small{display:block;color:var(--accent);font-size:13px;margin-top:3px}
+.bl-note{margin-top:14px;font-size:14px;color:var(--muted)}
+.bl-center{text-align:center}
+.bl-center .sec-sub{margin:0 auto}
+.bl-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;align-items:stretch}
+.bl-plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 28px;display:flex;flex-direction:column}
+.bl-plan.pop{border:2px solid var(--gold);box-shadow:0 18px 44px rgba(201,162,74,.18)}
+.bl-badge{position:absolute;top:-13px;left:24px;background:var(--gold);color:var(--navy);font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.bl-plan h3{font-family:var(--serif);font-size:26px;color:var(--head)}
+.bl-plan .for{color:var(--muted);font-size:14px;margin:4px 0 18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.bl-plan ul{list-style:none;display:grid;gap:10px;font-size:15px;color:var(--text-2);flex:1;margin-bottom:22px}
+.bl-plan li{position:relative;padding-left:26px}
+.bl-plan li:before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:800}
+.bl-plan .resp{background:var(--cream);border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:16px;color:var(--text-2)}
+.bl-plan .btn{justify-content:center}
+.bl-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.bl-why-grid>div{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);border-radius:14px;padding:24px}
+.bl-why-grid svg{width:26px;height:26px;color:var(--gold);margin-bottom:12px}
+.bl-why-grid h3{color:#fff;font-size:18px;margin-bottom:6px}
+.bl-why-grid p{color:var(--on-dark-2);font-size:15px}
+.bl-process .steps{margin-top:36px}
+.bl-two{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.bl-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.bl-chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px;color:var(--text-2)}
+.bl-docs{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:28px}
+.bl-docs h3{font-family:var(--serif);font-size:22px;color:var(--head);margin-bottom:4px}
+.bl-docs .ticks{grid-template-columns:1fr;margin:18px 0 22px}
+.bl-docs .ticks li{font-weight:400;color:var(--text-2);font-size:15px}
+.bl-contact{display:grid;gap:10px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--text-2)}
+.bl-contact a,.bl-contact span{display:flex;gap:10px;align-items:center}
+.bl-contact a{color:var(--navy);font-weight:600}
+.bl-contact svg{width:18px;height:18px;color:var(--accent);flex:none}
+@media (max-width:1024px){
+  .bl-grid{grid-template-columns:repeat(2,1fr)}
+  .bl-plans{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
+  .bl-why-grid{grid-template-columns:1fr 1fr}
+  .bl-two{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .bl-promise,.bl-grid,.bl-why-grid,.bl-dates{grid-template-columns:1fr}
+  .bl-alert{flex-direction:column;padding:24px 20px;gap:16px}
+  .bl-alert-ic{width:50px;height:50px}
+}

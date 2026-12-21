@@ -2,7 +2,7 @@
 require_once __DIR__ . '/inc/bootstrap.php';
 header('Content-Type: application/xml; charset=utf-8');
 
-$urls = ['/', '/about', '/contact', '/practice-areas/', '/insights/'];
+$urls = ['/', '/about', '/business-legal', '/contact', '/practice-areas/', '/insights/'];
 foreach ($SERVICES as $slug => $s) $urls[] = '/practice-areas/' . $slug;
 foreach ($ARTICLES as $slug => $a) $urls[] = '/insights/' . $slug;
 $urls = array_merge($urls, ['/privacy-policy', '/terms-and-conditions', '/disclaimer']);
