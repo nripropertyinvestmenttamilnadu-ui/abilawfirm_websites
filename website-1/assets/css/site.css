@@ -461,12 +461,6 @@ footer a:hover{color:var(--gold);text-decoration:underline}
 .bl-card .ic{background:var(--navy)}
 .bl-card .ic svg{color:var(--gold)}
 .bl-card h3{font-size:19px}
-.bl-alert-sec{padding:0 0 88px;background:var(--cream)}
-.bl-alert{display:flex;gap:28px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:32px;box-shadow:0 14px 36px rgba(11,31,58,.08)}
-.bl-alert-ic{width:60px;height:60px;flex:none;border-radius:50%;background:var(--navy);display:grid;place-items:center}
-.bl-alert-ic svg{width:28px;height:28px;color:var(--gold)}
-.bl-alert h2{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);color:var(--head);margin-bottom:18px;line-height:1.25}
-.bl-alert p{color:var(--text-2);font-size:15px}
 .bl-dates{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
 .bl-dates li{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14px;color:var(--text-2)}
 .bl-dates b{display:block;font-family:var(--serif);font-size:28px;color:var(--navy);line-height:1.1;margin-bottom:4px}
@@ -512,14 +506,71 @@ footer a:hover{color:var(--gold);text-decoration:underline}
 .bl-contact a,.bl-contact span{display:flex;gap:10px;align-items:center}
 .bl-contact a{color:var(--navy);font-weight:600}
 .bl-contact svg{width:18px;height:18px;color:var(--accent);flex:none}
+/* page sub-navigation, section heads, cards */
+.bl-subnav{position:sticky;top:73px;z-index:40;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 6px 16px rgba(11,31,58,.05)}
+.bl-subnav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+.bl-subnav .wrap::-webkit-scrollbar{display:none}
+.bl-subnav a{white-space:nowrap;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--text-2)}
+.bl-subnav a:hover{background:var(--cream);color:var(--navy)}
+.bl-subnav .bl-subnav-cta{margin-left:auto;background:var(--gold);color:var(--navy)}
+.bl-subnav .bl-subnav-cta:hover{background:var(--gold-dk);color:var(--navy)}
+#services,#deadlines,#included,#plans,#how,#faq{scroll-margin-top:140px}
+.bl-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:8px}
+.bl-head .sec-title{margin-bottom:0}
+.bl-head .sec-sub{font-size:16px}
+.bl-card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.bl-num{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--line)}
+.bl-card:hover .bl-num{color:var(--gold)}
+.bl-when{background:var(--cream);border-radius:8px;padding:10px 12px;font-size:14px!important;color:var(--text-2)!important;flex:none!important}
+.bl-when b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.bl-card ul{margin-bottom:0;margin-top:auto}
+/* key deadlines */
+.bl-deadlines{background:#fff}
+.bl-dl-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;margin-top:36px}
+.bl-dl-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 12px 32px rgba(11,31,58,.06)}
+.bl-dl-urgent{border-top:4px solid #B3261E}
+.bl-dl-card:not(.bl-dl-urgent){border-top:4px solid var(--navy)}
+.bl-dl-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--navy);margin-bottom:18px}
+.bl-dl-tag svg{width:18px;height:18px;color:var(--accent)}
+.bl-dl-card p{font-size:15px;color:var(--text-2)}
+.bl-dl-card .bl-dates{grid-template-columns:repeat(3,1fr)}
+.bl-cal{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:12px}
+.bl-cal th{text-align:left;font-weight:600;color:var(--head);padding:11px 0;border-bottom:1px solid var(--line)}
+.bl-cal td{text-align:right;color:var(--navy);font-weight:600;padding:11px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.bl-small{font-size:13px!important;color:var(--muted)!important}
+/* ways to work, plan comparison */
+.bl-modes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.bl-modes>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.bl-modes h3{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:20px;color:var(--head);margin-bottom:6px}
+.bl-modes h3 svg{width:22px;height:22px;color:var(--accent)}
+.bl-modes p{color:var(--text-2);font-size:15px;margin-bottom:8px}
+.bl-modes span{font-size:13px;font-weight:600;color:var(--accent)}
+.bl-compare{margin-top:28px}
+.bl-compare summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy);padding:10px 18px;border:1.5px solid var(--navy);border-radius:999px;background:#fff}
+.bl-compare summary::-webkit-details-marker{display:none}
+.bl-compare summary:after{content:"+";font-size:18px;line-height:1}
+.bl-compare[open] summary:after{content:"‘2"}
+.bl-compare .bl-table-wrap{margin-top:18px}
+.bl-matrix td:first-child{width:40%}
+.bl-matrix td:not(:first-child),.bl-matrix th:not(:first-child){text-align:center}
+.bl-matrix .yes{color:var(--success);font-weight:800}
+.bl-matrix .no{color:#B8B2A6}
+.bl-why .bl-why-grid{margin-top:28px}
+/* glossary */
+.bl-gloss-title{font-family:var(--serif);font-size:21px;color:var(--head);margin:34px 0 14px}
+.bl-gloss{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bl-gloss>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.bl-gloss dt{font-weight:700;color:var(--navy);margin-bottom:2px}
+.bl-gloss dd{font-size:14px;color:var(--text-2)}
 @media (max-width:1024px){
   .bl-grid{grid-template-columns:repeat(2,1fr)}
+  .bl-dl-grid{grid-template-columns:1fr}
   .bl-plans{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
   .bl-why-grid{grid-template-columns:1fr 1fr}
   .bl-two{grid-template-columns:1fr}
 }
 @media (max-width:700px){
-  .bl-promise,.bl-grid,.bl-why-grid,.bl-dates{grid-template-columns:1fr}
-  .bl-alert{flex-direction:column;padding:24px 20px;gap:16px}
-  .bl-alert-ic{width:50px;height:50px}
+  .bl-promise,.bl-grid,.bl-why-grid,.bl-dates,.bl-modes,.bl-gloss{grid-template-columns:1fr}
+  .bl-head{grid-template-columns:1fr;gap:4px}
+  .bl-dl-card{padding:22px 18px}
 }

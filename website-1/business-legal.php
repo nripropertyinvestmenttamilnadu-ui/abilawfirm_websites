@@ -8,7 +8,7 @@
 require __DIR__ . '/inc/bootstrap.php';
 $page = [
   'title' => 'Abi Business Legal | Commercial & Corporate Lawyers in Chennai | ' . SITE_NAME,
-  'desc'  => 'Abi Business Legal, the commercial law division of ABI Law Firm, Chennai: company registration, contracts, real estate & RERA, trademarks, HR, debt recovery, cheque bounce and business disputes. Monthly legal plans for businesses.',
+  'desc'  => 'Abi Business Legal, the commercial law division of ABI Law Firm, Chennai: company registration and ROC compliance, contracts, real estate & RERA, trademarks, HR & POSH, debt recovery, cheque bounce and business disputes. Monthly legal plans for businesses.',
   'path'  => '/business-legal',
   'nav'   => 'business',
   'schema' => [
@@ -28,26 +28,27 @@ $page = [
 ];
 include __DIR__ . '/inc/header.php';
 
+// [icon, title, "you need this when", [what we do]]
 $BL_SERVICES = [
-  ['briefcase', 'Company formation &amp; compliance', 'Start right and stay compliant with the MCA every year.',
+  ['briefcase', 'Company formation &amp; compliance', 'You are starting a company or LLP, or need your yearly MCA filings done on time.',
    ['Private limited, LLP, OPC &amp; partnership', 'Shareholder &amp; founder agreements', 'Annual ROC filings &amp; board minutes']],
-  ['doc-check', 'Commercial contracts', 'Clear contracts that protect your money and limit your risk.',
+  ['doc-check', 'Commercial contracts', 'You are about to sign with a vendor, customer, distributor or partner.',
    ['Vendor, supplier &amp; distribution', 'Franchise, service &amp; SaaS terms', 'NDA, MoU &amp; partnership deeds']],
-  ['home', 'Real estate &amp; RERA', 'For builders, brokers, investors and businesses buying or leasing property.',
+  ['home', 'Real estate &amp; RERA', 'You are buying, leasing or developing property, or launching a project.',
    ['Title verification &amp; legal opinion', 'Sale, lease &amp; joint development agreements', 'TNRERA registration &amp; compliance']],
-  ['user', 'Employment &amp; HR law', 'Hire, manage and part with staff without legal trouble.',
+  ['user', 'Employment &amp; HR law', 'You are hiring staff, writing policies or dealing with an employee issue.',
    ['Appointment letters &amp; HR policies', 'POSH policy &amp; Internal Committee', 'Employee notices &amp; disputes']],
-  ['shield', 'Trademark &amp; brand protection', 'Secure your brand name and logo before someone else does.',
+  ['shield', 'Trademark &amp; brand protection', 'You have a brand name or logo worth protecting, or someone is copying it.',
    ['Trademark search &amp; filing', 'Objection &amp; opposition replies', 'Action against copying']],
-  ['wallet', 'Debt recovery &amp; cheque bounce', 'Unpaid invoices and bounced cheques followed up legally.',
+  ['wallet', 'Debt recovery &amp; cheque bounce', 'A customer has not paid, or a cheque has bounced.',
    ['Legal demand notices', 'Section 138 cheque bounce cases', 'Recovery suits &amp; settlements']],
-  ['scale', 'Commercial disputes &amp; arbitration', 'Resolve disputes quickly, preferably out of court.',
+  ['scale', 'Commercial disputes &amp; arbitration', 'A contract has been broken, or partners or shareholders disagree.',
    ['Breach of contract', 'Partner &amp; shareholder disputes', 'Mediation, arbitration &amp; commercial courts']],
-  ['handshake', 'Legal retainer for businesses', 'Your own legal team on call, every month.',
+  ['handshake', 'Legal retainer for businesses', 'Legal work comes up every month and you want one team on call.',
    ['A dedicated lawyer', 'Contract reviews &amp; notices included', 'Priority response']],
 ];
 
-// [category, service, what you get, optional note]
+// [category, service, deliverables, optional note]
 $BL_INCLUDED = [
   ['company', 'Private limited company registration', 'Name approval, certificate of incorporation, PAN, TAN, MoA &amp; AoA'],
   ['company', 'LLP registration', 'Name approval, incorporation and filing of the LLP agreement'],
@@ -69,50 +70,73 @@ $BL_INCLUDED = [
   ['recovery', 'Commercial dispute / arbitration', 'Case review, strategy, notices, then mediation, arbitration or court'],
 ];
 $BL_TABS = ['all' => 'All', 'company' => 'Company', 'contracts' => 'Contracts', 'property' => 'Real estate', 'hr' => 'HR', 'brand' => 'Trademark', 'recovery' => 'Recovery &amp; disputes'];
+
+// Plan comparison: [feature, Essential, Business, Enterprise]  (true = included, false = not included, string = detail)
+$BL_COMPARE = [
+  ['Legal advice by phone &amp; WhatsApp', true, true, true],
+  ['Contract drafts or reviews each month', 'Up to 3', 'Up to 8', 'Bulk'],
+  ['Legal notices each month', 'Up to 2', 'Up to 5', 'Bulk'],
+  ['Priority scheduling on other services', true, true, true],
+  ['Dedicated lawyer for your company', false, true, true],
+  ['Annual ROC compliance', false, true, true],
+  ['Monthly status report', false, true, true],
+  ['Senior lawyer with a support team', false, false, true],
+  ['Quarterly legal health check', false, false, true],
+  ['On-site visits when needed', false, false, true],
+  ['Response', 'Standard', 'Priority', 'Top priority'],
+];
+$cell = fn($v) => $v === true ? '<span class="yes" aria-label="Included">✓</span>' : ($v === false ? '<span class="no" aria-label="Not included">–</span>' : $v);
 ?>
 
 <section class="hero hero-inner bl-hero" id="top">
   <div class="wrap">
     <div>
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Abi Business Legal</span></nav>
-      <div class="eyebrow">Abi Business Legal · A division of <?= SITE_NAME ?></div>
-      <h1>One trusted legal team for <span class="gold">every part of your business</span></h1>
-      <p class="lead">Company setup, contracts, property, trademarks, HR, recoveries and disputes, handled by one team at ABI Law Firm, opposite the Madras High Court. Before we start, you get a clear plan of what we will do and when it will be done.</p>
+      <div class="eyebrow">Abi Business Legal · Commercial division of <?= SITE_NAME ?></div>
+      <h1>Legal support for your business, from <span class="gold">one dedicated team</span></h1>
+      <p class="lead">Company setup and compliance, contracts, property, trademarks, HR, recoveries and disputes, handled by one team in Chennai. You get a written scope and timeline before any work starts.</p>
       <div class="ctas">
         <a href="#contact" class="btn btn-gold">Book a Consultation</a>
         <a href="<?= e(wa_link('Hello Abi Business Legal, I need legal help for my business.')) ?>" target="_blank" rel="noopener" class="btn btn-wa"><?= icon('wa') ?>WhatsApp Us</a>
       </div>
       <ul class="bl-promise">
-        <li><?= icon('route') ?><span><b>A clear plan before we start</b>Scope, documents and timeline, explained upfront</span></li>
+        <li><?= icon('route') ?><span><b>Written scope before we start</b>What we will do, the documents and the timeline</span></li>
         <li><?= icon('user') ?><span><b>One lawyer who knows your file</b>No repeating your story to new people</span></li>
         <li><?= icon('zap') ?><span><b>Prompt replies</b>Priority response for retainer clients</span></li>
-        <li><?= icon('chat') ?><span><b>Updates at every stage</b>On WhatsApp or email, as you prefer</span></li>
+        <li><?= icon('lock') ?><span><b>Confidential</b>Advocate–client privilege, NDA on request</span></li>
       </ul>
     </div>
     <div id="contact"><?= lead_form('Corporate & Contracts', 'Talk to Our Business Lawyers', false, true) ?></div>
   </div>
 </section>
 
-<div class="stats">
+<nav class="bl-subnav" aria-label="On this page">
   <div class="wrap">
-    <div><b>8</b><span>Business practice areas</span></div>
-    <div><b>10+ Years</b><span>Practice in Chennai courts</span></div>
-    <div><b>Monthly</b><span>Legal plans for businesses</span></div>
-    <div><b>Online</b><span>or in person, across Tamil Nadu</span></div>
+    <a href="#services">Services</a>
+    <a href="#deadlines">Key deadlines</a>
+    <a href="#included">What's included</a>
+    <a href="#plans">Monthly plans</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">FAQs</a>
+    <a href="#contact" class="bl-subnav-cta">Enquire</a>
   </div>
-</div>
+</nav>
 
 <section class="practice" id="services">
   <div class="wrap">
-    <div class="eyebrow">What we do</div>
-    <h2 class="sec-title">Commercial legal services</h2>
-    <p class="sec-sub">Every stage of running a business: setting up, signing deals, hiring, growing and protecting what you have built.</p>
+    <div class="bl-head">
+      <div>
+        <div class="eyebrow">What we do</div>
+        <h2 class="sec-title">Find the help your business needs</h2>
+      </div>
+      <p class="sec-sub">Eight areas that cover a business from setting up to signing deals, hiring, getting paid and resolving disputes. Each card says when you need it.</p>
+    </div>
     <div class="bl-grid">
-      <?php foreach ($BL_SERVICES as [$ic, $t, $p, $pts]): ?>
+      <?php foreach ($BL_SERVICES as $i => [$ic, $t, $when, $pts]): ?>
       <article class="pa bl-card">
-        <div class="ic"><?= icon($ic) ?></div>
+        <div class="bl-card-top"><div class="ic"><?= icon($ic) ?></div><span class="bl-num"><?= sprintf('%02d', $i + 1) ?></span></div>
         <h3><?= $t ?></h3>
-        <p><?= $p ?></p>
+        <p class="bl-when"><b>You need this when</b><?= $when ?></p>
         <ul><?php foreach ($pts as $pt): ?><li><?= $pt ?></li><?php endforeach; ?></ul>
       </article>
       <?php endforeach; ?>
@@ -120,19 +144,37 @@ $BL_TABS = ['all' => 'All', 'company' => 'Company', 'contracts' => 'Contracts', 
   </div>
 </section>
 
-<section class="bl-alert-sec">
+<section class="bl-deadlines" id="deadlines">
   <div class="wrap">
-    <div class="bl-alert">
-      <div class="bl-alert-ic"><?= icon('clock') ?></div>
+    <div class="bl-head">
       <div>
-        <div class="eyebrow">Cheque bounced? Time matters</div>
-        <h2>The Section 138 deadlines you cannot miss</h2>
+        <div class="eyebrow">Key deadlines</div>
+        <h2 class="sec-title">Dates every business should know</h2>
+      </div>
+      <p class="sec-sub">Missing these leads to penalties or a lost case. We track them for our retainer clients.</p>
+    </div>
+    <div class="bl-dl-grid">
+      <div class="bl-dl-card bl-dl-urgent">
+        <div class="bl-dl-tag"><?= icon('clock') ?>Cheque bounce · Section 138, NI Act</div>
         <ol class="bl-dates">
           <li><b>30 days</b><span>to send the demand notice, from the day you receive the bank's return memo</span></li>
           <li><b>15 days</b><span>for the drawer to pay, after receiving your notice</span></li>
           <li><b>1 month</b><span>to file the complaint in court, after those 15 days end</span></li>
         </ol>
-        <p>Under Section 138 of the Negotiable Instruments Act, 1881, missing a deadline can end your criminal case. Send us the cheque and the return memo as soon as you have them.</p>
+        <p>Miss one and the criminal case can be lost. Send us the cheque and the return memo as soon as you have them.</p>
+      </div>
+      <div class="bl-dl-card">
+        <div class="bl-dl-tag"><?= icon('briefcase') ?>Annual company &amp; LLP filings</div>
+        <table class="bl-cal">
+          <tbody>
+            <tr><th scope="row">AGM (companies)</th><td>By 30 September</td></tr>
+            <tr><th scope="row">Financial statements (AOC-4)</th><td>Within 30 days of the AGM</td></tr>
+            <tr><th scope="row">Annual return (MGT-7)</th><td>Within 60 days of the AGM</td></tr>
+            <tr><th scope="row">LLP annual return (Form 11)</th><td>By 30 May</td></tr>
+            <tr><th scope="row">LLP accounts (Form 8)</th><td>By 30 October</td></tr>
+          </tbody>
+        </table>
+        <p class="bl-small">For a financial year ending 31 March. Late filing attracts additional fees for each day of delay.</p>
       </div>
     </div>
   </div>
@@ -140,15 +182,19 @@ $BL_TABS = ['all' => 'All', 'company' => 'Company', 'contracts' => 'Contracts', 
 
 <section class="bl-included" id="included">
   <div class="wrap">
-    <div class="eyebrow">Services in detail</div>
-    <h2 class="sec-title">What's included</h2>
-    <p class="sec-sub">What you get with our most common services. We confirm the exact scope and timeline for your matter in writing before we start.</p>
-    <div class="bl-tabs" role="tablist" aria-label="Filter services">
+    <div class="bl-head">
+      <div>
+        <div class="eyebrow">Services in detail</div>
+        <h2 class="sec-title">What's included</h2>
+      </div>
+      <p class="sec-sub">The deliverables for our most common services. We confirm the exact scope and timeline for your matter in writing before we start.</p>
+    </div>
+    <div class="bl-tabs" role="group" aria-label="Filter services">
       <?php foreach ($BL_TABS as $k => $label): ?><button type="button" class="bl-tab<?= $k === 'all' ? ' active' : '' ?>" data-f="<?= $k ?>" aria-pressed="<?= $k === 'all' ? 'true' : 'false' ?>"><?= $label ?></button><?php endforeach; ?>
     </div>
     <div class="bl-table-wrap">
       <table class="bl-table">
-        <thead><tr><th scope="col">Service</th><th scope="col">What you get</th></tr></thead>
+        <thead><tr><th scope="col">Service</th><th scope="col">Deliverables</th></tr></thead>
         <tbody>
           <?php foreach ($BL_INCLUDED as $row): ?>
           <tr data-c="<?= $row[0] ?>"><td><?= $row[1] ?></td><td><?= $row[2] ?><?php if (!empty($row[3])): ?><small><?= $row[3] ?></small><?php endif; ?></td></tr>
@@ -156,34 +202,38 @@ $BL_TABS = ['all' => 'All', 'company' => 'Company', 'contracts' => 'Contracts', 
         </tbody>
       </table>
     </div>
-    <p class="bl-note">Retainer clients get priority scheduling on all of these services.</p>
   </div>
 </section>
 
 <section class="practice" id="plans">
   <div class="wrap">
     <div class="bl-center">
-      <div class="eyebrow">For businesses with regular legal work</div>
-      <h2 class="sec-title">Monthly legal plans</h2>
-      <p class="sec-sub">A dedicated legal team for businesses that need help with contracts, notices and compliance every month. You receive a clear quote for your plan after a short consultation.</p>
+      <div class="eyebrow">Ways to work with us</div>
+      <h2 class="sec-title">One matter, or a monthly legal team</h2>
+      <p class="sec-sub">Choose a single piece of work, or a monthly plan if legal work comes up regularly. Either way, you receive a clear quote after a short consultation.</p>
     </div>
+
+    <div class="bl-modes">
+      <div><h3><?= icon('doc-check') ?>One-time matter</h3><p>A contract, a registration, a notice or a case. Fixed scope, written timeline, updates until it is done.</p><span>Best for occasional legal needs</span></div>
+      <div><h3><?= icon('handshake') ?>Monthly legal plan</h3><p>A dedicated lawyer and a set amount of work every month, with priority response and compliance tracking.</p><span>Best for regular contracts, notices and filings</span></div>
+    </div>
+
     <div class="bl-plans">
       <div class="bl-plan">
         <h3>Essential</h3>
-        <div class="for">For small businesses and startups</div>
+        <div class="for">Small businesses and startups</div>
         <ul>
           <li>Legal advice by phone &amp; WhatsApp</li>
           <li>Up to 3 contract reviews a month</li>
           <li>Up to 2 legal notices a month</li>
-          <li>Priority scheduling on all other services</li>
+          <li>Priority scheduling on other services</li>
         </ul>
-        <div class="resp"><b>Support:</b> standard response</div>
         <a class="btn btn-outline" href="#contact" data-plan="Essential plan">Ask about Essential</a>
       </div>
       <div class="bl-plan pop">
         <span class="bl-badge">Recommended for growing businesses</span>
         <h3>Business</h3>
-        <div class="for">For growing companies, builders &amp; traders</div>
+        <div class="for">Growing companies, builders &amp; traders</div>
         <ul>
           <li>Everything in Essential</li>
           <li>A dedicated lawyer for your company</li>
@@ -192,53 +242,54 @@ $BL_TABS = ['all' => 'All', 'company' => 'Company', 'contracts' => 'Contracts', 
           <li>Annual ROC compliance included</li>
           <li>Monthly status report on all matters</li>
         </ul>
-        <div class="resp"><b>Support:</b> priority response</div>
         <a class="btn btn-gold" href="#contact" data-plan="Business plan">Ask about Business</a>
       </div>
       <div class="bl-plan">
         <h3>Enterprise</h3>
-        <div class="for">For high-volume and multi-location businesses</div>
+        <div class="for">High-volume and multi-location businesses</div>
         <ul>
           <li>Everything in Business</li>
           <li>Bulk contracts, notices &amp; recoveries</li>
           <li>A senior lawyer with a support team</li>
           <li>Quarterly legal health check</li>
           <li>On-site visits when needed</li>
-          <li>Priority handling of litigation</li>
         </ul>
-        <div class="resp"><b>Support:</b> top-priority response</div>
         <a class="btn btn-outline" href="#contact" data-plan="Enterprise plan">Talk to us</a>
       </div>
     </div>
+
+    <details class="bl-compare">
+      <summary>Compare the plans side by side</summary>
+      <div class="bl-table-wrap">
+        <table class="bl-table bl-matrix">
+          <thead><tr><th scope="col">What you get</th><th scope="col">Essential</th><th scope="col">Business</th><th scope="col">Enterprise</th></tr></thead>
+          <tbody>
+            <?php foreach ($BL_COMPARE as [$f, $a, $b, $c]): ?><tr><td><?= $f ?></td><td><?= $cell($a) ?></td><td><?= $cell($b) ?></td><td><?= $cell($c) ?></td></tr><?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
+    </details>
   </div>
 </section>
 
-<section class="process bl-why">
-  <div class="wrap">
-    <div class="eyebrow">Built for businesses</div>
-    <h2 class="sec-title">A legal partner, not just a lawyer</h2>
-    <p class="sec-sub">When legal work comes in every month, you need speed, consistency and a team that knows your business.</p>
-    <div class="bl-why-grid">
-      <div><?= icon('user') ?><h3>Dedicated lawyer</h3><p>One lawyer who knows your business, your contracts and your history.</p></div>
-      <div><?= icon('register') ?><h3>Bulk handling</h3><p>Many contracts, notices or property files at once, with one point of contact.</p></div>
-      <div><?= icon('doc-check') ?><h3>Your own templates</h3><p>We build your contract and notice templates, so repeat work is faster.</p></div>
-      <div><?= icon('chat') ?><h3>Simple language</h3><p>What a clause or a case means for your business, without legal jargon.</p></div>
-      <div><?= icon('court') ?><h3>Full firm behind you</h3><p>ABI Law Firm's litigation team steps in when a matter goes to court.</p></div>
-      <div><?= icon('lock') ?><h3>Confidential</h3><p>Your documents stay private, and we sign an NDA on request.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="bl-process">
+<section class="process bl-why" id="how">
   <div class="wrap">
     <div class="eyebrow">How it works</div>
     <h2 class="sec-title">From first message to finished work</h2>
     <?= steps([
       ['Tell us what you need', 'WhatsApp, call or fill in the form. Share documents if you have them.'],
       ['Consultation', 'A lawyer understands your requirement and explains your options.'],
-      ['A clear plan', 'Scope of work, documents needed and timeline, confirmed in writing.'],
+      ['Written scope &amp; quote', 'What we will do, the documents needed and the timeline, confirmed in writing.'],
       ['Work done &amp; delivered', 'Regular updates until it is finished, and we stay available for questions afterwards.'],
     ]) ?>
+    <div class="bl-why-grid">
+      <div><?= icon('user') ?><h3>Dedicated lawyer</h3><p>One lawyer who knows your business, your contracts and your history.</p></div>
+      <div><?= icon('register') ?><h3>Bulk handling</h3><p>Many contracts, notices or property files at once, with one point of contact.</p></div>
+      <div><?= icon('doc-check') ?><h3>Your own templates</h3><p>We build your contract and notice templates, so repeat work is faster.</p></div>
+      <div><?= icon('chat') ?><h3>Plain language</h3><p>What a clause or a case means for your business, without legal jargon.</p></div>
+      <div><?= icon('court') ?><h3>Full firm behind you</h3><p>ABI Law Firm's litigation team steps in when a matter goes to court.</p></div>
+      <div><?= icon('lock') ?><h3>Confidential</h3><p>Your documents stay private, and we sign an NDA on request.</p></div>
+    </div>
   </div>
 </section>
 
@@ -252,6 +303,13 @@ $BL_TABS = ['all' => 'All', 'company' => 'Company', 'contracts' => 'Contracts', 
           'Retail &amp; franchise', 'IT &amp; service companies', 'Hospitals, clinics &amp; schools', 'Restaurants &amp; hospitality',
           'Logistics &amp; transport', 'Banks, NBFCs &amp; lenders', 'NRI business owners'] as $c): ?><span><?= $c ?></span><?php endforeach; ?>
       </div>
+      <h3 class="bl-gloss-title">Legal terms, in plain words</h3>
+      <dl class="bl-gloss">
+        <div><dt>ROC</dt><dd>Registrar of Companies, where companies and LLPs file their yearly returns.</dd></div>
+        <div><dt>MoA &amp; AoA</dt><dd>A company's founding documents: what it does, and how it is run.</dd></div>
+        <div><dt>POSH</dt><dd>The law on preventing sexual harassment at work. Employers with 10 or more staff must set up an Internal Committee.</dd></div>
+        <div><dt>TNRERA</dt><dd>Tamil Nadu's real estate regulator. Most projects and agents must register with it.</dd></div>
+      </dl>
     </div>
     <div class="bl-docs">
       <h3>Have these ready for a faster response</h3>
@@ -294,7 +352,7 @@ document.querySelectorAll('.bl-tab').forEach(function (t) {
     document.querySelectorAll('.bl-tab').forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
     t.classList.add('active'); t.setAttribute('aria-pressed', 'true');
     var f = t.getAttribute('data-f');
-    document.querySelectorAll('.bl-table tbody tr').forEach(function (r) {
+    document.querySelectorAll('.bl-included tbody tr').forEach(function (r) {
       r.hidden = !(f === 'all' || r.getAttribute('data-c') === f);
     });
   });
