@@ -2,8 +2,8 @@
 
 The new main website for ABI Law Firm, with content taken from the old Wix site and improved.
 Design: the homepage concept approved in December 2026 (competitor review of merlynlawfirm.com,
-kamalandcoadvocates.com and divorcelawyersinchennai.com), in the **Deep Aubergine + Marigold + Ice Silver** theme (aubergine #3B1E40 for the top bar, the top section of every page,
-the dark bands and the footer; marigold #EBA328 buttons and accents; ice silver #F1F4F7 and white sections) with serif headings (Source Serif 4) and
+kamalandcoadvocates.com and divorcelawyersinchennai.com), in the **Midnight Prussian + Petrol Teal + Burnished Copper + Warm Limestone + Graphite** theme (Prussian #10243A for the top
+section of every page and dark bands; graphite #252D35 text, top bar and footer; copper #B87955 buttons; teal #176B68 accents; limestone #E9E2D5 sections) with serif headings (Source Serif 4) and
 Inter body text. Colours are CSS variables at the top of `assets/css/site.css`.
 
 - **Google reviews** (rating, review cards, "View all Google reviews") show on the home, About and practice
