@@ -7,6 +7,15 @@ global $SERVICES, $SERVICE_GROUPS;
 $page += ['title' => SITE_NAME, 'desc' => '', 'path' => '/', 'nav' => '', 'schema' => [], 'noindex' => false];
 $canonical = SITE_URL . $page['path'];
 
+// Colour trial: ?colours=emerald shows the Imperial Navy / Emerald / Antique Brass palette (built by tools/palette-emerald.pl)
+// and remembers it in a cookie while browsing; ?colours=default goes back to the main colours.
+$palette = $_COOKIE['abi_colours'] ?? '';
+if (isset($_GET['colours'])) {
+    $palette = $_GET['colours'] === 'emerald' ? 'emerald' : '';
+    if (!headers_sent()) setcookie('abi_colours', $palette, ['expires' => $palette ? time() + 86400 * 30 : time() - 3600, 'path' => '/', 'samesite' => 'Lax']);
+}
+$cssFile = $palette === 'emerald' && is_file(__DIR__ . '/../assets/css/palette-emerald.css') ? 'palette-emerald.css' : 'site.css';
+
 $org = [
   '@context' => 'https://schema.org', '@type' => 'LegalService', '@id' => SITE_URL . '/#firm',
   'name' => SITE_NAME, 'url' => SITE_URL . '/', 'telephone' => PHONE, 'email' => EMAIL,
@@ -35,12 +44,12 @@ $org = [
 <meta property="og:description" content="<?= e($page['desc']) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= SITE_URL ?>/assets/img/founder.jpg">
-<meta name="theme-color" content="#10243A">
+<meta name="theme-color" content="<?= $cssFile === 'site.css' ? '#10243A' : '#0C2038' ?>">
 <link rel="icon" href="/assets/img/favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=<?= filemtime(__DIR__ . '/../assets/css/site.css') ?>">
+<link rel="stylesheet" href="/assets/css/<?= $cssFile ?>?v=<?= filemtime(__DIR__ . '/../assets/css/' . $cssFile) ?>">
 <?php if (isset($_GET['light'])): /* colour preview only, e.g. /?light=1 */ ?>
 <link rel="stylesheet" href="/assets/css/light-preview.css?v=<?= filemtime(__DIR__ . '/../assets/css/light-preview.css') ?>">
 <?php endif; ?>
