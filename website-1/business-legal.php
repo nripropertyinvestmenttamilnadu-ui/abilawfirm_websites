@@ -34,7 +34,7 @@ $BL_SERVICES = [
    ['Private limited, LLP, OPC &amp; partnership', 'Shareholder &amp; founder agreements', 'Annual ROC filings &amp; board minutes']],
   ['doc-check', 'Commercial contracts', 'You are about to sign with a vendor, customer, distributor or partner.',
    ['Vendor, supplier &amp; distribution', 'Franchise, service &amp; SaaS terms', 'NDA, MoU &amp; partnership deeds']],
-  ['home', 'Real estate &amp; RERA', 'You are buying, leasing or developing property, or launching a project.',
+  ['home', 'Real estate &amp; RERA', 'You are buying, leasing or developing property, or launching a project. <a href="#real-estate">See real estate services</a>',
    ['Title verification &amp; legal opinion', 'Sale, lease &amp; joint development agreements', 'TNRERA registration &amp; compliance']],
   ['user', 'Employment &amp; HR law', 'You are hiring staff, writing policies or dealing with an employee issue.',
    ['Appointment letters &amp; HR policies', 'POSH policy &amp; Internal Committee', 'Employee notices &amp; disputes']],
@@ -113,6 +113,7 @@ $cell = fn($v) => $v === true ? '<span class="yes" aria-label="Included">✓</sp
 <nav class="bl-subnav" aria-label="On this page">
   <div class="wrap">
     <a href="#services">Services</a>
+    <a href="#real-estate">Real estate</a>
     <a href="#deadlines">Key deadlines</a>
     <a href="#included">What's included</a>
     <a href="#plans">Monthly plans</a>
@@ -141,6 +142,66 @@ $cell = fn($v) => $v === true ? '<span class="yes" aria-label="Included">✓</sp
       </article>
       <?php endforeach; ?>
     </div>
+  </div>
+</section>
+
+<section class="bl-re" id="real-estate">
+  <div class="wrap">
+    <div class="bl-re-head">
+      <div>
+        <div class="eyebrow">Real estate &amp; RERA</div>
+        <h2 class="sec-title">Property law for builders, investors and businesses</h2>
+        <p class="sec-sub">From the first title check to registration, RERA filings and disputes, one team handles the legal side of your property deals in Chennai and across Tamil Nadu.</p>
+      </div>
+      <a href="#contact" class="btn btn-gold" data-plan="real estate legal support">Discuss a property matter</a>
+    </div>
+
+    <div class="bl-re-grid">
+      <article class="bl-re-card">
+        <div class="bl-re-ic"><?= icon('court') ?></div>
+        <h3>Builders &amp; developers</h3>
+        <p>Launch and sell your project on a clean legal footing.</p>
+        <ul>
+          <li>Land title due diligence before you buy or sign a JDA</li>
+          <li>Joint development agreements &amp; landowner POAs</li>
+          <li>TNRERA project registration &amp; quarterly updates</li>
+          <li>Agreement for sale, sale deed &amp; allotment templates</li>
+          <li>Buyer complaints before RERA &amp; consumer forums</li>
+        </ul>
+      </article>
+      <article class="bl-re-card">
+        <div class="bl-re-ic"><?= icon('doc-check') ?></div>
+        <h3>Investors &amp; buyers</h3>
+        <p>Know exactly what you are buying before money changes hands.</p>
+        <ul>
+          <li>30-year title search &amp; written legal opinion</li>
+          <li>EC, patta, approvals &amp; RERA status checks</li>
+          <li>Sale agreement &amp; sale deed drafting</li>
+          <li>Registration at the Sub-Registrar office</li>
+          <li>Patta transfer &amp; mutation after purchase</li>
+        </ul>
+      </article>
+      <article class="bl-re-card">
+        <div class="bl-re-ic"><?= icon('key') ?></div>
+        <h3>Businesses leasing premises</h3>
+        <p>Offices, shops, warehouses and factories, leased on fair terms.</p>
+        <ul>
+          <li>Commercial lease &amp; leave and licence agreements</li>
+          <li>Lock-in, escalation, fit-out &amp; exit clauses reviewed</li>
+          <li>Stamp duty &amp; registration of the lease</li>
+          <li>Security deposit recovery &amp; eviction matters</li>
+          <li>Disputes with landlords, tenants &amp; neighbours</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="bl-re-facts">
+      <div><b>500 sq m or 8 units</b><span>Projects above either limit must register with TNRERA before advertising or selling</span></div>
+      <div><b>70%</b><span>of buyers' payments must be kept in a separate project bank account</span></div>
+      <div><b>Every quarter</b><span>promoters update project progress on the RERA portal</span></div>
+      <div><b>Over 1 year</b><span>leases for more than a year must be registered to be valid</span></div>
+    </div>
+    <p class="bl-small bl-re-note">Under the Real Estate (Regulation and Development) Act, 2016 and the Registration Act, 1908. We confirm what applies to your project at the consultation.</p>
   </div>
 </section>
 
@@ -299,7 +360,7 @@ $cell = fn($v) => $v === true ? '<span class="yes" aria-label="Included">✓</sp
       <div class="eyebrow">Who we work with</div>
       <h2 class="sec-title">Industries we serve</h2>
       <div class="bl-chips">
-        <?php foreach (['Startups &amp; SMEs', 'Private limited companies &amp; LLPs', 'Builders, developers &amp; brokers', 'Manufacturers &amp; traders',
+        <?php foreach (['Startups &amp; SMEs', 'Private limited companies &amp; LLPs', 'Builders, developers &amp; brokers', 'Property investors &amp; landowners', 'Manufacturers &amp; traders',
           'Retail &amp; franchise', 'IT &amp; service companies', 'Hospitals, clinics &amp; schools', 'Restaurants &amp; hospitality',
           'Logistics &amp; transport', 'Banks, NBFCs &amp; lenders', 'NRI business owners'] as $c): ?><span><?= $c ?></span><?php endforeach; ?>
       </div>
