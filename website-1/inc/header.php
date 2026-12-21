@@ -100,7 +100,7 @@ $org = [
 
 <div class="topbar">
   <div class="wrap">
-    <div class="kw"><?= icon('pin') ?> George Town, Chennai · <?= ADDRESS_NOTE ?></div>
+    <a class="kw" href="<?= e(MAPS_URL) ?>" target="_blank" rel="noopener"><?= icon('pin') ?> George Town, Chennai · <?= ADDRESS_NOTE ?></a>
     <div class="tb-links">
       <span class="tb-hours"><?= icon('clock') ?><?= HOURS ?></span>
       <a href="mailto:<?= EMAIL ?>" class="tb-mail"><?= icon('mail') ?><?= EMAIL ?></a>

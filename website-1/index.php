@@ -170,8 +170,7 @@ $HOME_GROUPS = [
           <a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a>
           <span><?= HOURS ?></span>
         </div>
-        <iframe class="map" title="ABI Law Firm on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=13.0900751,80.2881926&z=17&output=embed"></iframe>
+        <?= office_map('', false) ?>
       </div>
       <?= lead_form('', 'Request a call back', false, true) ?>
     </div>

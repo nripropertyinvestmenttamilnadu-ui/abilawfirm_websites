@@ -284,3 +284,11 @@ function article_page($slug, $body) {
     echo cta_band('Have a Question About Your Case?', 'Speak to our advocates for advice on your specific situation.');
     include __DIR__ . '/footer.php';
 }
+
+/** Embedded Google map of the office, with a "Get directions" link. $cls: extra class for sizing. */
+function office_map($cls = '', $directions = true) {
+    $h = '<div class="office-map ' . e($cls) . '"><iframe class="map" title="ABI Law Firm office on Google Maps" loading="lazy" '
+       . 'referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="' . e(MAP_EMBED) . '"></iframe>';
+    if ($directions) $h .= '<a class="map-dir" href="' . e(MAPS_URL) . '" target="_blank" rel="noopener">' . icon('pin') . 'Get directions</a>';
+    return $h . '</div>';
+}

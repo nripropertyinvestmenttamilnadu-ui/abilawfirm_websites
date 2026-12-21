@@ -32,5 +32,5 @@ ob_start(); ?>
 <h2>11. Changes to This Policy</h2>
 <p>We may update this policy from time to time. The latest version will always be available on this page, with the "Last updated" date shown above.</p>
 <h2>12. Contact Us</h2>
-<ul><li>Phone: <a class="gold" href="tel:<?= PHONE ?>"><?= PHONE_SHOW ?></a></li><li>Email: <a class="gold" href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a></li><li>Address: <?= e(ADDRESS) ?></li></ul>
+<ul><li>Phone: <a class="gold" href="tel:<?= PHONE ?>"><?= PHONE_SHOW ?></a></li><li>Email: <a class="gold" href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a></li><li>Address: <a class="gold" href="<?= e(MAPS_URL) ?>" target="_blank" rel="noopener"><?= e(ADDRESS) ?></a></li></ul>
 <?php legal_page('privacy-policy', 'Privacy Policy', 'How ABI Law Firm collects, uses and protects the information you share through this website.', ob_get_clean());

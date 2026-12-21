@@ -30,7 +30,8 @@
       </div>
       <div>
         <h4>Office</h4>
-        <p><?= e(ADDRESS) ?> <span class="muted">(<?= ADDRESS_NOTE ?>)</span></p>
+        <p><a href="<?= e(MAPS_URL) ?>" target="_blank" rel="noopener"><?= e(ADDRESS) ?></a> <span class="muted">(<?= ADDRESS_NOTE ?>)</span></p>
+        <?php if (!in_array($page['path'] ?? '', ['/', '/contact'], true)) echo office_map('map-foot'); /* home and contact already show a large map */ ?>
         <p><a href="tel:<?= PHONE ?>"><?= PHONE_SHOW ?></a></p>
         <p><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a></p>
         <p><?= HOURS ?></p>

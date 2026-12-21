@@ -618,3 +618,19 @@ footer a:hover{color:var(--gold);text-decoration:underline}
   .bl-re-card{padding:24px 20px}
   .bl-dl-card{padding:22px 18px}
 }
+
+/* ===== Office map (footer, business legal, home, contact): office_map() in inc/ui.php ===== */
+.office-map{position:relative}
+.office-map .map{display:block}
+.map-dir{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:600;color:var(--navy)}
+.map-dir svg{width:16px;height:16px;color:var(--accent)}
+.map-dir:hover{text-decoration:underline}
+.map-foot .map{height:170px;margin-top:12px;border:1px solid rgba(201,162,74,.35);filter:saturate(.85)}
+.map-foot .map-dir{color:var(--gold)}
+.map-foot .map-dir svg{color:var(--gold)}
+footer a[href*="google.com/maps"]:hover{color:var(--gold)}
+.map-bl .map{height:220px;margin-top:18px}
+.bl-contact a[href*="google.com/maps"]{align-items:flex-start;line-height:1.45}
+.bl-contact a[href*="google.com/maps"] svg{margin-top:2px}
+.topbar a.kw{font-weight:400;color:var(--on-dark-2)}
+.topbar a.kw:hover{color:#fff;text-decoration:underline}

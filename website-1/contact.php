@@ -41,8 +41,7 @@ include __DIR__ . '/inc/header.php';
         <div class="svc-cta"><a href="<?= e(MAPS_URL) ?>" target="_blank" rel="noopener" class="btn btn-outline"><?= icon('pin') ?>Get Directions</a></div>
       </div>
       <div>
-        <iframe class="map" title="ABI Law Firm on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=13.0900751,80.2881926&z=17&output=embed"></iframe>
+        <?= office_map('', false) ?>
       </div>
     </div>
   </div>

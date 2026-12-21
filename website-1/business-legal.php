@@ -380,8 +380,9 @@ $cell = fn($v) => $v === true ? '<span class="yes" aria-label="Included">✓</sp
         <a href="tel:<?= PHONE ?>"><?= icon('phone') ?><?= PHONE_SHOW ?></a>
         <a href="mailto:<?= EMAIL ?>"><?= icon('mail') ?><?= EMAIL ?></a>
         <span><?= icon('clock') ?><?= HOURS ?></span>
-        <span><?= icon('pin') ?>George Town, Chennai · <?= ADDRESS_NOTE ?></span>
+        <a href="<?= e(MAPS_URL) ?>" target="_blank" rel="noopener"><?= icon('pin') ?><?= e(ADDRESS) ?></a>
       </div>
+      <?= office_map('map-bl') ?>
     </div>
   </div>
 </section>
