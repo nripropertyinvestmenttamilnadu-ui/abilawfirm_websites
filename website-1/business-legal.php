@@ -23,7 +23,7 @@ $page = [
      'parentOrganization' => ['@id' => SITE_URL . '/#firm'],
      'knowsAbout' => ['Company incorporation', 'Corporate compliance', 'Commercial contracts', 'Real estate law', 'RERA compliance',
                       'Employment law', 'POSH compliance', 'Trademark registration', 'Debt recovery', 'Cheque bounce cases',
-                      'Commercial disputes', 'Arbitration']],
+                      'Commercial disputes', 'Commercial litigation', 'Arbitration', 'Writ petitions']],
   ],
 ];
 include __DIR__ . '/inc/header.php';
@@ -42,8 +42,8 @@ $BL_SERVICES = [
    ['Trademark search &amp; filing', 'Objection &amp; opposition replies', 'Action against copying']],
   ['wallet', 'Debt recovery &amp; cheque bounce', 'A customer has not paid, or a cheque has bounced.',
    ['Legal demand notices', 'Section 138 cheque bounce cases', 'Recovery suits &amp; settlements']],
-  ['scale', 'Commercial disputes &amp; arbitration', 'A contract has been broken, or partners or shareholders disagree.',
-   ['Breach of contract', 'Partner &amp; shareholder disputes', 'Mediation, arbitration &amp; commercial courts']],
+  ['scale', 'Business litigation &amp; disputes', 'A contract is broken, money is stuck, or a dispute is heading to court. <a href="#litigation">See litigation services</a>',
+   ['Recovery &amp; breach of contract suits', 'Injunctions, writs &amp; NCLT matters', 'Mediation, arbitration &amp; commercial courts']],
   ['handshake', 'Legal retainer for businesses', 'Legal work comes up every month and you want one team on call.',
    ['A dedicated lawyer', 'Contract reviews &amp; notices included', 'Priority response']],
 ];
@@ -68,8 +68,13 @@ $BL_INCLUDED = [
   ['recovery', 'Legal notice (recovery / breach)', 'Drafted and sent by registered post and email'],
   ['recovery', 'Cheque bounce (Section 138) case', 'Statutory notice, complaint filing and court appearances', 'Strict legal deadlines apply, so contact us quickly'],
   ['recovery', 'Commercial dispute / arbitration', 'Case review, strategy, notices, then mediation, arbitration or court'],
+  ['litigation', 'Recovery / breach of contract suit', 'Case assessment, pre-litigation mediation, plaint, interim applications and hearings'],
+  ['litigation', 'Injunction application', 'Urgent petition for an interim order, argued at the first hearing', 'For a sale, misuse or harm that must be stopped quickly'],
+  ['litigation', 'Arbitration petition', 'Interim relief, appointment of an arbitrator, challenge or enforcement of an award'],
+  ['litigation', 'Writ petition (High Court)', 'Petition against unfair action by a government authority, with hearings'],
+  ['litigation', 'Defending a case against your business', 'Review of the claim, written reply, evidence and hearings'],
 ];
-$BL_TABS = ['all' => 'All', 'company' => 'Company', 'contracts' => 'Contracts', 'property' => 'Real estate', 'hr' => 'HR', 'brand' => 'Trademark', 'recovery' => 'Recovery &amp; disputes'];
+$BL_TABS = ['all' => 'All', 'company' => 'Company', 'contracts' => 'Contracts', 'property' => 'Real estate', 'hr' => 'HR', 'brand' => 'Trademark', 'recovery' => 'Recovery &amp; disputes', 'litigation' => 'Litigation'];
 
 // Plan comparison: [feature, Essential, Business, Enterprise]  (true = included, false = not included, string = detail)
 $BL_COMPARE = [
@@ -114,6 +119,7 @@ $cell = fn($v) => $v === true ? '<span class="yes" aria-label="Included">✓</sp
   <div class="wrap">
     <a href="#services">Services</a>
     <a href="#real-estate">Real estate</a>
+    <a href="#litigation">Litigation</a>
     <a href="#deadlines">Key deadlines</a>
     <a href="#included">What's included</a>
     <a href="#plans">Monthly plans</a>
@@ -202,6 +208,42 @@ $cell = fn($v) => $v === true ? '<span class="yes" aria-label="Included">✓</sp
       <div><b>Over 1 year</b><span>leases for more than a year must be registered to be valid</span></div>
     </div>
     <p class="bl-small bl-re-note">Under the Real Estate (Regulation and Development) Act, 2016 and the Registration Act, 1908. We confirm what applies to your project at the consultation.</p>
+  </div>
+</section>
+
+<section class="bl-lit" id="litigation">
+  <div class="wrap">
+    <div class="bl-lit-top">
+      <div>
+        <div class="eyebrow">Business litigation</div>
+        <h2 class="sec-title">When a dispute goes to court, we stand with you</h2>
+        <p class="sec-sub">Our litigation team represents businesses from the first notice to the final order, and through to enforcement. We always look for a faster settlement first, and go to court prepared when we must.</p>
+        <div class="bl-courts">
+          <h3>Where we appear</h3>
+          <ul>
+            <li>Madras High Court</li><li>Commercial Courts, Chennai</li><li>City Civil Courts, Chennai</li><li>NCLT, Chennai</li>
+            <li>Debts Recovery Tribunal</li><li>Consumer Commissions</li><li>Arbitral tribunals</li><li>Labour courts &amp; magistrate courts</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bl-lit-grid">
+        <article><?= icon('wallet') ?><h3>Money &amp; recovery suits</h3><p>Unpaid invoices, loans and dues, with summary suits where the claim is clear.</p></article>
+        <article><?= icon('doc-check') ?><h3>Breach of contract</h3><p>Claims for damages, specific performance or termination when a deal falls apart.</p></article>
+        <article><?= icon('shield') ?><h3>Urgent injunctions</h3><p>Court orders to stop a sale, misuse of your brand, or action that harms your business.</p></article>
+        <article><?= icon('handshake') ?><h3>Partner &amp; shareholder disputes</h3><p>Deadlock, exit, oppression and mismanagement, before the civil court or NCLT.</p></article>
+        <article><?= icon('scale') ?><h3>Arbitration petitions</h3><p>Interim relief, appointment of arbitrators, challenges to awards and enforcement.</p></article>
+        <article><?= icon('court') ?><h3>Writs &amp; government matters</h3><p>Writ petitions in the High Court against unfair action by authorities, tenders and licensing bodies.</p></article>
+        <article><?= icon('alert') ?><h3>Cheque bounce &amp; criminal complaints</h3><p>Section 138 cases, and complaints for cheating or breach of trust.</p></article>
+        <article><?= icon('bag') ?><h3>Consumer &amp; employee claims</h3><p>Defending your business against consumer complaints and employee disputes.</p></article>
+      </div>
+    </div>
+
+    <ol class="bl-lit-steps">
+      <li><b>Case assessment</b><span>We review your documents and tell you honestly about your chances, risks and likely timeline.</span></li>
+      <li><b>Notice &amp; settlement</b><span>A strong legal notice, negotiation and mediation. Most commercial suits need pre-litigation mediation first.</span></li>
+      <li><b>Filing &amp; urgent relief</b><span>Suit, petition or complaint filed, with interim orders asked for at the first hearing when needed.</span></li>
+      <li><b>Hearings to enforcement</b><span>We attend every hearing, report to you after each one, and enforce the order or award you win.</span></li>
+    </ol>
   </div>
 </section>
 
@@ -399,6 +441,8 @@ $cell = fn($v) => $v === true ? '<span class="yes" aria-label="Included">✓</sp
       ['Do you work with clients outside Chennai?', 'Yes. We work with businesses across Tamil Nadu and with NRI business owners abroad. Most work can be done online, with meetings by video call.'],
       ['What if a timeline is delayed?', 'Some steps depend on government portals or courts. If anything is delayed, we tell you straight away with the reason and a revised date.'],
       ['Can you handle a large number of contracts or notices?', 'Yes. Our Business and Enterprise plans are built for regular, high-volume work, with standard templates and a dedicated team.'],
+      ['Do you handle court cases for businesses?', 'Yes. Our litigation team represents businesses before the Madras High Court, the Commercial Courts and City Civil Courts in Chennai, NCLT, the Debts Recovery Tribunal, Consumer Commissions and arbitral tribunals. We try for a settlement first and go to court prepared when we must.'],
+      ['Do commercial disputes have to go to mediation before a suit?', 'In most cases, yes. Under Section 12A of the Commercial Courts Act, 2015, a commercial suit that does not ask for urgent interim relief must first go through pre-institution mediation. When urgent relief is needed, we file directly and ask the court for it.'],
       ['Is my information kept confidential?', 'Yes. Everything you share is protected by advocate–client confidentiality, and we can sign an NDA if you need one.'],
     ]) ?>
   </div>
