@@ -2,8 +2,8 @@
 
 The new main website for ABI Law Firm, with content taken from the old Wix site and improved.
 Design: the homepage concept approved in December 2026 (competitor review of merlynlawfirm.com,
-kamalandcoadvocates.com and divorcelawyersinchennai.com), in two colours, **Navy (deep + bright) and Cherry** (deep navy #0A1931 blending into bright navy #1A3A7A for the top bar,
-the top section of every page, dark bands and footer; cherry #D2042D buttons and accents; pale navy tint #F1F4FA sections) with serif headings (Source Serif 4) and
+kamalandcoadvocates.com and divorcelawyersinchennai.com), in **Rich Navy + Champagne Gold + Warm Ivory** (rich navy #0B1F3A for the top bar, the top section of every page,
+dark bands and footer; champagne gold #C9A35B buttons and accents; warm ivory #F6EFE6 sections) with serif headings (Source Serif 4) and
 Inter body text. Colours are CSS variables at the top of `assets/css/site.css`.
 
 - **Google reviews** (rating, review cards, "View all Google reviews") show on the home, About and practice
