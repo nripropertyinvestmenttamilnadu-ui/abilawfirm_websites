@@ -264,7 +264,7 @@ $SERVICES = [
     ],
   ],
   'arbitration-mediation' => [
-    'title' => 'Arbitration, Mediation & Business Disputes', 'icon' => 'handshake', 'group' => 'Court',
+    'title' => 'Arbitration, Mediation & Business Disputes', 'icon' => 'handshake', 'group' => 'Corporate',
     'short' => 'Resolve disputes with partners, builders and businesses through mediation, arbitration or court.',
     'intro' => 'Many disputes settle faster outside court. We negotiate and mediate where possible, and represent you in arbitration or court when the other side will not cooperate.',
     'when' => ['A business partner or company owes you money', 'Your contract has an arbitration clause and a dispute has arisen', 'You want to settle a family or business dispute without a long case', 'You need an arbitration award enforced in India'],
@@ -277,7 +277,7 @@ $SERVICES = [
     ],
   ],
   'tax-banking' => [
-    'title' => 'Tax, Banking & Money Matters', 'icon' => 'percent', 'group' => 'Court',
+    'title' => 'Tax, Banking & Money Matters', 'icon' => 'percent', 'group' => 'Corporate',
     'short' => 'Income tax and GST notices, disputes with banks, loan matters and the legal paperwork for sending money abroad.',
     'intro' => 'We handle the legal side of your money in India: replying to tax notices, disputes with banks, and the documents needed to sell assets and send money abroad, together with your chartered accountant.',
     'when' => ['You received an income tax or GST notice about your Indian income or property', 'A bank has frozen your account or refused a transaction', 'A loan or guarantee you signed has become a dispute', 'You need documents to send sale proceeds abroad'],
@@ -291,7 +291,7 @@ $SERVICES = [
   ],
 
     'business-company' => [
-    'title' => 'Company Setup & Business in India', 'icon' => 'briefcase', 'group' => 'Court',
+    'title' => 'Company Setup & Business in India', 'icon' => 'briefcase', 'group' => 'Corporate',
     'short' => 'Set up a company, LLP or partnership in India as an NRI, and keep it compliant.',
     'intro' => 'Many NRIs invest in a family business or start one in Tamil Nadu. We help you choose the right structure, register it, and keep up with the filings that protect you from penalties.',
     'when' => ['You want to start a business or invest in one in India', 'You are a director or partner in a family business and live abroad', 'Your company has missed filings or received a notice', 'You want to exit or close a business in India'],
@@ -304,7 +304,7 @@ $SERVICES = [
     ],
   ],
   'contracts-ip' => [
-    'title' => 'Contracts, Agreements & Trademarks', 'icon' => 'pen', 'group' => 'Court',
+    'title' => 'Contracts, Agreements & Trademarks', 'icon' => 'pen', 'group' => 'Corporate',
     'short' => 'Contracts drafted and reviewed, and your brand protected with a trademark in India.',
     'intro' => 'A clear written agreement prevents most disputes. We draft and review contracts for your dealings in India, and register trademarks so your brand is protected.',
     'when' => ['You are entering a deal, partnership or service agreement in India', 'You have been sent a contract to sign and want it checked', 'You want to protect your business name or logo in India', 'Someone is using your brand without permission'],
@@ -318,7 +318,7 @@ $SERVICES = [
   ],
 ];
 
-$SERVICE_GROUPS = ['Property' => 'Buy, sell & register property', 'Care' => 'Property records & protection', 'Family' => 'Family & inheritance', 'Court' => 'Court, money & business'];
+$SERVICE_GROUPS = ['Property' => 'Buy, sell & register property', 'Care' => 'Property records & protection', 'Family' => 'Family & inheritance', 'Court' => 'Court cases & complaints', 'Corporate' => 'Corporate, money & business'];
 
 // Step-by-step timeline shown on the service page ("How the work is done"). [step title, what happens]
 $SERVICE_STEPS = [
