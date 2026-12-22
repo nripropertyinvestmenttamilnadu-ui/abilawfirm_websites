@@ -61,7 +61,7 @@ $HOME_GROUPS = [
   <div class="wrap">
     <div>
       <div class="eyebrow">ABI Law Firm · Advocates &amp; Legal Consultants, Chennai</div>
-      <h1>Strong legal counsel for your <span class="gold">property, family and business</span> in Chennai</h1>
+      <h1>Navigating complex legal matters <span class="gold">with confidence</span></h1>
       <p class="lead">Led by Advocate Abirami Radhakrishnan, with over 10 years before the Madras High Court and Chennai courts. We explain your options in plain Tamil or English and give you a clear plan from the first consultation.</p>
       <div class="ctas">
         <a href="tel:<?= PHONE ?>" class="btn btn-gold"><?= icon('phone') ?>Call now</a>
