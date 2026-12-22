@@ -11,7 +11,7 @@ page_header(
   <div class="wrap">
     <div class="hero-copy">
       <div class="eyebrow">For Indians living abroad</div>
-      <h1>Across the sea, worry-free. <span class="gold">Your legal team in Tamil Nadu we'll be.</span></h1>
+      <h1>Across the sea, be worry-free. <span class="gold">Your legal team in Tamil Nadu we'll be.</span></h1>
       <p class="lead">Property, power of attorney, inheritance, divorce and court cases, handled by our advocates in Chennai. Consult by video, sign through power of attorney and get updates on WhatsApp, without flying down.</p>
       <ul class="hero-points">
         <li><?= icon('check') ?><span>Founded by an advocate who lived in the USA and knows NRI problems first-hand</span></li>
