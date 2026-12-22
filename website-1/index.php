@@ -60,22 +60,25 @@ $HOME_GROUPS = [
 <section class="hero home-hero" id="top">
   <div class="wrap">
     <div>
-      <div class="eyebrow">High Court Advocates · George Town, Chennai</div>
-      <h1>Clear legal help for families, property owners and businesses in Chennai</h1>
-      <p class="lead">Property, divorce and family, wills and succession, civil and criminal cases, and business matters. Explained in plain Tamil or English, with a clear next step from the first call.</p>
+      <div class="eyebrow">ABI Law Firm · Advocates &amp; Legal Consultants, Chennai</div>
+      <h1>Strong legal counsel for your <span class="gold">property, family and business</span> in Chennai</h1>
+      <p class="lead">Led by Advocate Abirami Radhakrishnan, with over 10 years before the Madras High Court and Chennai courts. We explain your options in plain Tamil or English and give you a clear plan from the first consultation.</p>
       <div class="ctas">
         <a href="tel:<?= PHONE ?>" class="btn btn-gold"><?= icon('phone') ?>Call now</a>
         <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-wa"><?= icon('wa') ?>WhatsApp us</a>
         <a href="#contact" class="btn btn-outline">Book a consultation</a>
       </div>
-      <div class="chips">
-        <span>10+ years in Chennai courts</span>
-        <span>Opposite Madras High Court</span>
-        <span>Tamil &amp; English</span>
-        <span>Video consultations for NRIs</span>
-      </div>
+      <ul class="hero-trust">
+        <li><?= icon('court') ?><span><b>10+ years</b>in Chennai courts</span></li>
+        <li><?= icon('pin') ?><span><b>Opposite</b>the Madras High Court</span></li>
+        <li><?= icon('chat') ?><span><b>Tamil &amp; English</b>plain-language advice</span></li>
+        <li><?= icon('video') ?><span><b>Video calls</b>for NRI clients</span></li>
+      </ul>
     </div>
-    <img class="hero-photo" src="/assets/img/founder.jpg" alt="Advocate Abirami Radhakrishnan, Founder of ABI Law Firm" width="449" height="559">
+    <figure class="hero-fig">
+      <img class="hero-photo" src="/assets/img/founder.jpg" alt="Advocate Abirami Radhakrishnan, Founder of ABI Law Firm" width="449" height="559">
+      <figcaption><b>Advocate Abirami Radhakrishnan</b>Founder &amp; Principal Advocate</figcaption>
+    </figure>
   </div>
 </section>
 
