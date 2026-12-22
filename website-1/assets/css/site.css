@@ -716,3 +716,8 @@ footer{background:linear-gradient(180deg,#0E1A35 0%,#0B1220 100%)}
 .bl-courts li:before{background:var(--gold-lt)}
 .bl-card:before,.svc-card:before{background:var(--gold)}
 footer h4{letter-spacing:1px}
+
+/* ABI Law Firm logo (gold emblem) */
+img.mono{width:48px;height:48px;padding:0;background:#000;border-radius:10px;object-fit:cover;box-shadow:0 4px 12px rgba(11,18,32,.25)}
+.foot .logo-full img{width:250px;max-width:100%;height:auto}
+.tm img{object-fit:cover;object-position:center top}

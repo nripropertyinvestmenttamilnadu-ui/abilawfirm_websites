@@ -205,5 +205,5 @@ $TEAM = [
   ['Gayathri Srinivasan', 'Associate Advocate', 'team-img4.avif'],
   ['Pritha Lakshmi', 'Associate Advocate', 'team-img5.avif'],
   ['Rajesh', 'Associate Advocate', 'team-img7.jpg'],
-  ['Sivasakthi Paramasivam', 'Firm Administrator', 'team-img6.avif'],
+  ['Sivasakthi Paramasivam', 'Firm Administrator', 'sivasakthi.jpg'],
 ];

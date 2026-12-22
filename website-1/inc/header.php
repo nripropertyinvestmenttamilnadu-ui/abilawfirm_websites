@@ -10,7 +10,7 @@ $canonical = SITE_URL . $page['path'];
 $org = [
   '@context' => 'https://schema.org', '@type' => 'LegalService', '@id' => SITE_URL . '/#firm',
   'name' => SITE_NAME, 'url' => SITE_URL . '/', 'telephone' => PHONE, 'email' => EMAIL,
-  'image' => SITE_URL . '/assets/img/founder.jpg', 'logo' => SITE_URL . '/assets/img/logo.avif',
+  'image' => SITE_URL . '/assets/img/founder.jpg', 'logo' => SITE_URL . '/assets/img/logo-square.jpg',
   'priceRange' => '₹₹',
   'address' => ['@type' => 'PostalAddress', 'streetAddress' => '1st Floor, 105/51, Armenian Street, George Town',
                 'addressLocality' => 'Chennai', 'addressRegion' => 'Tamil Nadu', 'postalCode' => '600001', 'addressCountry' => 'IN'],
@@ -36,7 +36,8 @@ $org = [
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= SITE_URL ?>/assets/img/founder.jpg">
 <meta name="theme-color" content="#10244F">
-<link rel="icon" href="/assets/img/favicon.jpg">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/logo-badge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -112,7 +113,7 @@ $org = [
 
 <header class="nav">
   <div class="wrap">
-    <a href="/" class="logo" aria-label="<?= SITE_NAME ?> home"><span class="mono" aria-hidden="true">A</span><span class="name"><b><?= SITE_NAME ?></b><small>ADVOCATES · CHENNAI</small></span></a>
+    <a href="/" class="logo" aria-label="<?= SITE_NAME ?> home"><img class="mono" src="/assets/img/logo-badge.png" alt="" width="48" height="48"><span class="name"><b><?= SITE_NAME ?></b><small>ADVOCATES · CHENNAI</small></span></a>
     <nav aria-label="Main">
       <ul id="menu">
         <li class="has-mega">

@@ -5,7 +5,7 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a href="/" class="logo" aria-label="<?= SITE_NAME ?> home"><span class="mono" aria-hidden="true">A</span><span class="name"><b><?= SITE_NAME ?></b><small>ADVOCATES · CHENNAI</small></span></a>
+        <a href="/" class="logo logo-full" aria-label="<?= SITE_NAME ?> home"><img src="/assets/img/logo-full.png" alt="<?= SITE_NAME ?>: Your trust. Our commitment. Better tomorrows." width="900" height="397" loading="lazy"></a>
         <p>Civil, property, family, High Court, criminal, consumer, corporate and NRI legal services in Chennai, led by Advocate Abirami Radhakrishnan.</p>
         <div class="foot-cta">
           <a href="tel:<?= PHONE ?>" class="btn btn-gold btn-sm"><?= icon('phone') ?>Call Now</a>
