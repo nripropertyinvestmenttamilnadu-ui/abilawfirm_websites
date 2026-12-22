@@ -35,7 +35,7 @@ $org = [
 <meta property="og:description" content="<?= e($page['desc']) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= SITE_URL ?>/assets/img/founder.jpg">
-<meta name="theme-color" content="#10244F">
+<meta name="theme-color" content="#0B1F3A">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/logo-badge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
