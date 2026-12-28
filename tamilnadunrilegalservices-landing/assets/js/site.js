@@ -104,7 +104,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       form.querySelectorAll('.err').forEach(function (el) { el.textContent = ''; });
-      form.querySelectorAll('input').forEach(function (el) { el.style.borderColor = ''; });
+      form.querySelectorAll('input, select').forEach(function (el) { el.style.borderColor = ''; });
 
       var btn = form.querySelector('button[type="submit"]');
       var label = btn.textContent;

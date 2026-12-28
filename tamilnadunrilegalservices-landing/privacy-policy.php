@@ -5,7 +5,7 @@ ob_start(); ?>
 <h2>1. Who We Are</h2>
 <p>This website is operated by <?= BRAND ?>, Chennai, Tamil Nadu, founded by Advocate Abirami Radhakrishnan. "We", "us" and "our" refer to <?= BRAND ?>.</p>
 <h2>2. Information We Collect</h2>
-<p>When you submit the enquiry form, we collect your name, WhatsApp / phone number, the country you live in and the type of matter you select. We also record the date and time, the page it was sent from and your IP address, to prevent spam and misuse.</p>
+<p>When you submit the enquiry form, we collect your name, WhatsApp / phone number, the country you live in, the type of matter you select and, if you choose to give it, your email address. We also record the date and time, the page it was sent from and your IP address, to prevent spam and misuse.</p>
 <p>Please do not send detailed facts of your case or documents through the website form. These are best shared during a consultation.</p>
 <h2>3. How We Use Your Information</h2>
 <ul><li>To contact you by WhatsApp, phone or email in response to your enquiry</li><li>To schedule and prepare for a consultation</li><li>To keep a record of enquiries, including in our client enquiry management system</li><li>To protect the website from spam and abuse</li></ul>

@@ -1,7 +1,7 @@
 <?php
 /**
  * Enquiry handler for Tamil Nadu NRI Legal Services (NRI landing page)
- * - Validates name / international WhatsApp number / country / matter
+ * - Validates name / international WhatsApp number / country / service (all required) and email (optional)
  * - Saves every lead to a CSV file OUTSIDE public_html (never lost, not web-accessible)
  * - Pushes the lead to the CRM (LIVE domain only; skipped on the temporary domain)
  * - Optionally emails the lead to LEAD_EMAIL
@@ -33,9 +33,10 @@ if (!empty($_POST['website'])) {
 
 $name    = trim(strip_tags($_POST['name']    ?? ''));
 $mobile  = preg_replace('/[^0-9+]/', '', $_POST['mobile'] ?? '');
-$matter  = trim(strip_tags($_POST['matter']  ?? 'Other'));
+$matter  = trim(strip_tags($_POST['matter']  ?? ''));
 $country =mb_substr(trim(strip_tags($_POST['country'] ?? '')), 0, 40);
 $message = trim(strip_tags($_POST['message'] ?? ''));
+$email   = trim((string)($_POST['email'] ?? ''));   // optional
 // page_ref, e.g. "/ | landing.tamilnadunrilegalservices.com | Ref: US-AD" (built by site.js v2;
 // the gclid it appends is dropped here because it is sent in its own field)
 $pageRaw = preg_replace('/\s*\|\s*gclid:.*$/i', '', (string)($_POST['page'] ?? ''));
@@ -53,11 +54,20 @@ $digits = preg_replace('/\D/', '', $mobile);
 if (strlen($digits) < 8 || strlen($digits) > 15) {
     $errors['mobile'] = 'Please enter a valid WhatsApp number with country code.';
 }
+if ($country === '') {
+    $errors['country'] = 'Please select your country.';
+}
+if ($matter === '') {
+    $errors['matter'] = 'Please select a service.';
+}
+if ($email !== '' && (strlen($email) > 120 || !filter_var($email, FILTER_VALIDATE_EMAIL))) {
+    $errors['email'] = 'Please enter a valid email, or leave it empty.';
+}
 if ($errors) {
     echo json_encode(['status' => 'error', 'message' => 'Please correct the highlighted fields.', 'errors' => $errors]);
     exit;
 }
-$matter  = mb_substr($matter, 0, 80) ?: 'Other';   // "Select service" left unchanged
+$matter  = mb_substr($matter, 0, 80);
 $message = mb_substr(preg_replace('/\s+/', ' ', $message), 0, 1000);
 
 date_default_timezone_set('Asia/Kolkata');
@@ -75,7 +85,7 @@ if ($fh) {
     if (flock($fh, LOCK_EX)) {
         // prefix cells starting with = + - @ to stop spreadsheet formula injection
         $safe = array_map(fn($v) => preg_match('/^[=+\-@]/', $v) ? "'" . $v : $v,
-            [$time, $name, $mobile, $country, $matter, $pageUrl, $ip, $env, $message, $gclid, $utmCampaign, $utmTerm]);
+            [$time, $name, $mobile, $country, $matter, $pageUrl, $ip, $env, $message, $gclid, $utmCampaign, $utmTerm, $email]);
         fputcsv($fh, $safe);
         flock($fh, LOCK_UN);
     }
@@ -85,7 +95,7 @@ if ($fh) {
 // 2) Push to CRM API (live domain only, so testing never creates fake leads)
 if (IS_LIVE) {
     // CRM lead format (Dec 2026)
-    $payload = json_encode([
+    $lead = [
         'lead_date'    => date('Y-m-d'),
         'name'         => $name,
         'mobile'       => '+' . $digits,
@@ -100,7 +110,9 @@ if (IS_LIVE) {
         'gclid'        => $gclid,
         'utm_campaign' => $utmCampaign,
         'utm_term'     => $utmTerm,
-    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    ];
+    if ($email !== '') $lead['email'] = $email;   // optional CRM field: left out when empty
+    $payload = json_encode($lead, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     $ch = curl_init(CRM_API);
     curl_setopt_array($ch, [
         CURLOPT_POST           => true,
@@ -128,6 +140,7 @@ if (LEAD_EMAIL) {
     $body    = "New consultation request from the website\n\n"
              . "Name:    $name\n"
              . "Phone:   $mobile\n"
+             . "Email:   $email\n"
              . "Service: $matter\n"
              . "Country: $country\n"
              . "Page:    $pageUrl\n"

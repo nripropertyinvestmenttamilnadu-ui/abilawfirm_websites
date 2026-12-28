@@ -13,14 +13,15 @@ function lead_form($heading = 'Talk to an NRI Lawyer', $withPhoto = true, $selec
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <div class="field"><input type="text" name="name" placeholder="Name" autocomplete="name" required aria-label="Name"><div class="err"></div></div>
         <div class="field"><input type="tel" name="mobile" placeholder="WhatsApp Number (with country code)" autocomplete="tel" required aria-label="WhatsApp number"><div class="err"></div></div>
+        <div class="field"><input type="email" name="email" placeholder="Email (optional)" maxlength="120" autocomplete="email" aria-label="Email (optional)"><div class="err"></div></div>
         <div class="field-row">
           <div class="field">
             <label class="float">Country</label>
-            <select name="country" aria-label="Country you live in"><option value="">Select country</option><?php foreach ($COUNTRIES as $c): ?><option><?= e($c) ?></option><?php endforeach; ?></select>
+            <select name="country" required aria-label="Country you live in"><option value="">Select country</option><?php foreach ($COUNTRIES as $c): ?><option><?= e($c) ?></option><?php endforeach; ?></select><div class="err"></div>
           </div>
           <div class="field">
             <label class="float">Service</label>
-            <select name="matter" aria-label="Service"><option value="">Select service</option><?php foreach ($SERVICES as $s): ?><option<?= $s === $selected ? ' selected' : '' ?>><?= e($s) ?></option><?php endforeach; ?></select>
+            <select name="matter" required aria-label="Service"><option value="">Select service</option><?php foreach ($SERVICES as $s): ?><option<?= $s === $selected ? ' selected' : '' ?>><?= e($s) ?></option><?php endforeach; ?></select><div class="err"></div>
           </div>
         </div>
         <button type="submit" class="btn btn-gold">Book Consultation</button>
