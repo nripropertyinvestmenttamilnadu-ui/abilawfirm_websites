@@ -8,9 +8,15 @@
 set -euo pipefail
 
 SITE="${1:-}"
+SRC=""
 case "$SITE" in
   website-1) DOMAIN="aerial-darkgreen-llama-59.hostingersite.com"
              REMOTE_DIR="domains/$DOMAIN/public_html" ;;
+  # New abilawfirm.in main website, same files as website-1. public_html also holds civil/
+  # (LIVE, Google Ads), crm/ and cases/: website-1 has no folders with those names
+  abilawfirm) SRC="website-1"
+             DOMAIN="www.abilawfirm.in"
+             REMOTE_DIR="domains/abilawfirm.in/public_html" ;;
   # NRI landing page (LIVE, used by Google Ads): subdomain folder inside the
   # tamilnadunrilegalservices.com site (main domain + www stay on Wix; only the
   # "landing" A record points here)
@@ -21,20 +27,33 @@ case "$SITE" in
   tamilnadunrilegalservices-landing1)
              DOMAIN="landing1.tamilnadunrilegalservices.com"
              REMOTE_DIR="domains/tamilnadunrilegalservices.com/public_html/landing1" ;;
+  # New NRI main website. public_html also holds landing/ and landing1/ (separate
+  # LIVE sites): this site has no folders with those names, so they are not touched
+  tamilnadunrilegalservices-website)
+             DOMAIN="www.tamilnadunrilegalservices.com"
+             REMOTE_DIR="domains/tamilnadunrilegalservices.com/public_html" ;;
   # Civil landing page (LIVE, Google Ads): files at the repo root
   civil)     DOMAIN="civil.abilawfirm.in"
              REMOTE_DIR="domains/abilawfirm.in/public_html/civil" ;;
-  *) echo "Usage: ./deploy.sh civil|website-1|tamilnadunrilegalservices-landing|tamilnadunrilegalservices-landing1"; exit 1 ;;
+  *) echo "Usage: ./deploy.sh civil|website-1|abilawfirm|tamilnadunrilegalservices-landing|tamilnadunrilegalservices-landing1|tamilnadunrilegalservices-website"; exit 1 ;;
 esac
+SRC="${SRC:-$SITE}"   # folder in this repo
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 set -a; source "$ROOT/.env"; set +a
 
 TAR="$(mktemp -t "$SITE-deploy").tar"
+# Files saved as owner-only (0600) are uploaded with that mode, and the web server then
+# answers 403 for .js/.css/images. Make the site files readable first.
+if [ "$SITE" = civil ]; then
+  chmod -R u=rwX,go=rX "$ROOT/index.php" "$ROOT/thank-you.php" "$ROOT/.htaccess" "$ROOT/inc" "$ROOT/assets" "$ROOT/ajax/contact-enquiry.php"
+else
+  chmod -R u=rwX,go=rX "$ROOT/$SRC"
+fi
 if [ "$SITE" = civil ]; then   # only the civil page's own files, never the other site folders
   COPYFILE_DISABLE=1 tar -cf "$TAR" --no-xattrs --no-mac-metadata --exclude='.DS_Store' -C "$ROOT" index.php thank-you.php .htaccess inc assets ajax/contact-enquiry.php
 else
-  COPYFILE_DISABLE=1 tar -cf "$TAR" --no-xattrs --no-mac-metadata --exclude='.DS_Store' --exclude='*.md' -C "$ROOT/$SITE" .
+  COPYFILE_DISABLE=1 tar -cf "$TAR" --no-xattrs --no-mac-metadata --exclude='.DS_Store' --exclude='*.md' -C "$ROOT/$SRC" .
 fi
 
 EXP="$(mktemp -t deploy-expect)"
