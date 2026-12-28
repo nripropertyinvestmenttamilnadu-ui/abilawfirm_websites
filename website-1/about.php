@@ -8,7 +8,7 @@ $page = [
   'schema' => [
     breadcrumb_schema(['Home' => '/', 'About' => '/about']),
     ['@context' => 'https://schema.org', '@type' => 'Person', 'name' => 'Abirami Radhakrishnan', 'jobTitle' => 'Founder & Principal Advocate',
-     'worksFor' => ['@id' => SITE_URL . '/#firm'], 'image' => SITE_URL . '/assets/img/founder.jpg'],
+     'worksFor' => ['@id' => SITE_URL . '/#firm'], 'image' => SITE_URL . '/assets/img/abirami-portrait.jpg'],
   ],
 ];
 include __DIR__ . '/inc/header.php';
@@ -37,7 +37,7 @@ include __DIR__ . '/inc/header.php';
 <section class="about">
   <div class="wrap">
     <figure>
-      <img src="/assets/img/founder.jpg" alt="Advocate Abirami Radhakrishnan" width="449" height="559">
+      <img src="/assets/img/abirami-portrait.jpg" alt="Advocate Abirami Radhakrishnan" width="1000" height="1240">
       <figcaption>Abirami Radhakrishnan</figcaption>
     </figure>
     <div>

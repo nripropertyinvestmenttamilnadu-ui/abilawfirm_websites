@@ -6,7 +6,7 @@ ob_start(); ?>
 <p>This website is operated by ABI LAW FIRM, a law practice based in Chennai, Tamil Nadu, led by Advocate Abirami Radhakrishnan. In this policy, "we", "us" and "our" refer to ABI LAW FIRM.</p>
 <h2>2. Information We Collect</h2>
 <p>When you submit an enquiry form on this website, we collect:</p>
-<ul><li>Your name</li><li>Your phone number</li><li>The type of legal matter you select</li><li>Any message you choose to add (contact page only)</li></ul>
+<ul><li>Your name</li><li>Your phone number</li><li>The type of legal matter you select</li><li>Your email address, if you choose to give it</li><li>Any message you choose to add (contact page only)</li></ul>
 <p>Along with your submission, we automatically record the date and time of the enquiry, the page it was sent from, and your device's IP address. We use these to prevent spam and misuse of the form.</p>
 <p>Please do not share detailed facts of your case, documents or sensitive personal information through the website form. Such details are best discussed directly with our advocates during a consultation.</p>
 <h2>3. How We Use Your Information</h2>

@@ -42,17 +42,19 @@ function lead_form($preselect = '', $heading = 'Talk to a Lawyer Today', $withPh
     <div class="form-card">
       <div class="form-head">
         <div><h3><?= e($heading) ?><p>We will call you back shortly.</p></h3></div>
-        <?php if ($withPhoto): ?><img src="/assets/img/abilawfirm.png" alt="Advocate Abirami Radhakrishnan" width="190" height="190"><?php endif; ?>
+        <?php if ($withPhoto): ?><img src="/assets/img/abirami-cutout.png" alt="Advocate Abirami Radhakrishnan" width="190" height="190"><?php endif; ?>
       </div>
       <form class="lead-form" novalidate>
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <div class="field"><input type="text" name="name" placeholder="Name" autocomplete="name" required aria-label="Name"><div class="err"></div></div>
         <div class="field"><input type="tel" name="mobile" placeholder="Phone Number" autocomplete="tel" required aria-label="Phone number"><div class="err"></div></div>
+        <div class="field"><input type="email" name="email" placeholder="Email (optional)" maxlength="120" autocomplete="email" aria-label="Email (optional)"><div class="err"></div></div>
         <div class="field">
           <label class="float">Services</label>
-          <select name="matter" aria-label="Service">
+          <select name="matter" required aria-label="Service">
+            <option value="">Select a service</option>
             <?php foreach ($FORM_SERVICES as $s): ?><option<?= $s === $preselect ? ' selected' : '' ?>><?= e($s) ?></option><?php endforeach; ?>
-          </select>
+          </select><div class="err"></div>
         </div>
         <?php if ($withMessage): ?>
         <div class="field"><textarea name="message" placeholder="Briefly describe your matter (optional)" aria-label="Message"></textarea></div>
@@ -139,7 +141,7 @@ function team_grid() {
     global $TEAM;
     $h = '<div class="team-grid">';
     foreach (array_slice($TEAM, 1) as [$n, $r, $img]) {
-        $h .= '<div class="tm"><img src="/assets/img/' . e($img) . '" alt="' . e($n) . '" loading="lazy" width="300" height="375"><div><h4>' . e($n) . '</h4><span>' . e($r) . '</span></div></div>';
+        $h .= '<div class="tm"><img src="/assets/img/' . e($img) . '" alt="' . e($n) . '" loading="lazy" width="600" height="600"><div><h4>' . e($n) . '</h4><span>' . e($r) . '</span></div></div>';
     }
     return $h . '</div>';
 }
@@ -186,7 +188,7 @@ function quick_answer($slug) {
     $date = date('j F Y', strtotime(REVIEWED_ON));
     return '<section class="qa-sec" id="quick-answer"><div class="wrap"><div class="qa-box">'
         . '<div class="eyebrow">Quick answer</div><h2>' . e($q) . '</h2><p>' . e($a) . '</p>'
-        . '<div class="byline"><img src="/assets/img/team-img1.avif" alt="" width="44" height="44" loading="lazy">'
+        . '<div class="byline"><img src="/assets/img/abirami-cutout.png" alt="" width="44" height="44" loading="lazy">'
         . '<span>Written and reviewed by <a href="/about"><b>Advocate Abirami Radhakrishnan</b></a>, Founder &amp; Principal Advocate · '
         . 'Last reviewed <time datetime="' . e(REVIEWED_ON) . '">' . e($date) . '</time></span></div>'
         . '</div></div></section>';
@@ -246,7 +248,7 @@ function article_page($slug, $body) {
     $svc = $SERVICES[$a['service']];
     $path = '/insights/' . $slug;
     $schema = ['@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $a['title'], 'description' => $a['excerpt'],
-               'mainEntityOfPage' => SITE_URL . $path, 'image' => SITE_URL . '/assets/img/founder.jpg',
+               'mainEntityOfPage' => SITE_URL . $path, 'image' => SITE_URL . '/assets/img/abirami-portrait.jpg',
                'author' => ['@type' => 'Organization', 'name' => SITE_NAME, 'url' => SITE_URL . '/'],
                'publisher' => ['@id' => SITE_URL . '/#firm']];
     if ($a['date']) $schema['datePublished'] = $a['date'];

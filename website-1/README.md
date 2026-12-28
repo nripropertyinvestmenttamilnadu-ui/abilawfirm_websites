@@ -2,9 +2,10 @@
 
 The new main website for ABI Law Firm, with content taken from the old Wix site and improved.
 Design: the homepage concept approved in December 2026 (competitor review of merlynlawfirm.com,
-kamalandcoadvocates.com and divorcelawyersinchennai.com), in **Navy + Gold + Ivory**, the same colours as the NRI site (deep navy #071528 top bar and footer; navy #0B1F3A for the top section of every page
-and dark bands; gold #C9A24A buttons and accents, dark gold #8A6A1F on light sections; ivory #FAF7F0 light sections) with serif headings (Source Serif 4) and
-Inter body text. Colours are CSS variables at the top of `assets/css/site.css`.
+kamalandcoadvocates.com and divorcelawyersinchennai.com), in **Black + Yellow + White**, the same look as the landing page (civil.abilawfirm.in) and the NRI site: black header with a 4px yellow line,
+yellow #F5D547 buttons and highlights, dark yellow #7A5F00 for small text on white, light grey #F7F7F5 sections, Inter for headings and body.
+The logo is the landing-page logo (`assets/img/abi-logo.jpg`, needs a black background); `abi-emblem.jpg` is the round part, used for the browser icon.
+Colours are CSS variables at the top of `assets/css/site.css`; header, hero and photo styles are at its end.
 
 - **Google reviews** (rating, review cards, "View all Google reviews") show on the home, About and practice
   pages, as on the landing pages. Review text and the rating are in `inc/data.php` / `inc/config.php`.
@@ -14,7 +15,7 @@ Inter body text. Colours are CSS variables at the top of `assets/css/site.css`.
   page gets the box automatically once its answer is added there.
 
 - **Staging (temporary domain):** https://aerial-darkgreen-llama-59.hostingersite.com
-- **Live:** https://www.abilawfirm.in (still on Wix until launch; do not touch the Wix site)
+- **Live:** https://www.abilawfirm.in (on Hostinger since 2026-12-28; the old Wix site is kept untouched as a backup)
 
 ## How it is built
 
@@ -58,10 +59,11 @@ Failed CRM pushes are logged in `~/website-leads/api-errors.log`.
 1. **Review content**: practice-area pages and articles were rewritten; an advocate should review them for legal accuracy.
 2. **Hostinger**: abilawfirm.in already has a folder on this Hostinger account (`domains/abilawfirm.in/public_html`)
    containing an unused WordPress install plus the `civil/`, `cases/` and `crm/` folders, and its own `.htaccess`.
-   Copying this site there needs a careful merge (keep those folders; merge `.htaccess`). Plan this step together, never delete.
-3. **DNS**: point the abilawfirm.in and www A/CNAME records from Wix to Hostinger. **Keep the MX (email) records unchanged.**
+   **Done 2026-12-28:** this site was copied there with `./deploy.sh abilawfirm` (full backup first:
+   `~/deploy-backups/abilawfirm-main-20261228-before-new-website.tar.gz`). The old WordPress files stay but are blocked in `.htaccess`.
+3. **Done 2026-12-28 (moved to GoDaddy DNS, see CLAUDE.md).** **DNS**: point the abilawfirm.in and www A/CNAME records from Wix to Hostinger. **Keep the MX (email) records unchanged.**
    Lower the DNS TTL a day before to make the switch quick.
-4. In `.htaccess`, uncomment the two "LAUNCH" lines (redirect abilawfirm.in → www.abilawfirm.in).
+4. Done: `.htaccess` redirects abilawfirm.in → www.abilawfirm.in.
 5. After DNS switches: test pages, the form, and old Wix URLs (they 301 to the new pages). Submit `https://www.abilawfirm.in/sitemap.xml` in Google Search Console.
 6. Google Ads: create a "Submit lead form" conversion and paste its ID in `thank-you.php`.
 7. Only then cancel the Wix plan (keep the domain registration and email running).

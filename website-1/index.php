@@ -76,7 +76,7 @@ $HOME_GROUPS = [
       </ul>
     </div>
     <figure class="hero-fig">
-      <img class="hero-photo" src="/assets/img/founder.jpg" alt="Advocate Abirami Radhakrishnan, Founder of ABI Law Firm" width="449" height="559">
+      <img class="hero-photo" src="/assets/img/abirami-cutout.png" alt="Advocate Abirami Radhakrishnan, Founder of ABI Law Firm" width="640" height="640">
       <figcaption><b>Advocate Abirami Radhakrishnan</b>Founder &amp; Principal Advocate</figcaption>
     </figure>
   </div>
@@ -131,7 +131,7 @@ $HOME_GROUPS = [
 <section class="about-home" id="about">
   <div class="wrap">
     <div class="about-row">
-      <img src="/assets/img/team-img1.avif" alt="Advocate Abirami Radhakrishnan" width="449" height="559" loading="lazy">
+      <img src="/assets/img/abirami-portrait.jpg" alt="Advocate Abirami Radhakrishnan" width="1000" height="1240" loading="lazy">
       <div>
         <div class="eyebrow">About the Firm</div>
         <h2 class="sec-title">Abirami Radhakrishnan, Founder &amp; Principal Advocate</h2>

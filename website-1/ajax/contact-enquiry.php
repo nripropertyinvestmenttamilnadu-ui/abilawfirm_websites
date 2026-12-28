@@ -33,8 +33,9 @@ if (!empty($_POST['website'])) {
 
 $name    = trim(strip_tags($_POST['name']    ?? ''));
 $mobile  = preg_replace('/[^0-9+]/', '', $_POST['mobile'] ?? '');
-$matter  = trim(strip_tags($_POST['matter']  ?? 'Other Services'));
+$matter  = trim(strip_tags($_POST['matter']  ?? ''));
 $message = trim(strip_tags($_POST['message'] ?? ''));
+$email   = trim((string)($_POST['email'] ?? ''));   // optional
 $pageUrl = substr(preg_replace('/[^a-z0-9\/\-_.]/i', '', $_POST['page'] ?? ''), 0, 120);
 
 $errors = [];
@@ -44,6 +45,12 @@ if (mb_strlen($name) < 2 || mb_strlen($name) > 80) {
 $digits = preg_replace('/\D/', '', $mobile);
 if (strlen($digits) < 10 || strlen($digits) > 13) {
     $errors['mobile'] = 'Please enter a valid phone number.';
+}
+if ($matter === '') {
+    $errors['matter'] = 'Please select a service.';
+}
+if ($email !== '' && (strlen($email) > 120 || !filter_var($email, FILTER_VALIDATE_EMAIL))) {
+    $errors['email'] = 'Please enter a valid email, or leave it empty.';
 }
 if ($errors) {
     echo json_encode(['status' => 'error', 'message' => 'Please correct the highlighted fields.', 'errors' => $errors]);
@@ -66,7 +73,7 @@ if ($fh) {
     if (flock($fh, LOCK_EX)) {
         // prefix cells starting with = + - @ to stop spreadsheet formula injection
         $safe = array_map(fn($v) => preg_match('/^[=+\-@]/', $v) ? "'" . $v : $v,
-            [$time, $name, $mobile, $matter, $message, $pageUrl, $ip, $env]);
+            [$time, $name, $mobile, $matter, $message, $pageUrl, $ip, $env, $email]);
         fputcsv($fh, $safe);
         flock($fh, LOCK_UN);
     }
@@ -75,15 +82,25 @@ if ($fh) {
 
 // 2) Push to CRM API (live domain only, so testing never creates fake leads)
 if (IS_LIVE) {
-    $payload = json_encode([
-        'lead_date' => $time,
-        'name'      => $name,
-        'mobile'    => $digits,
-        'city'      => '',
-        'status'    => 'Unknown',
-        'source'    => CRM_SOURCE,
-        'ad_name'   => $matter,
-    ]);
+    // CRM lead format (Dec 2026), same fields as the landing pages
+    $lead = [
+        'lead_date'    => date('Y-m-d'),
+        'name'         => $name,
+        'mobile'       => '+' . (strlen($digits) === 10 ? '91' . $digits : $digits),
+        'city'         => '',
+        'status'       => 'Unknown',
+        'source'       => CRM_SOURCE,
+        'ad_name'      => 'General',   // must match an "Ad name" option in the CRM, otherwise it shows "Unknown"
+        'service'      => $matter,
+        'country'      => '',
+        'message'      => $message,
+        'page_ref'     => $pageUrl . ' | abilawfirm.in',
+        'gclid'        => '',
+        'utm_campaign' => '',
+        'utm_term'     => '',
+    ];
+    if ($email !== '') $lead['email'] = $email;   // optional CRM field: left out when empty
+    $payload = json_encode($lead, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     $ch = curl_init(CRM_API);
     curl_setopt_array($ch, [
         CURLOPT_POST           => true,
@@ -111,6 +128,7 @@ if (LEAD_EMAIL) {
     $body    = "New consultation request from the website\n\n"
              . "Name:    $name\n"
              . "Phone:   $mobile\n"
+             . "Email:   $email\n"
              . "Service: $matter\n"
              . "Message: $message\n"
              . "Page:    $pageUrl\n"

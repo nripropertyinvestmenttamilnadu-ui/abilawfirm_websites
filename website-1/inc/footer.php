@@ -5,7 +5,7 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a href="/" class="logo logo-full" aria-label="<?= SITE_NAME ?> home"><img src="/assets/img/logo-full.png" alt="<?= SITE_NAME ?>: Your trust. Our commitment. Better tomorrows." width="900" height="397" loading="lazy"></a>
+        <a href="/" class="logo logo-full" aria-label="<?= SITE_NAME ?> home"><img src="/assets/img/abi-logo.jpg" alt="<?= SITE_NAME ?>" width="230" height="58" loading="lazy"></a>
         <p>Civil, property, family, High Court, criminal, consumer, corporate and NRI legal services in Chennai, led by Advocate Abirami Radhakrishnan.</p>
         <div class="foot-cta">
           <a href="tel:<?= PHONE ?>" class="btn btn-gold btn-sm"><?= icon('phone') ?>Call Now</a>

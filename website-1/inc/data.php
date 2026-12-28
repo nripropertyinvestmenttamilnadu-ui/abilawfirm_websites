@@ -199,11 +199,11 @@ $TESTIMONIALS = [
 ];
 
 $TEAM = [
-  ['Abirami Radhakrishnan', 'Founder & Principal Advocate', 'team-img1.avif'],
-  ['Harini', 'Associate Advocate', 'harini.jpg'],
-  ['Yuvaraj', 'Associate Advocate', 'team-img3.avif'],
-  ['Gayathri Srinivasan', 'Associate Advocate', 'team-img4.avif'],
-  ['Pritha Lakshmi', 'Associate Advocate', 'team-img5.avif'],
+  ['Abirami Radhakrishnan', 'Founder & Principal Advocate', 'abirami-portrait.jpg'],
+  ['Harini', 'Associate Advocate', 'harini-2.jpg'],
+  ['Yuvaraj', 'Associate Advocate', 'yuvaraj.jpg'],
+  ['Gayathri Srinivasan', 'Associate Advocate', 'gayathri.png'],
+  ['Pritha Lakshmi', 'Associate Advocate', 'pritha.jpg'],
   ['Rajesh', 'Associate Advocate', 'team-img7.jpg'],
   ['Sivasakthi Paramasivam', 'Firm Administrator', 'sivasakthi.jpg'],
 ];

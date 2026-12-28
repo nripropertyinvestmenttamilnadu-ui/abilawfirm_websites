@@ -1,22 +1,31 @@
 DirectoryIndex index.php index.html
+# Correct type for AVIF images (the civil/ folder below this one relies on it too)
+AddType image/avif .avif
 Options -Indexes
 ErrorDocument 404 /404.php
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# This file sits above the sub-domain folders (civil, crm, cases), which are separate live sites.
+# None of the rules below may touch them.
+RewriteCond %{HTTP_HOST} ^(civil|crm|cases)\. [NC]
+RewriteRule ^ - [L]
+
 
 # --- Force HTTPS ---
 RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# --- LAUNCH: uncomment once abilawfirm.in points here (abilawfirm.in -> www.abilawfirm.in) ---
-# RewriteCond %{HTTP_HOST} ^abilawfirm\.in$ [NC]
-# RewriteRule ^ https://www.abilawfirm.in%{REQUEST_URI} [L,R=301]
+# --- abilawfirm.in -> www.abilawfirm.in ---
+RewriteCond %{HTTP_HOST} ^abilawfirm\.in$ [NC]
+RewriteRule ^ https://www.abilawfirm.in%{REQUEST_URI} [L,R=301]
 
 # --- Block direct access to includes ---
 RewriteRule ^inc/ - [F,L]
 RewriteRule \.(md|sh|ps1|log|csv)$ - [F,L]
+# --- Old unused WordPress files stay on the server but must not open ---
+RewriteRule ^(wp-|xmlrpc\.php|readme\.html|license\.txt|default\.php|\.private) - [F,L]
 
 # --- robots.txt and sitemap.xml are generated (staging blocks crawlers automatically) ---
 RewriteRule ^robots\.txt$ robots.php [L]
