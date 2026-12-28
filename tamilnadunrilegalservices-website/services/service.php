@@ -28,8 +28,9 @@ $PRESELECT = [
 ];
 
 $FAQ_SCHEMA[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+// Titles that already say "NRI" don't repeat it; the brand is left out so Google can show the full title
 page_header(
-  $s['title'] . ' for NRIs in Tamil Nadu | ' . BRAND,
+  $s['title'] . (str_contains($s['title'], 'NRI') ? ' in Tamil Nadu' : (str_contains($s['title'], 'Tamil Nadu') ? ' for NRIs' : ' for NRIs in Tamil Nadu')),
   $s['short'] . ' Handled from Chennai while you live abroad.',
   $path, false, [
     breadcrumb_schema(['Home' => '/', 'Services' => '/services/', $s['title'] => $path]),

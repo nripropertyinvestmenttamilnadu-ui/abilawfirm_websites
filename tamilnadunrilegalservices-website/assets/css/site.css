@@ -1,6 +1,6 @@
-/* Tamil Nadu NRI Legal Services: main website. Navy + Gold + Ivory (same family as abilawfirm.in).
-   Deep navy for top bar, hero, "How it works" and footer; gold for buttons and accents;
-   ivory and white sections in between; WhatsApp green. */
+/* Tamil Nadu NRI Legal Services: main website. Black + Yellow + White, same family as the NRI landing page.
+   Black for top bar, hero, "How it works" and footer; yellow for buttons and accents;
+   white and light grey sections in between; WhatsApp green. The final colours are in the :root block at the end. */
 :root{
   --navy:#0B1F3A; --navy-2:#132B4F; --deep:#071528;
   --gold:#C9A24A; --gold-dk:#B38D38; --gold-ink:#8A6A1F; --on-gold:#0B1F3A;
@@ -422,3 +422,18 @@ footer{background:linear-gradient(180deg,var(--navy) 0%,var(--deep) 100%)}
   .tb-left span:first-child{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* === Landing-page colours: black, yellow, white; Inter for headings === */
+:root{
+  --navy:#0b0b0b; --navy-2:#2a2a2a; --deep:#000;
+  --gold:#F5D547; --gold-dk:#e6c42f; --gold-ink:#7A5F00; --on-gold:#111;
+  --ivory:#F7F7F5; --ivory-2:#EFEFEA; --line:#E3E3DE;
+  --ink:#151515; --text:#3a3a3a; --muted:#666; --on-dark:#cfcfcf;
+  --serif:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+h1,h2,h3{font-weight:700;letter-spacing:-.01em}
+.btn-gold{background:var(--gold);box-shadow:none}
+.hero h1 .gold{background:none;color:var(--gold)}
+.form-card:before{background:var(--gold)}
+.hero-points li{color:#f2f2f2}

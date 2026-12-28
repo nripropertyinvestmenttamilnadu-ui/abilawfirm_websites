@@ -4,15 +4,20 @@ ErrorDocument 404 /404.php
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# This file sits above the sub-domain folders (landing, landing1), which are separate live sites.
+# None of the rules below may touch them.
+RewriteCond %{HTTP_HOST} ^(landing1?)\. [NC]
+RewriteRule ^ - [L]
+
 
 # HTTPS
 RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# LAUNCH: uncomment to send tamilnadunrilegalservices.com to www.tamilnadunrilegalservices.com
-# RewriteCond %{HTTP_HOST} ^tamilnadunrilegalservices\.com$ [NC]
-# RewriteRule ^ https://www.tamilnadunrilegalservices.com%{REQUEST_URI} [L,R=301]
+# Send tamilnadunrilegalservices.com to www.tamilnadunrilegalservices.com
+RewriteCond %{HTTP_HOST} ^tamilnadunrilegalservices\.com$ [NC]
+RewriteRule ^ https://www.tamilnadunrilegalservices.com%{REQUEST_URI} [L,R=301]
 
 # Block internal folders and files
 RewriteRule ^inc/ - [F,L]
@@ -42,6 +47,13 @@ RewriteRule ^copy-of-(handling-financial-disputes-w|guidance-on-compliance-with-
 RewriteRule ^copy-of-(company-formation-and-registr|compliance-with-indian-corpor)/?$ /services/business-company [R=301,L]
 RewriteRule ^copy-of-drafting-and-reviewing-contra/?$ /services/contracts-ip [R=301,L]
 
+RewriteRule ^book-online/?$ /contact [R=301,L]
+RewriteRule ^about-1-1/?$ /services/court-cases [R=301,L]
+# Old articles -> the closest service page (this site has no articles)
+RewriteRule ^(fraudulent-property-deed-legal-remedies)/?$ /services/property-disputes [R=301,L]
+RewriteRule ^(effect-of-price-hike-in-sale-agreement)/?$ /services/property-purchase-sale [R=301,L]
+RewriteRule ^(grandsons-property-rights-grandfather|dowry-daughter-rights-partition-suits|hindu-daughter-inheritance-rights-after-conversion)/?$ /services/partition-inheritance [R=301,L]
+RewriteRule ^(permanent-alimony-maintenance-section-25-hma-void-marriage|forcing-husband-separate-parents-divorce|mother-in-law-maintenance-daughter-in-law)/?$ /services/divorce-family [R=301,L]
 # Service pages: /services/<slug> -> one template
 RewriteRule ^services/([a-z0-9-]+)/?$ services/service.php?s=$1 [L,QSA]
 

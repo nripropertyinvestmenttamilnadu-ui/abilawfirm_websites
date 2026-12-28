@@ -16,11 +16,11 @@ and 301 redirects from every old Wix URL.
 | `ajax/contact-enquiry.php` | Enquiry handler: CSV in `~/nri-website-leads/`, CRM push on the live domain only (source `Website`, ad name `NRI`) |
 | `assets/js/site.js` | Same script as the NRI landing page (forms, call/WhatsApp conversions) + time-zone helper |
 
-Rules: no fee amounts anywhere; colours Navy + Gold + Ivory (CSS variables at the top of `assets/css/site.css`).
+Rules: no fee amounts anywhere; colours Black + Yellow + White, matching the NRI landing page (CSS variables in the last block of `assets/css/site.css`).
 To add a service: add it to `$SERVICES` (and `$PRESELECT` in `services/service.php`); its page, menu link,
 footer link and sitemap entry appear automatically.
 
 Before launch: the advocate should review the service texts and quick answers, then update `REVIEWED_ON`.
 DNS for the main domain is on Wix; never change nameservers (see CLAUDE.md).
 
-Colours: Navy & Gold is final (chosen 2026-12-11). The trial palettes were removed.
+Colours: Black & Yellow, matching the NRI landing page (chosen 2026-12-28; replaces Navy & Gold).

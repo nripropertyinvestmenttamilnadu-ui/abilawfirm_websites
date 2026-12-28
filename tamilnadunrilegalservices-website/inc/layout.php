@@ -43,7 +43,7 @@ function page_header($title, $desc, $path, $noindex = false, array $schema = [],
 <meta property="og:description" content="<?= e($desc) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= SITE_URL ?>/assets/img/founder.jpg">
-<meta name="theme-color" content="#0B1F3A">
+<meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="/assets/img/nri-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -234,10 +234,11 @@ function lead_form($preselect = '', $heading = 'Talk to an NRI lawyer', $sub = '
         <div class="field"><label for="f-mob-<?= $u ?>">WhatsApp number with country code</label><input id="f-mob-<?= $u ?>" type="tel" name="mobile" placeholder="+1 555 123 4567" autocomplete="tel" required><div class="err"></div></div>
         <div class="field-row">
           <div class="field"><label for="f-cty-<?= $u ?>">Country you live in</label>
-            <select id="f-cty-<?= $u ?>" name="country"><?php foreach ($COUNTRIES as $c): ?><option><?= e($c) ?></option><?php endforeach; ?></select></div>
+            <select id="f-cty-<?= $u ?>" name="country" required><option value="">Select country</option><?php foreach ($COUNTRIES as $c): ?><option><?= e($c) ?></option><?php endforeach; ?></select><div class="err"></div></div>
           <div class="field"><label for="f-mat-<?= $u ?>">What do you need help with?</label>
-            <select id="f-mat-<?= $u ?>" name="matter"><?php foreach ($FORM_SERVICES as $s): ?><option<?= $s === $preselect ? ' selected' : '' ?>><?= e($s) ?></option><?php endforeach; ?></select></div>
+            <select id="f-mat-<?= $u ?>" name="matter" required><option value="">Select service</option><?php foreach ($FORM_SERVICES as $s): ?><option<?= $s === $preselect ? ' selected' : '' ?>><?= e($s) ?></option><?php endforeach; ?></select><div class="err"></div></div>
         </div>
+        <div class="field"><label for="f-eml-<?= $u ?>">Email (optional)</label><input id="f-eml-<?= $u ?>" type="email" name="email" maxlength="120" autocomplete="email"><div class="err"></div></div>
         <div class="field"><label for="f-msg-<?= $u ?>">Briefly, your matter (optional)</label><textarea id="f-msg-<?= $u ?>" name="message" rows="3"></textarea></div>
         <button type="submit" class="btn btn-gold">Request a call back</button>
         <p class="form-note"><?= icon('lock') ?>Confidential. Used only to contact you. <a href="/privacy-policy">Privacy policy</a></p>
